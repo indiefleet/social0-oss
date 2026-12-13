@@ -149,6 +149,10 @@ export const howToScheduleInstagramPosts: BlogPost = {
       type: "paragraph",
       text: "There is no public evidence that Instagram ranks scheduled posts lower than ones published by hand. What matters is how people respond once it is live, so schedule for when your followers are online. Your Insights show those hours; [the best time to post guide](/blog/best-time-to-post-on-social-media) has defaults to start from. [The Instagram algorithm guide](/blog/instagram-algorithm-guide) covers what is ranked.",
     },
+    {
+      type: "paragraph",
+      text: "Before you schedule, check the numbers that make a publish fail: Instagram captions cap at 2,200 characters and 5 hashtags (see [social media character limits](/blog/social-media-character-limits)), and API publishing has a rolling 24-hour cap per account (see [Instagram API rate limits](/blog/instagram-api-rate-limits)).",
+    },
   ],
   faq: [
     {

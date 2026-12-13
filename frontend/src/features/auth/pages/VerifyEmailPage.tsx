@@ -20,7 +20,7 @@ const RESEND_COOLDOWN_SEC = 30;
 function VerifyEmailContent() {
   const [searchParams] = useSearchParams();
   const emailParam = searchParams.get("email") ?? "";
-  const [email] = useState(decodeURIComponent(emailParam));
+  const [email] = useState(emailParam);
   // Carries an invite / deep link from sign-up through verification. A fresh
   // account must still pass the continue gate (onboarding), so a bare path is
   // wrapped as its returnTo.

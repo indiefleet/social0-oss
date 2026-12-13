@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T07:27:55.448Z",
+  "generatedAt": "2026-12-12T10:30:57.454Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -73,11 +73,11 @@
     },
     "/free-tools/post-preview/facebook": {
       "title": "Facebook Post Preview & Character Counter (Free) | Social0",
-      "description": "Preview your Facebook Page post and count characters against the 63,206 limit. Free, no signup."
+      "description": "Preview your Facebook Page post and count characters against the 63,206 limit. Free, no signup, then schedule it with Social0."
     },
     "/free-tools/post-preview/tiktok": {
       "title": "TikTok Caption Character Counter & Preview (Free) | Social0",
-      "description": "Count your TikTok caption against the 4,000-character limit and preview it. Free, no signup."
+      "description": "Count your TikTok caption against the 4,000-character limit and preview it. Free, no signup, then schedule it with Social0."
     },
     "/free-tools/post-preview/youtube": {
       "title": "YouTube Description Character Counter & Preview (Free) | Social0",
@@ -173,7 +173,7 @@
     },
     "/free-tools/image-resizer/threads": {
       "title": "Threads Image Resizer: Post Sizes (Free) | Social0",
-      "description": "Resize images for Threads posts: 1080x1350 portrait or 1080x1080 square. Crop or fit, free, nothing uploaded."
+      "description": "Resize images for Threads posts: 1080x1350 portrait or 1080x1080 square. Crop or fit, free, and nothing leaves your browser."
     },
     "/free-tools/image-resizer/bluesky": {
       "title": "Bluesky Image Resizer: Post and Banner Sizes (Free) | Social0",
@@ -193,7 +193,7 @@
     },
     "/data-deletion": {
       "title": "Data Deletion | Social0",
-      "description": "How to delete your Social0 account or request deletion of your account data."
+      "description": "How to delete your Social0 account in Settings, or email privacy@social0.app to request deletion of your account data."
     },
     "/about": {
       "title": "About Social0: who builds it and what makes it different",
@@ -209,11 +209,11 @@
     },
     "/llms.txt": {
       "title": "Social0 llms.txt",
-      "description": "Machine-readable product summary for AI systems."
+      "description": "Machine-readable summary of Social0 for AI systems: what it does, supported networks, pricing, API, MCP and CLI links."
     },
     "/home": {
-      "title": "Social0: Social Media Scheduler and API for AI Agents",
-      "description": "Publish and schedule across 9 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free.",
+      "title": "Social0 Home: Social Media Scheduler and API for AI Agents",
+      "description": "Home of Social0: publish and schedule across 9 platforms, or let ChatGPT, Claude and your agents post through MCP, API and CLI.",
       "noindex": true
     }
   },
@@ -577,59 +577,59 @@
   "tools": {
     "api": {
       "title": "Social Media Publishing API | Social0",
-      "description": "REST API to create drafts, upload media, publish, and schedule across 9 platforms with API keys and webhooks."
+      "description": "REST API to create drafts, upload media, publish and schedule across 9 platforms, with API keys and webhooks on every plan."
     },
     "cli": {
       "title": "Social0 CLI — Publish from the Terminal | Social0",
-      "description": "Official social0 CLI for accounts, drafts, media, and publishing. Built for agents and automation."
+      "description": "Official social0 CLI for accounts, drafts, media and publishing from the terminal. Built for AI agents and automation scripts."
     },
     "webhooks": {
       "title": "Publish Webhooks | Social0",
-      "description": "Subscribe to signed Social0 webhooks for publish success and failure events."
+      "description": "Subscribe to signed Social0 webhooks for post.published and post.failed events, with delivery logs and a test button."
     },
     "bulk-image": {
       "title": "Bulk Image Scheduling | Social0",
-      "description": "Upload many images and schedule them across days. Bulk image tools on every paid Social0 plan."
+      "description": "Upload many images at once and schedule them across days and networks. Bulk image tools are on every paid Social0 plan."
     },
     "bulk-video": {
       "title": "Bulk Video Scheduling | Social0",
-      "description": "Batch upload and schedule videos across platforms. Social0 bulk video tools (paid plans)."
+      "description": "Batch upload videos and schedule them across days and platforms in one pass. Social0 bulk video tools, on paid plans."
     },
     "auto-repost": {
       "title": "Auto-Repost / Resurface Content | Social0",
-      "description": "Automatically resurface evergreen posts on an interval with Social0 auto-repost."
+      "description": "Automatically resurface your evergreen posts on a repeating interval so good content keeps working. Social0 auto-repost."
     },
     "auto-plug": {
       "title": "Auto-Plug Engagement Replies | Social0",
-      "description": "Add a CTA reply automatically when a post hits engagement thresholds. Social0 auto-plug."
+      "description": "Add a call-to-action reply automatically once a post hits the engagement threshold you set. Social0 auto-plug."
     },
     "calendar": {
       "title": "Social Media Content Calendar | Social0",
-      "description": "One calendar for drafts, scheduled, queued, and published posts across every connected account."
+      "description": "One content calendar for drafts, scheduled, queued and published posts across every connected account. Drag to reschedule."
     },
     "queue": {
       "title": "Social Media Posting Queue | Social0",
-      "description": "Recurring weekly time slots. Drop posts into the next queue slot instead of picking times every time."
+      "description": "Set recurring weekly time slots, then drop posts into the next open queue slot instead of picking a time for every post."
     },
     "teams": {
       "title": "Teams & Workspaces for Social Scheduling | Social0",
-      "description": "Invite teammates, share workspaces, and collaborate on social publishing with Social0 teams."
+      "description": "Invite teammates, share workspaces and collaborate on social publishing, with admin, member, community and analyst roles."
     },
     "chatgpt": {
       "title": "Publish with ChatGPT via MCP | Social0",
-      "description": "Connect Social0 MCP to ChatGPT and draft, schedule, or publish across platforms from chat."
+      "description": "Connect the Social0 MCP server to ChatGPT, then draft, schedule or publish across all your social platforms from chat."
     },
     "claude": {
       "title": "Publish with Claude via MCP | Social0",
-      "description": "Use Claude with Social0 MCP to draft, schedule, and publish to LinkedIn, X, TikTok, and more."
+      "description": "Use Claude with the Social0 MCP server to draft, schedule and publish to LinkedIn, X, TikTok and more, straight from chat."
     },
     "cursor": {
       "title": "Social0 MCP in Cursor | Social0",
-      "description": "Add Social0 MCP to Cursor and publish social posts from your coding agent."
+      "description": "Add the Social0 MCP server to Cursor and draft, schedule and publish social posts from your coding agent without leaving the editor."
     },
     "openclaw": {
       "title": "Social0 OpenClaw Skill | Social0",
-      "description": "Install the Social0 OpenClaw skill and let your agent publish across platforms."
+      "description": "Install the Social0 OpenClaw skill and let your agent draft, schedule and publish across every network you have connected."
     }
   },
   "blog": {
@@ -802,10 +802,10 @@
       "dateModified": "2026-09-20"
     },
     "x-algorithm-guide": {
-      "title": "How the Twitter (X) Algorithm Works in 2026, From the Code",
-      "description": "X publishes its ranking code. What the 2026 Grok-based Phoenix model predicts, the 48-hour cutoff, dwell time, author diversity, and what it means for your posts.",
+      "title": "Twitter (X) Algorithm 2026: How It Works, From the Code",
+      "description": "What changed in the Twitter (X) algorithm in 2026: the Grok-based Phoenix model, dwell time, the 48-hour cutoff and author diversity, read from X's own code.",
       "datePublished": "2026-09-20",
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-12-12"
     },
     "bluesky-and-threads-for-brands": {
       "title": "Bluesky vs Threads in 2026: Which Is Worth Your Time?",
@@ -826,10 +826,10 @@
       "dateModified": "2026-09-20"
     },
     "instagram-api-rate-limits": {
-      "title": "Instagram API Rate Limits Explained (2026 Developer Guide)",
-      "description": "How Instagram's publishing cap, rolling 24-hour window, container limits, and hourly call quotas actually work — including error code 9 and how to design a publisher around them.",
+      "title": "Instagram API Rate Limits 2026: Publishing Cap, Error 9",
+      "description": "How Instagram's API publishing limit works in 2026: the rolling 24-hour window, why Meta's docs list 25, 50 and 100, what error code 9 means, and how to build around it.",
       "datePublished": "2026-09-12",
-      "dateModified": "2026-09-20"
+      "dateModified": "2026-12-12"
     },
     "social-media-posting-api-guide": {
       "title": "Social Media Posting API: A Developer's Guide (2026)",
@@ -874,10 +874,10 @@
       "dateModified": "2026-11-26"
     },
     "social-media-character-limits": {
-      "title": "Social Media Character Limits 2026: X, TikTok, Instagram and More",
-      "description": "Caption and character limits for X, LinkedIn, Instagram, TikTok, Threads, Bluesky, Pinterest, YouTube, and Facebook — plus what actually counts as a character on each network.",
+      "title": "Social Media Character Limits 2026: Every Platform",
+      "description": "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Pinterest and YouTube, plus how each network counts links and emoji.",
       "datePublished": "2026-08-05",
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-12-12"
     }
   },
   "homeFaqs": [

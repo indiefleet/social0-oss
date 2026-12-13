@@ -103,6 +103,10 @@ export const howToScheduleBlueskyPosts: BlogPost = {
       type: "paragraph",
       text: "Bluesky's default Following feed is chronological, and Discover and custom feeds are built by their own algorithms. A scheduled post arrives as a normal post from your account, so there's no reason for it to be treated differently. Timing matters more on a chronological feed, so schedule for when your followers are online.",
     },
+    {
+      type: "paragraph",
+      text: "Bluesky posts cap at 300 characters and links count in full, which is tighter than most networks you will cross-post to. The [social media character limits table](/blog/social-media-character-limits) shows every network's ceiling side by side.",
+    },
   ],
   faq: [
     {

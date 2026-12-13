@@ -22,7 +22,7 @@ export const TOOLS: ToolPage[] = [
     label: "API",
     metaTitle: "Social Media Publishing API | Social0",
     metaDescription:
-      "REST API to create drafts, upload media, publish, and schedule across 9 platforms with API keys and webhooks.",
+      "REST API to create drafts, upload media, publish and schedule across 9 platforms, with API keys and webhooks on every plan.",
     keywords: [
       "social media api",
       "publish api",
@@ -96,7 +96,7 @@ export const TOOLS: ToolPage[] = [
     label: "AI Agents CLI",
     metaTitle: "Social0 CLI — Publish from the Terminal | Social0",
     metaDescription:
-      "Official social0 CLI for accounts, drafts, media, and publishing. Built for agents and automation.",
+      "Official social0 CLI for accounts, drafts, media and publishing from the terminal. Built for AI agents and automation scripts.",
     keywords: ["social0 cli", "social media cli", "publish from terminal"],
     heroHeadline: "Official CLI for agents and power users",
     heroSubheadline:
@@ -157,7 +157,7 @@ export const TOOLS: ToolPage[] = [
     label: "Webhooks",
     metaTitle: "Publish Webhooks | Social0",
     metaDescription:
-      "Subscribe to signed Social0 webhooks for publish success and failure events.",
+      "Subscribe to signed Social0 webhooks for post.published and post.failed events, with delivery logs and a test button.",
     keywords: ["social media webhooks", "publish webhooks", "social0 webhooks"],
     heroHeadline: "Signed webhooks when posts go live — or fail",
     heroSubheadline:
@@ -215,7 +215,7 @@ export const TOOLS: ToolPage[] = [
     label: "Bulk image tools",
     metaTitle: "Bulk Image Scheduling | Social0",
     metaDescription:
-      "Upload many images and schedule them across days. Bulk image tools on every paid Social0 plan.",
+      "Upload many images at once and schedule them across days and networks. Bulk image tools are on every paid Social0 plan.",
     keywords: ["bulk image scheduling", "batch schedule images", "social0 bulk tools"],
     heroHeadline: "Schedule a week of images in one sitting",
     heroSubheadline:
@@ -277,7 +277,7 @@ export const TOOLS: ToolPage[] = [
     label: "Bulk video tools",
     metaTitle: "Bulk Video Scheduling | Social0",
     metaDescription:
-      "Batch upload and schedule videos across platforms. Social0 bulk video tools (paid plans).",
+      "Batch upload videos and schedule them across days and platforms in one pass. Social0 bulk video tools, on paid plans.",
     keywords: ["bulk video scheduling", "batch schedule videos", "shorts scheduler"],
     heroHeadline: "Batch schedule Shorts, Reels, and TikToks",
     heroSubheadline:
@@ -335,7 +335,7 @@ export const TOOLS: ToolPage[] = [
     label: "Auto-repost",
     metaTitle: "Auto-Repost / Resurface Content | Social0",
     metaDescription:
-      "Automatically resurface evergreen posts on an interval with Social0 auto-repost.",
+      "Automatically resurface your evergreen posts on a repeating interval so good content keeps working. Social0 auto-repost.",
     keywords: ["auto repost", "resurface content", "evergreen scheduling"],
     heroHeadline: "Resurface evergreen posts on autopilot",
     heroSubheadline:
@@ -392,7 +392,7 @@ export const TOOLS: ToolPage[] = [
     label: "Auto-plug",
     metaTitle: "Auto-Plug Engagement Replies | Social0",
     metaDescription:
-      "Add a CTA reply automatically when a post hits engagement thresholds. Social0 auto-plug.",
+      "Add a call-to-action reply automatically once a post hits the engagement threshold you set. Social0 auto-plug.",
     keywords: ["auto plug", "engagement reply", "social media automation"],
     heroHeadline: "Drop a CTA reply when the post starts working",
     heroSubheadline:
@@ -449,7 +449,7 @@ export const TOOLS: ToolPage[] = [
     label: "Content calendar",
     metaTitle: "Social Media Content Calendar | Social0",
     metaDescription:
-      "One calendar for drafts, scheduled, queued, and published posts across every connected account.",
+      "One content calendar for drafts, scheduled, queued and published posts across every connected account. Drag to reschedule.",
     keywords: ["content calendar", "social media calendar", "schedule calendar"],
     heroHeadline: "One calendar for every platform you post to",
     heroSubheadline:
@@ -506,7 +506,7 @@ export const TOOLS: ToolPage[] = [
     label: "Posting queue",
     metaTitle: "Social Media Posting Queue | Social0",
     metaDescription:
-      "Recurring weekly time slots. Drop posts into the next queue slot instead of picking times every time.",
+      "Set recurring weekly time slots, then drop posts into the next open queue slot instead of picking a time for every post.",
     keywords: ["posting queue", "social media queue", "content queue"],
     heroHeadline: "Fill recurring slots instead of picking every timestamp",
     heroSubheadline:
@@ -563,7 +563,7 @@ export const TOOLS: ToolPage[] = [
     label: "Teams",
     metaTitle: "Teams & Workspaces for Social Scheduling | Social0",
     metaDescription:
-      "Invite teammates, share workspaces, and collaborate on social publishing with Social0 teams.",
+      "Invite teammates, share workspaces and collaborate on social publishing, with admin, member, community and analyst roles.",
     keywords: ["social media teams", "collaborative scheduling", "social0 workspaces"],
     heroHeadline: "Invite your team without sharing one login",
     heroSubheadline:
@@ -620,7 +620,7 @@ export const TOOLS: ToolPage[] = [
     label: "ChatGPT MCP",
     metaTitle: "Publish with ChatGPT via MCP | Social0",
     metaDescription:
-      "Connect Social0 MCP to ChatGPT and draft, schedule, or publish across platforms from chat.",
+      "Connect the Social0 MCP server to ChatGPT, then draft, schedule or publish across all your social platforms from chat.",
     keywords: ["chatgpt mcp", "chatgpt social media", "mcp social publishing"],
     heroHeadline: "Let ChatGPT publish through Social0 MCP",
     heroSubheadline:
@@ -678,7 +678,7 @@ export const TOOLS: ToolPage[] = [
     label: "Claude MCP",
     metaTitle: "Publish with Claude via MCP | Social0",
     metaDescription:
-      "Use Claude with Social0 MCP to draft, schedule, and publish to LinkedIn, X, TikTok, and more.",
+      "Use Claude with the Social0 MCP server to draft, schedule and publish to LinkedIn, X, TikTok and more, straight from chat.",
     keywords: ["claude mcp", "claude social media", "anthropic mcp publishing"],
     heroHeadline: "Claude + Social0 MCP = publish from conversation",
     heroSubheadline:
@@ -736,7 +736,7 @@ export const TOOLS: ToolPage[] = [
     label: "Cursor MCP",
     metaTitle: "Social0 MCP in Cursor | Social0",
     metaDescription:
-      "Add Social0 MCP to Cursor and publish social posts from your coding agent.",
+      "Add the Social0 MCP server to Cursor and draft, schedule and publish social posts from your coding agent without leaving the editor.",
     keywords: ["cursor mcp", "cursor social media", "mcp in cursor"],
     heroHeadline: "Publish from Cursor with Social0 MCP",
     heroSubheadline:
@@ -793,7 +793,7 @@ export const TOOLS: ToolPage[] = [
     label: "OpenClaw skill",
     metaTitle: "Social0 OpenClaw Skill | Social0",
     metaDescription:
-      "Install the Social0 OpenClaw skill and let your agent publish across platforms.",
+      "Install the Social0 OpenClaw skill and let your agent draft, schedule and publish across every network you have connected.",
     keywords: ["openclaw social0", "openclaw skill", "agent social publishing"],
     heroHeadline: "OpenClaw skill for Social0 publishing",
     heroSubheadline:

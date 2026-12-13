@@ -3,9 +3,9 @@ import type { BlogPost } from "../blog-types";
 export const instagramApiRateLimits: BlogPost = {
   slug: "instagram-api-rate-limits",
   category: "Engineering",
-  metaTitle: "Instagram API Rate Limits Explained (2026 Developer Guide)",
+  metaTitle: "Instagram API Rate Limits 2026: Publishing Cap, Error 9",
   metaDescription:
-    "How Instagram's publishing cap, rolling 24-hour window, container limits, and hourly call quotas actually work — including error code 9 and how to design a publisher around them.",
+    "How Instagram's API publishing limit works in 2026: the rolling 24-hour window, why Meta's docs list 25, 50 and 100, what error code 9 means, and how to build around it.",
   keywords: [
     "instagram api rate limits",
     "instagram publishing limit",
@@ -14,13 +14,22 @@ export const instagramApiRateLimits: BlogPost = {
     "instagram content publishing api",
     "instagram api quota",
   ],
-  title: "Instagram API rate limits, explained properly",
+  title: "Instagram API rate limits in 2026: publishing cap, error code 9 and call quotas",
   excerpt:
-    "The publishing cap is not a daily reset, the documented numbers contradict each other, and error code 9 does not mean what it says. Here is how the limits actually behave and how to build against them.",
+    "The Instagram API publishing limit is a rolling 24-hour window per account, not a daily reset, and Meta's documentation gives conflicting numbers. Here is how the cap, error code 9 and the call quotas behave, and how to build against them.",
   datePublished: "2026-09-12",
-  dateModified: "2026-09-20",
+  dateModified: "2026-12-12",
   readingMinutes: 9,
   body: [
+    {
+      type: "paragraph",
+      text: "**Short answer:** each Instagram account can publish a fixed number of posts through the API in a rolling 24-hour window, not a daily reset. Meta's documentation currently gives different numbers in different places, so read the account's real quota from the API and, until you do, plan for 25. Hitting the cap returns error code 9.",
+    },
+    {
+      type: "callout",
+      title: "Last checked 12 December 2026",
+      text: "As of 12 December 2026, Meta's `content_publishing_limit` reference page gives 50 posts per 24 hours, one version of the Content Publishing guide says 100, and the original 2021 launch said 25. That conflict is why this guide recommends reading the quota from the API instead of hard-coding a number.",
+    },
     {
       type: "paragraph",
       text: "Instagram's publishing limits cause more confused support tickets than any other platform, for three reasons: the window is rolling rather than daily, the official documentation gives contradictory numbers, and the error you get back is generic.",
@@ -41,6 +50,10 @@ export const instagramApiRateLimits: BlogPost = {
       type: "callout",
       title: "Design for 25",
       text: "When a platform's documentation contradicts itself, build against the **most conservative** number you have seen. If your system assumes 50 and the real limit is 25, you discover it as a production failure on a customer's launch day.",
+    },
+    {
+      type: "paragraph",
+      text: "You do not have to guess. Meta exposes the account's current usage and its total quota at the `content_publishing_limit` endpoint of the Instagram Graph API (`quota_usage` and `config.quota_total`), so a publisher can read the real number per account instead of hard-coding one.",
     },
     {
       type: "paragraph",
@@ -181,9 +194,9 @@ export const instagramApiRateLimits: BlogPost = {
     },
     {
       type: "cta",
-      text: "Per-account publishing that isolates failures and spreads bulk schedules.",
+      text: "Social0 publishes to Instagram per account, isolates a rate-limited account from the rest, and spreads bulk schedules across days. Free for 3 accounts; Creator is $29.90/mo.",
       href: "/features/instagram-scheduler",
-      label: "See the Instagram scheduler",
+      label: "Schedule Instagram posts with Social0",
     },
     {
       type: "heading",
@@ -244,5 +257,7 @@ export const instagramApiRateLimits: BlogPost = {
     "social-media-posting-api-guide",
     "why-scheduled-posts-fail",
     "social-media-video-specs",
+    "how-to-schedule-instagram-posts",
+    "how-to-automate-instagram-posts",
   ],
 };

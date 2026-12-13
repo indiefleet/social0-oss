@@ -222,13 +222,24 @@ export const homePageTitle =
 export const homePageDescription =
   "Publish and schedule across 9 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free.";
 
+/**
+ * /home is the noindex, canonical-to-/ copy of the landing page, but crawlers
+ * still fetch it, so it gets its own title and description instead of
+ * duplicating the homepage's.
+ */
+export const homeAppPageTitle =
+  "Social0 Home: Social Media Scheduler and API for AI Agents";
+
+export const homeAppPageDescription =
+  "Home of Social0: publish and schedule across 9 platforms, or let ChatGPT, Claude and your agents post through MCP, API and CLI.";
+
 export function buildHomeMetadata(path: "/" | "/home" = "/"): PageMetadata {
   const url = absoluteUrl(path);
   const canonical = absoluteUrl("/");
 
   return {
-    title: homePageTitle,
-    description: homePageDescription,
+    title: path === "/home" ? homeAppPageTitle : homePageTitle,
+    description: path === "/home" ? homeAppPageDescription : homePageDescription,
     keywords: [
       "social media scheduler",
       "AI social media agent",

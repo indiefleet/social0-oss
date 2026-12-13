@@ -199,7 +199,7 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
     foldLabel: "",
     metaTitle: "Facebook Post Preview & Character Counter (Free) | Social0",
     metaDescription:
-      "Preview your Facebook Page post and count characters against the 63,206 limit. Free, no signup.",
+      "Preview your Facebook Page post and count characters against the 63,206 limit. Free, no signup, then schedule it with Social0.",
     intro:
       "Facebook allows very long posts (63,206 characters), but long posts are folded behind \"See more\". Paste yours to count it and preview it.",
     limits: ["Post: 63,206 characters.", "Longer posts are folded behind \"See more\" in the feed."],
@@ -225,7 +225,7 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
     foldLabel: "",
     metaTitle: "TikTok Caption Character Counter & Preview (Free) | Social0",
     metaDescription:
-      "Count your TikTok caption against the 4,000-character limit and preview it. Free, no signup.",
+      "Count your TikTok caption against the 4,000-character limit and preview it. Free, no signup, then schedule it with Social0.",
     intro:
       "TikTok captions can run up to 4,000 characters, though only the first lines show over the video. Paste your caption to check it.",
     limits: ["Caption: 4,000 characters.", "Only the first lines show over the video until someone taps it."],

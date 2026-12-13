@@ -157,6 +157,10 @@ export const howToScheduleLinkedinPosts: BlogPost = {
       type: "paragraph",
       text: "LinkedIn is a weekday network, and most of its audience reads during working hours in their own time zone. Start with the defaults in [the best time to post guide](/blog/best-time-to-post-on-social-media), then check your own post analytics after a few weeks. Two or three good posts a week, every week, beat a daily burst you can't keep up.",
     },
+    {
+      type: "paragraph",
+      text: "LinkedIn posts can run to 3,000 characters, but only the first 140 to 210 or so show before “see more”. The [social media character limits table](/blog/social-media-character-limits) has the ceiling and the fold for every network.",
+    },
   ],
   faq: [
     {

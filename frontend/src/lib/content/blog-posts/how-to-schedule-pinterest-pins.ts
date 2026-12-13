@@ -95,6 +95,10 @@ export const howToSchedulePinterestPins: BlogPost = {
       href: "/features/pinterest-scheduler",
       label: "See the Pinterest scheduler",
     },
+    {
+      type: "paragraph",
+      text: "Pin descriptions cap at 500 characters, and the title is a separate, shorter field. The [social media character limits table](/blog/social-media-character-limits) lists the ceiling for every network you might cross-post to.",
+    },
   ],
   faq: [
     {

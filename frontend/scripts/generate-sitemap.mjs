@@ -333,7 +333,7 @@ const STATIC_ROUTE_META = {
   "/data-deletion": {
     title: "Data Deletion | Social0",
     description:
-      "How to delete your Social0 account or request deletion of your account data.",
+      "How to delete your Social0 account in Settings, or email privacy@social0.app to request deletion of your account data.",
   },
   "/about": {
     title: "About Social0: who builds it and what makes it different",
@@ -352,12 +352,12 @@ const STATIC_ROUTE_META = {
   },
   "/llms.txt": {
     title: "Social0 llms.txt",
-    description: "Machine-readable product summary for AI systems.",
+    description: "Machine-readable summary of Social0 for AI systems: what it does, supported networks, pricing, API, MCP and CLI links.",
   },
   "/home": {
-    title: "Social0: Social Media Scheduler and API for AI Agents",
+    title: "Social0 Home: Social Media Scheduler and API for AI Agents",
     description:
-      "Publish and schedule across 9 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free.",
+      "Home of Social0: publish and schedule across 9 platforms, or let ChatGPT, Claude and your agents post through MCP, API and CLI.",
     noindex: true,
   },
 };
@@ -373,6 +373,54 @@ function metaRecord(entries) {
       },
     ]),
   );
+}
+
+/** Shortest meta description a crawler audit accepts (Ahrefs flags anything under 110). */
+const MIN_META_DESCRIPTION = 110;
+
+/**
+ * Build-time guard for every title and description that reaches the edge
+ * middleware: a description under MIN_META_DESCRIPTION, or a title or
+ * description shared by two routes, fails the build instead of shipping.
+ * Fix the source text (content files or STATIC_ROUTE_META), not this check.
+ */
+function assertMetaQuality(routeMeta) {
+  const prefixes = {
+    features: "/features/",
+    alternatives: "/alternatives/",
+    tools: "/tools/",
+    blog: "/blog/",
+  };
+  const problems = [];
+  const titles = new Map();
+  const descriptions = new Map();
+  const note = (map, text, route) => map.set(text, [...(map.get(text) ?? []), route]);
+
+  for (const [group, entries] of Object.entries(routeMeta)) {
+    if (group === "generatedAt" || group === "homeFaqs") continue;
+    for (const [key, entry] of Object.entries(entries)) {
+      const route = group === "static" ? key : `${prefixes[group]}${key}`;
+      // /llms.txt is a plain-text file, not an HTML page a crawler audits.
+      if (route === "/llms.txt") continue;
+      if (entry.description.length < MIN_META_DESCRIPTION) {
+        problems.push(
+          `${route}: meta description is ${entry.description.length} chars (min ${MIN_META_DESCRIPTION})`,
+        );
+      }
+      note(titles, entry.title, route);
+      note(descriptions, entry.description, route);
+    }
+  }
+  for (const [label, map] of [["title", titles], ["meta description", descriptions]]) {
+    for (const [text, routes] of map) {
+      if (routes.length > 1) {
+        problems.push(`duplicate ${label} on ${routes.join(", ")}: "${text.slice(0, 70)}"`);
+      }
+    }
+  }
+  if (problems.length) {
+    throw new Error(`Route meta quality check failed:\n  ${problems.join("\n  ")}`);
+  }
 }
 
 function generateRouteMetaJson() {
@@ -720,6 +768,8 @@ ${e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>\n` : ""}    <changefreq>${e.c
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(functionsDir, { recursive: true });
+const routeMeta = generateRouteMetaJson();
+assertMetaQuality(routeMeta);
 fs.writeFileSync(path.join(outDir, "sitemap.xml"), xml);
 // llms.txt spec: list entries are markdown links ("- [Label](url)").
 fs.writeFileSync(
@@ -734,7 +784,7 @@ if (fs.existsSync(openapiSrc)) {
 }
 fs.writeFileSync(
   path.join(functionsDir, "route-meta.generated.json"),
-  `${JSON.stringify(generateRouteMetaJson(), null, 2)}\n`,
+  `${JSON.stringify(routeMeta, null, 2)}\n`,
 );
 console.log(
   `Wrote sitemap.xml (${entries.length} URLs), llms.txt, feed.xml, ai/*.json, openapi.json copy, and route-meta.generated.json`,

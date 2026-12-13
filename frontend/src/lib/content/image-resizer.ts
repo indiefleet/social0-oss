@@ -202,7 +202,7 @@ export const RESIZER_PLATFORMS: ResizerPlatform[] = [
     name: "Threads",
     metaTitle: "Threads Image Resizer: Post Sizes (Free) | Social0",
     metaDescription:
-      "Resize images for Threads posts: 1080x1350 portrait or 1080x1080 square. Crop or fit, free, nothing uploaded.",
+      "Resize images for Threads posts: 1080x1350 portrait or 1080x1080 square. Crop or fit, free, and nothing leaves your browser.",
     formats: [
       { label: "Portrait post", w: 1080, h: 1350 },
       { label: "Square post", w: 1080, h: 1080 },

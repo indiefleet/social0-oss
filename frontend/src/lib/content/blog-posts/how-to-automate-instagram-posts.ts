@@ -103,6 +103,10 @@ export const howToAutomateInstagramPosts: BlogPost = {
       href: "/features/instagram-scheduler",
       label: "Start automating Instagram",
     },
+    {
+      type: "paragraph",
+      text: "Automation runs into Instagram's publishing cap sooner than people expect. The cap is a rolling 24-hour window per account, and Meta's documentation gives conflicting numbers, so read [Instagram API rate limits](/blog/instagram-api-rate-limits) before you queue a large batch, and keep captions inside Instagram's 2,200 characters ([character limits for every network](/blog/social-media-character-limits)).",
+    },
   ],
   faq: [
     {

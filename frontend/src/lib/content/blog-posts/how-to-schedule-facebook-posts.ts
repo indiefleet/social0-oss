@@ -97,6 +97,10 @@ export const howToScheduleFacebookPosts: BlogPost = {
         "**Timing:** start from [the best time to post guide](/blog/best-time-to-post-on-social-media), then use your Page's insights.",
       ],
     },
+    {
+      type: "paragraph",
+      text: "Facebook allows 63,206 characters, but feeds fold long posts behind “See more”. See the [social media character limits table](/blog/social-media-character-limits) for where each network cuts a caption.",
+    },
   ],
   faq: [
     {

@@ -23,12 +23,13 @@ const CRON_JOBS: Record<string, readonly string[]> = {
   "0 6 * * *": ["token-health", "billing-zombie-cleanup", "agency-extra-accounts"],
 };
 
+// Worker entry modules may only export handlers: a plain exported const/function breaks workerd/Miniflare.
 /** API down this many minutes in a row before an email (one blip isn't an outage). */
-export const DOWN_ALERT_AFTER_CHECKS = 2;
+const DOWN_ALERT_AFTER_CHECKS = 2;
 /** At most one publish-failure email per this many seconds. */
 const PUBLISH_ALERT_COOLDOWN_SEC = 3 * 60 * 60;
 /** Email when the X API pay-per-use balance drops below this (USD); again daily while low. */
-export const X_CREDITS_ALERT_USD = 3;
+const X_CREDITS_ALERT_USD = 3;
 
 function apiBase(env: Env): string {
   const base = env.API_BASE_URL?.replace(/\/$/, "");
@@ -77,7 +78,7 @@ async function apiHealthy(env: Env): Promise<boolean> {
 export type UptimeState = { fails: number; downSince: string | null; alerted: boolean };
 
 /** Pure transition for the uptime watchdog: new state, and what to email. */
-export function nextUptimeState(
+function nextUptimeState(
   prev: UptimeState,
   healthy: boolean,
   now: Date,

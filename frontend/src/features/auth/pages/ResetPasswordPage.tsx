@@ -15,7 +15,7 @@ function ResetPasswordContent() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const emailParam = searchParams.get("email") ?? "";
-  const [email] = useState(decodeURIComponent(emailParam));
+  const [email] = useState(emailParam);
   const [otp, setOtp] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

@@ -15,6 +15,7 @@ import { ALTERNATIVES } from "../src/lib/content/alternatives";
 import { CATALOG_ALTERNATIVES } from "../src/lib/content/alternatives-catalog";
 import type { AlternativePage } from "../src/lib/content/alternative-page-types";
 import { parseInline, slugifyHeading, type InlineNode } from "../src/lib/rich-text";
+import routeMeta from "../functions/route-meta.generated.json";
 
 const SITE = "https://social0.app";
 const AUTHOR = "Abhishek BR";
@@ -237,6 +238,69 @@ function alternativePage(a: AlternativePage): CrawlerPage {
   return { html, faqs: a.faq };
 }
 
+/**
+ * Hub pages (/blog, /features, /tools, /alternatives) are React lists, so a
+ * crawler that doesn't run JavaScript would find no link to most of what they
+ * list. These plain-HTML lists give every indexable page an inbound link from
+ * its hub. Catalog comparisons marked noindex in route-meta stay unlisted.
+ */
+function blogHubPage(): CrawlerPage {
+  const items = BLOG_POSTS.map(
+    (p) => `<li><a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a>: ${inline(p.excerpt)}</li>`,
+  ).join("");
+  const html = article(
+    `<h1>Notes on publishing to nine networks at once</h1><p>Platform specs we keep current because our own composer enforces them, strategy that survives a busy month, and the engineering behind reliable scheduled publishing.</p>` +
+      `<h2>All guides</h2><ul>${items}</ul>` +
+      `<p><a href="${SITE}/features">Platform schedulers</a> · <a href="${SITE}/pricing">Pricing</a> · <a href="${SITE}/">Social0</a></p>`,
+  );
+  return { html, faqs: [] };
+}
+
+function featuresHubPage(): CrawlerPage {
+  const items = FEATURES.map(
+    (f) => `<li><a href="${SITE}/features/${f.slug}">${esc(f.heroHeadline)}</a>: ${inline(f.heroSubheadline)}</li>`,
+  ).join("");
+  const html = article(
+    `<h1>Scheduling for every platform you use</h1><p>One composer for X, LinkedIn, Instagram, TikTok, YouTube, Pinterest, Threads, Bluesky and Facebook Pages.</p>` +
+      `<h2>Platform schedulers</h2><ul>${items}</ul>` +
+      `<p><a href="${SITE}/pricing">Pricing</a> · <a href="${SITE}/tools">Tools</a> · <a href="${SITE}/">Social0</a></p>`,
+  );
+  return { html, faqs: [] };
+}
+
+function toolsHubPage(): CrawlerPage {
+  const items = TOOLS.map(
+    (t) => `<li><a href="${SITE}/tools/${t.slug}">${esc(t.heroHeadline)}</a>: ${inline(t.heroSubheadline)}</li>`,
+  ).join("");
+  const html = article(
+    `<h1>Everything that plugs into Social0</h1><p>API, MCP, CLI, webhooks, bulk tools, calendar, queue and teams.</p>` +
+      `<h2>Tools and integrations</h2><ul>${items}</ul>` +
+      `<p><a href="${SITE}/free-tools">Free tools</a> · <a href="${SITE}/pricing">Pricing</a> · <a href="${SITE}/">Social0</a></p>`,
+  );
+  return { html, faqs: [] };
+}
+
+function alternativesHubPage(): CrawlerPage {
+  const noindex = new Set(
+    Object.entries(routeMeta.alternatives as Record<string, { noindex?: boolean }>)
+      .filter(([, m]) => m.noindex)
+      .map(([slug]) => slug),
+  );
+  const seen = new Set<string>();
+  const items: string[] = [];
+  for (const a of [...ALTERNATIVES, ...CATALOG_ALTERNATIVES]) {
+    if (seen.has(a.slug) || noindex.has(a.slug)) continue;
+    seen.add(a.slug);
+    items.push(`<li><a href="${SITE}/alternatives/${a.slug}">${esc(a.competitorName)} alternative</a>: ${inline(a.heroSubheadline)}</li>`);
+  }
+  const html = article(
+    `<h1>Social0 vs popular schedulers</h1><p>Straight comparisons for creators evaluating a switch: what Social0 does differently, and who it's for.</p>` +
+      `<h2>Comparisons</h2><ul>${items.join("")}</ul>` +
+      `<p><a href="${SITE}/pricing">Pricing</a> · <a href="${SITE}/features">Platform schedulers</a> · <a href="${SITE}/">Social0</a></p>`,
+  );
+  return { html, faqs: [] };
+}
+
 export function buildCrawlerPages(): Record<string, CrawlerPage> {
   const pages: Record<string, CrawlerPage> = {};
   for (const post of BLOG_POSTS) pages[`/blog/${post.slug}`] = blogPage(post);
@@ -246,6 +310,10 @@ export function buildCrawlerPages(): Record<string, CrawlerPage> {
   for (const t of STANDALONE_TOOLS) pages[freeToolPath(t.slug)] = standaloneToolPage(t);
   pages[IMAGE_RESIZER_PATH] = resizerHubPage();
   pages["/free-tools"] = freeToolsHubPage();
+  pages["/blog"] = blogHubPage();
+  pages["/features"] = featuresHubPage();
+  pages["/tools"] = toolsHubPage();
+  pages["/alternatives"] = alternativesHubPage();
   for (const p of RESIZER_PLATFORMS) pages[resizerPath(p.slug)] = resizerPage(p);
   const seen = new Set<string>();
   for (const a of [...ALTERNATIVES, ...CATALOG_ALTERNATIVES]) {

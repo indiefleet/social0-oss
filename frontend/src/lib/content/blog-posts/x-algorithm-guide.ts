@@ -3,9 +3,9 @@ import type { BlogPost } from "../blog-types";
 export const xAlgorithmGuide: BlogPost = {
   slug: "x-algorithm-guide",
   category: "Strategy",
-  metaTitle: "How the Twitter (X) Algorithm Works in 2026, From the Code",
+  metaTitle: "Twitter (X) Algorithm 2026: How It Works, From the Code",
   metaDescription:
-    "X publishes its ranking code. What the 2026 Grok-based Phoenix model predicts, the 48-hour cutoff, dwell time, author diversity, and what it means for your posts.",
+    "What changed in the Twitter (X) algorithm in 2026: the Grok-based Phoenix model, dwell time, the 48-hour cutoff and author diversity, read from X's own code.",
   keywords: [
     "twitter algorithm",
     "x algorithm",
@@ -15,13 +15,22 @@ export const xAlgorithmGuide: BlogPost = {
     "x algorithm open source",
     "x for you feed ranking",
   ],
-  title: "How the Twitter (X) algorithm works in 2026",
+  title: "How the Twitter (X) algorithm works in 2026: what changed and what to post",
   excerpt:
     "X publishes the code that builds the For You feed. In 2026 it's a Grok-based model called Phoenix that predicts about two dozen actions per post, from replies and dwell time to blocks and reports. Here is what the code says, and what it means for what you post.",
   datePublished: "2026-09-20",
-  dateModified: "2026-11-26",
+  dateModified: "2026-12-12",
   readingMinutes: 9,
   body: [
+    {
+      type: "paragraph",
+      text: "**Short answer:** the Twitter algorithm is now the X algorithm, and in 2026 it is a Grok-based model called Phoenix that predicts about two dozen actions per post (replies, dwell time, shares, blocks, reports) and adds them up with fixed weights. Posts older than 48 hours are never recommended. The sections below cover what that means for what you post.",
+    },
+    {
+      type: "callout",
+      title: "Last edited 12 December 2026",
+      text: "The code analysis below reflects the xai-org/x-algorithm repository as of November 2026. X adds dated release notes there as it changes, so check them for anything newer.",
+    },
     {
       type: "paragraph",
       text: "X is the only major network whose feed-ranking code is public. The current version lives in the **xai-org/x-algorithm** repository on GitHub (Apache 2.0), and X adds dated release notes as it changes. This guide is based on that repository as of November 2026. Where it repeats what creators observe but the code doesn't state, it says so.",
@@ -141,9 +150,9 @@ export const xAlgorithmGuide: BlogPost = {
     },
     {
       type: "cta",
-      text: "Write X threads once and schedule them with Threads and Bluesky.",
+      text: "Posts get no recommendation after 48 hours, so timing matters. Schedule X posts for when you can reply, and send the same thread to Threads and Bluesky. Free for 3 accounts; Creator is $29.90/mo.",
       href: "/features/twitter-scheduler",
-      label: "See the X scheduler",
+      label: "Schedule X posts with Social0",
     },
     {
       type: "heading",
@@ -201,6 +210,7 @@ export const xAlgorithmGuide: BlogPost = {
   ],
   relatedSlugs: [
     "how-to-schedule-x-posts",
+    "social-media-character-limits",
     "bluesky-and-threads-for-brands",
     "linkedin-algorithm-guide",
   ],

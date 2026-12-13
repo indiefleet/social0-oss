@@ -9,7 +9,13 @@ export function scrollToHash(
   hash: string,
   behavior: ScrollBehavior = "smooth",
 ): boolean {
-  const id = decodeURIComponent(hash.replace(/^#/, "").trim());
+  const raw = hash.replace(/^#/, "").trim();
+  let id = raw;
+  try {
+    id = decodeURIComponent(raw);
+  } catch {
+    // Malformed escape such as "#%": use the raw text instead of crashing the page.
+  }
   if (!id) return false;
 
   const el = document.getElementById(id);

@@ -3,9 +3,9 @@ import type { BlogPost } from "../blog-types";
 export const socialMediaCharacterLimits: BlogPost = {
   slug: "social-media-character-limits",
   category: "Platform specs",
-  metaTitle: "Social Media Character Limits 2026: X, TikTok, Instagram and More",
+  metaTitle: "Social Media Character Limits 2026: Every Platform",
   metaDescription:
-    "Caption and character limits for X, LinkedIn, Instagram, TikTok, Threads, Bluesky, Pinterest, YouTube, and Facebook — plus what actually counts as a character on each network.",
+    "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Pinterest and YouTube, plus how each network counts links and emoji.",
   keywords: [
     "social media character limits",
     "social media caption length",
@@ -16,13 +16,22 @@ export const socialMediaCharacterLimits: BlogPost = {
     "bluesky character limit",
     "tiktok caption limit",
   ],
-  title: "Social media character limits in 2026: every platform in one table",
+  title: "Social media character limits in 2026: X, Instagram, TikTok, LinkedIn and more",
   excerpt:
-    "Nine networks, nine different ceilings — and three different ideas of what a character even is. Here is the full table, the counting rules that trip people up, and how to write one caption that survives all of them.",
+    "X allows 280 characters, Instagram 2,200, LinkedIn 3,000 and Bluesky 300. Here is the full 2026 table for all nine networks, how each one counts a character, and how to write one caption that fits them all.",
   datePublished: "2026-08-05",
-  dateModified: "2026-11-26",
+  dateModified: "2026-12-12",
   readingMinutes: 9,
   body: [
+    {
+      type: "paragraph",
+      text: "**Quick answer:** X 280 (25,000 with Premium), Bluesky 300, Threads 500, Pinterest 500, Instagram 2,200, LinkedIn 3,000, TikTok 2,200 for video captions sent through its API (4,000 for photo descriptions), YouTube 5,000, Facebook 63,206. The full table and the counting rules are below.",
+    },
+    {
+      type: "callout",
+      title: "Last checked 12 December 2026",
+      text: "This table was checked on 12 December 2026 against the limits Social0's composer enforces when it publishes. Networks change limits without much notice, so if a publish fails with a length error, trust the error over this page.",
+    },
     {
       type: "paragraph",
       text: "Every cross-posting workflow eventually hits the same wall: you write one good caption, send it to five networks, and two of them truncate it. The fix is not writing shorter — it is knowing exactly where each ceiling sits, and which ceiling binds first.",
@@ -194,9 +203,9 @@ export const socialMediaCharacterLimits: BlogPost = {
     },
     {
       type: "cta",
-      text: "Write once, override only where a network forces you to.",
-      href: "/features",
-      label: "See the per-platform composer",
+      text: "Write one caption, see the binding limit as you pick accounts, and schedule to all nine networks. Free for 3 accounts; Creator is $29.90/mo.",
+      href: "/pricing",
+      label: "Start free with Social0",
     },
     {
       type: "heading",
@@ -229,6 +238,16 @@ export const socialMediaCharacterLimits: BlogPost = {
     },
   ],
   faq: [
+    {
+      question: "What is the TikTok caption character limit?",
+      answer:
+        "Video captions sent through TikTok's API, which is what schedulers use, are capped at 2,200 characters. Photo descriptions allow 4,000 and photo titles 90. The TikTok app itself lets you type up to 4,000 into a video caption.",
+    },
+    {
+      question: "What is the Instagram caption character limit?",
+      answer:
+        "2,200 characters, including hashtags, and no more than 5 hashtags since December 2025. Only roughly the first 125 characters show before the “more” link, so lead with the hook.",
+    },
     {
       question: "What is the character limit on X in 2026?",
       answer:
@@ -264,5 +283,7 @@ export const socialMediaCharacterLimits: BlogPost = {
     "social-media-video-specs",
     "social-media-image-sizes",
     "cross-posting-vs-repurposing",
+    "how-to-schedule-x-posts",
+    "how-to-schedule-instagram-posts",
   ],
 };

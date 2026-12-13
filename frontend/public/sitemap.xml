@@ -31,21 +31,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://social0.app/developers.md</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://social0.app/auth.md</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://social0.app/openapi.json</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://social0.app/privacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
@@ -64,11 +49,6 @@
     <loc>https://social0.app/data-deletion</loc>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://social0.app/llms.txt</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://social0.app/features</loc>
@@ -655,7 +635,7 @@
   </url>
   <url>
     <loc>https://social0.app/blog/x-algorithm-guide</loc>
-    <lastmod>2026-11-26T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -679,7 +659,7 @@
   </url>
   <url>
     <loc>https://social0.app/blog/instagram-api-rate-limits</loc>
-    <lastmod>2026-09-20T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -727,7 +707,7 @@
   </url>
   <url>
     <loc>https://social0.app/blog/social-media-character-limits</loc>
-    <lastmod>2026-11-26T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-12T00:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

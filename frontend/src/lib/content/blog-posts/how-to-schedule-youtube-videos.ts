@@ -125,6 +125,10 @@ export const howToScheduleYoutubeVideos: BlogPost = {
       type: "paragraph",
       text: "Start from the platform defaults in [the best time to post guide](/blog/best-time-to-post-on-social-media). Then open **Analytics → Audience** in YouTube Studio: the \"When your viewers are on YouTube\" chart shows the hours your own viewers are active. Scheduling one to two hours before the peak gives the video time to pick up its first views.",
     },
+    {
+      type: "paragraph",
+      text: "YouTube descriptions cap at 5,000 characters and titles at 100. The [social media character limits table](/blog/social-media-character-limits) lists the same limits for every other network.",
+    },
   ],
   faq: [
     {

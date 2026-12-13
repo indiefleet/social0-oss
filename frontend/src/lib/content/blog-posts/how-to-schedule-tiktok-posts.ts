@@ -145,6 +145,10 @@ export const howToScheduleTiktokPosts: BlogPost = {
       type: "paragraph",
       text: "Scheduling only helps if you pick good times. Start from the platform defaults in [the best time to post guide](/blog/best-time-to-post-on-social-media), then move toward the hours your own TikTok analytics show your followers are active. Consistency beats perfect timing: a steady three posts a week tends to do more than a burst of ten followed by silence.",
     },
+    {
+      type: "paragraph",
+      text: "TikTok caption limits differ between the app and the API that schedulers use, which is a common reason a scheduled caption is rejected. The [social media character limits table](/blog/social-media-character-limits) explains the difference and lists every other network's ceiling.",
+    },
   ],
   faq: [
     {
