@@ -213,6 +213,9 @@ export async function setSubscription(
     pendingPlanTier?: null;
     downgradeReason?: null;
     extraAccounts?: number;
+    paymentFailedAt?: null;
+    cancelledAt?: null;
+    planEndedAt?: null;
   } = {
     subscriptionTier: data.tier,
     subscriptionExpiresAt: data.expiresAt,
@@ -231,6 +234,11 @@ export async function setSubscription(
         : effectiveExtraAccounts(data.tier, data.extraAccounts);
   if (extraAccounts !== undefined) {
     conflictPatch.extraAccounts = extraAccounts;
+  }
+  if (isPaidTier) {
+    conflictPatch.paymentFailedAt = null;
+    conflictPatch.cancelledAt = null;
+    conflictPatch.planEndedAt = null;
   }
   if (!isPaidTier) {
     // The plan ended (on_hold, cancelled/expired, zombie revert): a change

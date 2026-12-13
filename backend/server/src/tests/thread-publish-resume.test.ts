@@ -39,6 +39,7 @@ vi.mock("../lib/token-refresh.js", () => ({
   REFRESHABLE_PLATFORMS: new Set<string>(),
 }));
 vi.mock("../lib/linkedin-media.js", () => ({}));
+vi.mock("../lib/spend-caps.js", () => ({ takeXWrite: vi.fn().mockResolvedValue(null) }));
 vi.mock("../lib/twitter-media.js", () => ({
   uploadTwitterImage: vi.fn(),
   uploadTwitterVideo: vi.fn(),

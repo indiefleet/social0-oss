@@ -58,6 +58,14 @@ export async function setSubscriptionIfCanonical(
     customerId: data.customerId,
     // A paid plan always marks the trial as used (setSubscription's GREATEST).
     hasUsedTrial: true,
+    paymentFailedAt: null,
+    planEndedAt: null,
+    // A cancel made in the Dodo portal is first seen here; keep the first time.
+    ...(data.cancelAtPeriodEnd === true
+      ? { cancelledAt: sql`coalesce(${userSettings.cancelledAt}, now())` }
+      : data.cancelAtPeriodEnd === false
+        ? { cancelledAt: null }
+        : {}),
     ...(data.cancelAtPeriodEnd !== undefined
       ? { subscriptionCancelAtPeriodEnd: data.cancelAtPeriodEnd }
       : {}),
@@ -78,7 +86,11 @@ export async function setSubscriptionIfCanonical(
   const sameSubscription = sql`${userSettings.subscriptionId} IS NOT DISTINCT FROM ${data.subscriptionId}`;
   const rows = await db
     .insert(userSettings)
-    .values({ userId, ...plan })
+    .values({
+      userId,
+      ...plan,
+      cancelledAt: data.cancelAtPeriodEnd ? new Date() : null,
+    })
     .onConflictDoUpdate({
       target: userSettings.userId,
       set: {

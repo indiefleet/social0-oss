@@ -131,6 +131,13 @@ const ACCOUNT_BUDGET: Record<string, Partial<Record<PlatformReadKind, ReadBudget
  * above what one tenant can spend so a single busy user never trips it.
  */
 const GLOBAL_BUDGET: Record<string, Partial<Record<PlatformReadKind, ReadBudget>>> = {
+  // X bills per read: a daily spend ceiling (2,000 calls), then cached copies.
+  twitter_x: {
+    inbox_comments: { tokens: 400, window: "24 h" },
+    inbox_dms: { tokens: 300, window: "24 h" },
+    inbox_dm_thread: { tokens: 600, window: "24 h" },
+    analytics: { tokens: 700, window: "24 h" },
+  },
   bluesky: {
     inbox_comments: { tokens: 300, window: "1 m" },
     inbox_dms: { tokens: 150, window: "1 m" },
@@ -148,6 +155,9 @@ const GLOBAL_BUDGET: Record<string, Partial<Record<PlatformReadKind, ReadBudget>
     analytics: { tokens: 600, window: "1 m" },
   },
 };
+
+/** One X account's share of a day, so it cannot drain the shared ceiling. */
+const X_ACCOUNT_DAILY: ReadBudget = { tokens: 100, window: "24 h" };
 
 const FALLBACK_ACCOUNT_BUDGET: ReadBudget = { tokens: 15, window: "1 m" };
 const FALLBACK_GLOBAL_BUDGET: ReadBudget = { tokens: 300, window: "1 m" };
@@ -315,6 +325,17 @@ function getGlobalOutboundLimiter(platform: string, kind: PlatformReadKind): Rat
     globalOutboundLimiters.set(id, limiter);
   }
   return limiter;
+}
+
+let xAccountDaily: Ratelimit | null | undefined;
+function getXAccountDailyLimiter(): Ratelimit | null {
+  if (!redis) return null;
+  xAccountDaily ??= slidingWindowLimiter(
+    X_ACCOUNT_DAILY.tokens,
+    X_ACCOUNT_DAILY.window,
+    "rl:out:x_account_day",
+  );
+  return xAccountDaily;
 }
 
 function parseEnvelope<T>(raw: unknown): { data: T; cachedAt: number } | null {
@@ -627,6 +648,9 @@ async function acquireOutboundPermit(
 ): Promise<OutboundPermit> {
   const limiters: Array<[Ratelimit | null, string]> = [
     [getOutboundLimiter(platform, kind, purpose), accountId],
+    ...(platform === "twitter_x" && redis
+      ? ([[getXAccountDailyLimiter(), `${kind}:${accountId}`]] as Array<[Ratelimit | null, string]>)
+      : []),
     [getGlobalOutboundLimiter(platform, kind), "global"],
   ];
   for (const [limiter, id] of limiters) {

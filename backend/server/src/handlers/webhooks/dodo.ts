@@ -3,7 +3,7 @@ import { Webhook } from "standardwebhooks";
 import DodoPayments from "dodopayments";
 import { db } from "../../db/index.js";
 import { user, userSettings } from "../../db/schema.js";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import {
   setSubscription,
   setSubscriptionIfCanonical,
@@ -562,6 +562,11 @@ async function handleSubscriptionOnHold(payload: {
     subscriptionId: null,
     customerId: data.customer?.customer_id ?? null,
   });
+  // Drives the dashboard's "Update card" banner.
+  await db
+    .update(userSettings)
+    .set({ paymentFailedAt: sql`coalesce(${userSettings.paymentFailedAt}, now())` })
+    .where(eq(userSettings.userId, userId));
   await syncConnectedAccountsToLimit(userId).catch((e) =>
     console.error("[dodo webhook] syncConnectedAccountsToLimit failed:", e),
   );
@@ -648,6 +653,20 @@ async function handleSubscriptionCancelledOrExpired(payload: {
     subscriptionId: null,
     customerId: null,
   });
+  // SQL reads the old row, so the CASE still sees payment_failed_at: a plan
+  // that died in dunning is not the user cancelling.
+  await db
+    .update(userSettings)
+    .set({
+      planEndedAt: sql`coalesce(${userSettings.planEndedAt}, now())`,
+      ...(data.status === "cancelled"
+        ? {
+            cancelledAt: sql`CASE WHEN ${userSettings.paymentFailedAt} IS NULL THEN coalesce(${userSettings.cancelledAt}, now()) ELSE ${userSettings.cancelledAt} END`,
+          }
+        : {}),
+      paymentFailedAt: null,
+    })
+    .where(eq(userSettings.userId, userId));
   await syncConnectedAccountsToLimit(userId).catch((e) =>
     console.error("[dodo webhook] syncConnectedAccountsToLimit failed:", e),
   );

@@ -118,6 +118,7 @@ export async function loadDashboardLayoutData(): Promise<{
   planLabel: string;
   subscriptionTier: string;
   freePostsBanner: { remaining: number; limit: number } | null;
+  paymentFailed: boolean;
   profileName: string | null;
   profileImage: string | null;
   canCreatePosts: boolean;
@@ -137,7 +138,11 @@ export async function loadDashboardLayoutData(): Promise<{
   const ctx = await resolveWorkspaceContext(actorUserId);
   const subscription = await getSubscriptionForUser(actorUserId);
   const tier = subscription.tier;
-  const [profileRow, freeLimit] = await Promise.all([
+  const [billingRow, profileRow, freeLimit] = await Promise.all([
+    db.query.userSettings.findFirst({
+      where: eq(userSettings.userId, actorUserId),
+      columns: { paymentFailedAt: true },
+    }),
     db.query.user.findFirst({
       where: eq(user.id, actorUserId),
       columns: { name: true, image: true },
@@ -157,6 +162,7 @@ export async function loadDashboardLayoutData(): Promise<{
       freeLimit && !isActiveTier(tier)
         ? { remaining: freeLimit.remaining, limit: freeLimit.limit }
         : null,
+    paymentFailed: !isActiveTier(tier) && Boolean(billingRow?.paymentFailedAt),
     profileName: profileRow?.name ?? null,
     profileImage: profileRow?.image ?? null,
     canCreatePosts: ctx.permissions.has("create_posts"),

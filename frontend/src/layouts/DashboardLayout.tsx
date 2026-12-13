@@ -10,6 +10,7 @@ import { DashboardBottomNav } from "@/components/dashboard/DashboardBottomNav";
 import { SubscriptionSync } from "@/components/dashboard/SubscriptionSync";
 import { TeamInviteBanners } from "@/components/dashboard/TeamInviteBanners";
 import { ReconnectBanner } from "@/components/dashboard/ReconnectBanner";
+import { PaymentFailedBanner } from "@/components/dashboard/PaymentFailedBanner";
 import { MobileTopBar } from "@/components/dashboard/MobileTopBar";
 import { DashboardHotkeys } from "@/components/dashboard/DashboardHotkeys";
 import { ComposerHost, SkeletonPageHeader, SkeletonRows, isComposerPagePath } from "@/components/app";
@@ -201,6 +202,7 @@ export function DashboardLayout() {
           {/* Settings pages sit in a 680px column: keep the shell banners on
               it instead of running past the page's right edge. */}
           <div className={onSettings ? "w-full max-w-[680px]" : "contents"}>
+            {layoutData?.paymentFailed ? <PaymentFailedBanner /> : null}
             <TeamInviteBanners />
             {!onHome ? <ReconnectBanner /> : null}
           </div>

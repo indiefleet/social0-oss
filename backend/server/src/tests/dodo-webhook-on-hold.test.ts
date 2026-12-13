@@ -105,6 +105,7 @@ type Where = { col: string; val: unknown };
 
 vi.mock("../db/index.js", () => ({
   db: {
+    update: () => ({ set: () => ({ where: async () => undefined }) }),
     query: {
       user: {
         findFirst: vi.fn(async ({ where }: { where: Where }) => {

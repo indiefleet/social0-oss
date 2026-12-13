@@ -12,7 +12,7 @@ import { startPlatformJobOnServer } from "../../publish/server-platform-jobs.js"
 import { maybeFinalizePostPublish } from "../../publish/finalize-post.js";
 import { isValidUUID } from "../../lib/validation.js";
 import { reconcileAgencyExtraAccounts } from "../../lib/extra-accounts.js";
-import { runLifecycleEmails } from "../../lib/lifecycle-emails.js";
+import { runLifecycleEmails, runLifecyclePack } from "../../lib/lifecycle-emails.js";
 import { runQueueEmptyReminders } from "../../lib/queue-empty-reminder.js";
 import { getPublishHealth } from "../../lib/publish-health.js";
 import { reconcileTikTokUnconfirmed } from "../../lib/tiktok-reconcile.js";
@@ -245,6 +245,9 @@ export async function registerCronRoutes(app: FastifyInstance) {
     void runQueueEmptyReminders()
       .then((r) => console.log("[cron/queue-empty] done", r))
       .catch((e: unknown) => console.error("[cron/queue-empty] failed", String(e)));
+    void runLifecyclePack()
+      .then((r) => console.log("[cron/lifecycle-pack] done", r))
+      .catch((e: unknown) => console.error("[cron/lifecycle-pack] failed", String(e)));
     return reply.status(202).send({ accepted: true });
   });
 

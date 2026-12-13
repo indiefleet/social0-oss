@@ -518,6 +518,11 @@ export const userSettings = pgTable(
       .$type<Record<string, string>>()
       .default({})
       .notNull(),
+    /** Dodo on_hold: a renewal charge failed. Cleared once paid or the subscription ends (0053). */
+    paymentFailedAt: timestamp("payment_failed_at", { withTimezone: true }),
+    /** When the user asked to cancel, and when the paid plan ended (0053). */
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
+    planEndedAt: timestamp("plan_ended_at", { withTimezone: true }),
     /** Active Teams workspace for collaboration context (nullable). */
     activeWorkspaceId: uuid("active_workspace_id"),
   },

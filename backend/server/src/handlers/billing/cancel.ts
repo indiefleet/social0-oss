@@ -113,6 +113,7 @@ export async function cancelSubscription(request: Request) {
       .update(userSettings)
       .set({
         subscriptionCancelAtPeriodEnd: true,
+        cancelledAt: new Date(),
         pendingPlanTier: null,
         downgradeReason: null,
       })

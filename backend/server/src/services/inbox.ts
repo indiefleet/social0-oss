@@ -19,6 +19,7 @@ import { requireWorkspaceSession } from "../lib/workspace/session.js";
 import type { WorkspacePermission } from "../lib/workspace/permissions.js";
 import { rpcHttpError } from "../lib/rpc-http-error.js";
 import { resolveAccountAccess } from "../lib/account-access.js";
+import { takeXWrite } from "../lib/spend-caps.js";
 import { createAccountAccessResolver } from "../lib/account-access-memo.js";
 import { listActiveConnectedAccounts } from "../lib/connected-accounts.js";
 import { mapPool } from "../lib/map-pool.js";
@@ -926,6 +927,10 @@ export async function replyToInboxCommentForScope(
     mediaId,
   ]);
   if (wasJustSent(dedupeKey)) return { ok: false, error: DUPLICATE_REPLY_ERROR };
+  if (row.platform === "twitter_x") {
+    const capped = await takeXWrite(ctx.resourceUserId);
+    if (capped) return { ok: false, error: capped };
+  }
 
   try {
     const { accessToken, accessSecret } = await resolveAccountAccess(account);
@@ -1007,6 +1012,11 @@ export async function likeInboxCommentForScope(
       ok: false,
       error: `${unlike ? "Unliking" : "Liking"} comments is not supported for ${row.platform} yet.`,
     };
+  }
+
+  if (row.platform === "twitter_x") {
+    const capped = await takeXWrite(ctx.resourceUserId);
+    if (capped) return { ok: false, error: capped };
   }
 
   const account = {
@@ -1594,6 +1604,10 @@ export async function replyToInboxDmForScope(
     mediaId,
   ]);
   if (wasJustSent(dedupeKey)) return { ok: false, error: DUPLICATE_REPLY_ERROR };
+  if (row.platform === "twitter_x") {
+    const capped = await takeXWrite(ctx.resourceUserId);
+    if (capped) return { ok: false, error: capped };
+  }
 
   try {
     const { accessToken, accessSecret } = await resolveAccountAccess(row);

@@ -326,6 +326,7 @@ export type DashboardLayoutData = {
   planLabel: string;
   subscriptionTier: string;
   freePostsBanner: { remaining: number; limit: number } | null;
+  paymentFailed?: boolean;
   profileName: string | null;
   profileImage: string | null;
   canCreatePosts: boolean;

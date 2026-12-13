@@ -42,3 +42,6 @@ coverage
 .grok/config.toml
 
 .claude/
+
+# git worktrees
+.worktrees/

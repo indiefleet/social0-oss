@@ -35,6 +35,7 @@ import {
   createTwitterTweetFetch,
   type CreateTwitterTweetPayload,
 } from "../lib/twitter-tweet-fetch.js";
+import { takeXWrite } from "../lib/spend-caps.js";
 import { publishLog } from "../lib/publish-log.js";
 import { ACCOUNT_OVER_PLAN_LIMIT_ERROR } from "../lib/post-account-refs.js";
 import {
@@ -1021,6 +1022,8 @@ export async function executePublish(
       // Always use fetch + OAuth 1.0a — twitter-api-v2 uses Node https.request,
       // which throws `[unenv] https.request is not implemented yet!` on CF Workers.
       const sendTweet = async (payload: CreateTwitterTweetPayload) => {
+        const capped = await takeXWrite(post.userId);
+        if (capped) throw new Error(capped);
         if (!xPostSettings) {
           return createTwitterTweetFetch(payload, accessToken, accessSecret);
         }

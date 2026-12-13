@@ -18,6 +18,7 @@ import {
   isR2Configured,
 } from "../../lib/r2.js";
 import { enforceRateLimit, uploadLimiter } from "../../lib/ratelimit.js";
+import { takeUploadBytes } from "../../lib/spend-caps.js";
 import {
   ALLOWED_EXTENSIONS,
   contentTypeMatchesMagicBytes,
@@ -153,6 +154,9 @@ export async function registerMediaApiRoutes(app: FastifyInstance) {
         error: `File too large. Max: ${isImage ? "50MB" : "500MB"}`,
       });
     }
+
+    const capped = await takeUploadBytes(userId, fileSize);
+    if (capped) return reply.status(429).send({ error: capped });
 
     const rawExt = (filename.split(".").pop() ?? "").toLowerCase();
     const ext = ALLOWED_EXTENSIONS.has(rawExt) ? rawExt : "bin";

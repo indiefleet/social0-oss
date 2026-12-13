@@ -19,6 +19,7 @@ import {
   storedContentTypeMatches,
 } from "../lib/media-upload-policy.js";
 import { sanitizeFilename } from "../lib/validation.js";
+import { takeUploadBytes } from "../lib/spend-caps.js";
 
 const SIZE_TOLERANCE_BYTES = 1024;
 
@@ -61,6 +62,9 @@ export async function v1PresignMedia(
   if (fileSize > maxSizeFor(contentType)) {
     return { ok: false, error: tooLargeError(contentType) };
   }
+
+  const capped = await takeUploadBytes(userId, fileSize);
+  if (capped) return { ok: false, error: capped };
 
   const rawExt = (filename.split(".").pop() ?? "").toLowerCase();
   const ext = ALLOWED_EXTENSIONS.has(rawExt) ? rawExt : "bin";
