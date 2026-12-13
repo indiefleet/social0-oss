@@ -427,6 +427,11 @@ async function handleRequest(context: PagesContext): Promise<Response> {
     return staticOr404(context, path);
   }
 
+  // Retired posts keep their backlinks.
+  if (path === "/blog/black-friday-social-media-scheduler-deals") {
+    return Response.redirect(new URL(`/pricing${url.search}`, url.origin).toString(), 301);
+  }
+
   const altSlugAliases: Record<string, string> = {
     "post-bridge": "postbridge",
     "postbridge": "postbridge",

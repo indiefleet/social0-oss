@@ -22,7 +22,6 @@ import {
   yearlySavings,
 } from "@/lib/plan-pricing";
 import { cn } from "@/lib/utils";
-import { BlackFridayNote } from "@/components/landing/BlackFridayBar";
 import { ctaClick } from "@/lib/databull";
 
 const NETWORKS =
@@ -99,7 +98,6 @@ export function PricingCards({
           Every plan posts to {NETWORKS}, with unlimited posts, the API, MCP and
           CLI.
         </p>
-        <BlackFridayNote />
 
         <IntervalToggle value={interval} onChange={onIntervalChange} />
 

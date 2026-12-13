@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:00:12.755Z",
+  "generatedAt": "2026-12-13T18:15:28.314Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -734,12 +734,6 @@
       "description": "Build a Zap that posts and schedules to X, LinkedIn, Instagram, TikTok, Threads and Bluesky from Google Sheets, RSS or a form, using one Webhooks by Zapier step.",
       "datePublished": "2026-11-26",
       "dateModified": "2026-11-26"
-    },
-    "black-friday-social-media-scheduler-deals": {
-      "title": "Black Friday Social Media Scheduler Deal 2026 | Social0",
-      "description": "Social0's Black Friday 2026 deal: 20% off any plan with code BLACKFRIDAY until Dec 1, kept for as long as you stay subscribed. Creator $23.92/mo, Agency $47.92/mo.",
-      "datePublished": "2026-11-25",
-      "dateModified": "2026-11-25"
     },
     "how-to-cancel-buffer": {
       "title": "How to Cancel Buffer (and Keep Your Scheduled Posts)",

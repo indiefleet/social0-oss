@@ -6,7 +6,6 @@ import type { BlogCategory } from "./blog-types";
 
 export const COVER_CHIPS: Record<string, string[]> = {
   "best-time-to-post-on-social-media": ["Best times", "By platform", "Your own data"],
-  "black-friday-social-media-scheduler-deals": ["BLACKFRIDAY", "20% off", "Until Dec 1"],
   "bluesky-and-threads-for-brands": ["Bluesky", "vs", "Threads"],
   "connect-social-accounts-troubleshooting": ["OAuth", "Permissions", "Reconnect"],
   "cross-posting-vs-repurposing": ["Cross-post", "Repurpose", "9 networks"],
