@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick } from "@/lib/databull";
 import { postEverywhere } from "@/lib/tool-handoff";
 import { useToolDraft } from "@/lib/use-tool-draft";
 import { PLATFORM_CHAR_LIMITS, postCharCount } from "@/lib/platform-limits";
@@ -60,7 +60,7 @@ export default function MultiPosterPage({ slug, focus, keywords }: { slug: strin
     });
 
   const post = () => {
-    databullGoal("free_tool_cta", { tool: T.slug });
+    ctaClick("free_tool");
     void postEverywhere({ text, from: T.slug }, !!session?.user, navigate, signInUrl);
   };
   const path = freeToolPath(T.slug);

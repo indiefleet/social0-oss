@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick, databullGoal } from "@/lib/databull";
 import { baseName, canvasToFile, downloadCanvas, sampleSource } from "@/lib/canvas-image";
 import { postEverywhere } from "@/lib/tool-handoff";
 import { useToolDraft } from "@/lib/use-tool-draft";
@@ -205,12 +205,12 @@ export default function MemeEditorPage() {
     c.height = docHeight(doc);
     drawDoc(c.getContext("2d")!, doc, { selected: null, watermark: !signedIn });
     downloadCanvas(c, `${baseName_}-meme.${type === "image/png" ? "png" : "jpg"}`, type);
-    databullGoal("free_tool_download", { tool: T.slug });
+    databullGoal("core_action", { kind: "tool_download", tool: T.slug });
   };
 
   /** Render the meme and open it in the composer (through sign-in if needed). */
   const post = async () => {
-    databullGoal("free_tool_cta", { tool: T.slug });
+    ctaClick("free_tool");
     let files: File[] | undefined;
     if (doc && (baseFile || layers.some((l) => l.type === "image"))) {
       const c = document.createElement("canvas");

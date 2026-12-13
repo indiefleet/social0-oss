@@ -1,4 +1,5 @@
 import type { PostHog } from "posthog-js";
+import { databullCoreAction } from "@/lib/databull";
 
 export type PostContentType =
   | "text"
@@ -18,6 +19,8 @@ export function capturePostLifecycle(
   contentType: PostContentType,
   platformCount: number,
 ) {
+  // Publish-now is counted in run-submit, once a delivery actually went out.
+  if (event === "post_scheduled") databullCoreAction("schedule");
   posthog?.capture(event, {
     content_type: contentType,
     platform_count: platformCount,
@@ -30,6 +33,7 @@ export function captureBulkPostsScheduled(
   postCount: number,
   platformCount: number,
 ) {
+  databullCoreAction("bulk_schedule");
   posthog?.capture("bulk_posts_scheduled", {
     content_type: contentType,
     post_count: postCount,
@@ -42,5 +46,7 @@ export function capturePostAction(
   event: string,
   properties: Record<string, string | number | boolean | undefined>,
 ) {
+  if (event === "post_published") databullCoreAction("publish");
+  if (event === "post_scheduled" || event === "agent_draft_approved") databullCoreAction("schedule");
   posthog?.capture(event, properties);
 }

@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick, databullGoal } from "@/lib/databull";
 import { baseName, canvasToFile, downloadCanvas, loadImageFile, renderTo, sampleSource, type ImageSource } from "@/lib/canvas-image";
 import { postEverywhere } from "@/lib/tool-handoff";
 import { useToolDraft } from "@/lib/use-tool-draft";
@@ -105,7 +105,7 @@ export default function ImageSplitterPage({ kind }: { kind: Kind }) {
     const ordered = [...tiles].sort((a, b) => (kind === "grid" ? a.order - b.order : a.col - b.col));
     // Browsers drop rapid back-to-back downloads, so space them out.
     ordered.forEach((t, i) => window.setTimeout(() => download(t), i * 350));
-    databullGoal("free_tool_download", { tool: T.slug });
+    databullGoal("core_action", { kind: "tool_download", tool: T.slug });
   };
 
   /** Carousel: every slide, in swipe order, as one post. Grid: tile 1 (each tile is its own post). */
@@ -177,7 +177,7 @@ export default function ImageSplitterPage({ kind }: { kind: Kind }) {
               className="inline-flex items-center rounded-lg bg-emerald-500 px-4 py-2.5 text-[14px] font-bold text-emerald-950 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-2">
               Download all {tiles.length} {kind === "grid" ? "tiles" : "slides"}
             </button>
-            <button type="button" onClick={() => { databullGoal("free_tool_cta", { tool: T.slug }); void post(); }}
+            <button type="button" onClick={() => { ctaClick("free_tool"); void post(); }}
               className="inline-flex items-center rounded-lg border border-border px-4 py-2.5 text-[14px] font-semibold hover:border-foreground/40">
               {kind === "grid" ? "Post tile 1 with Social0 →" : "Post the carousel with Social0 →"}
             </button>

@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import Link from "@/components/AppLink";
 import { signInUrl } from "@/lib/sign-in-url";
 import {
@@ -22,6 +23,7 @@ import {
 } from "@/lib/plan-pricing";
 import { cn } from "@/lib/utils";
 import { BlackFridayNote } from "@/components/landing/BlackFridayBar";
+import { ctaClick } from "@/lib/databull";
 
 const NETWORKS =
   "X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky and Pinterest";
@@ -52,6 +54,7 @@ export function PricingCards({
 }: PricingCardsProps) {
   const [accounts, setAccounts] = useState<number>(ACCOUNT_SLIDER.default);
   const sliderId = useId();
+  const { pathname } = useLocation();
   const Heading = headingAs;
   const yearly = interval === "yearly";
   const fit = recommendedPlan(accounts);
@@ -78,7 +81,13 @@ export function PricingCards({
       : `Includes ${AGENCY_INCLUDED_ACCOUNTS} accounts`;
 
   return (
-    <section id={id} className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      id={id}
+      data-fast-scroll="pricing_view"
+      data-fast-scroll-threshold="0.2"
+      data-fast-scroll-page={pathname}
+      className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+    >
       <div className="mx-auto flex w-full max-w-200 flex-col items-center gap-6 text-center">
         <div className="text-[11px] uppercase tracking-widest text-muted-foreground">
           Pricing
@@ -181,6 +190,7 @@ export function PricingCards({
           Just trying it out?{" "}
           <Link
             href={freeHref}
+            onClick={() => freeHref.startsWith("/auth") && ctaClick("pricing_free")}
             className="text-emerald-700 underline underline-offset-[3px] hover:text-emerald-600 dark:text-emerald-400"
           >
             Start free
@@ -341,6 +351,7 @@ function PlanCard({
       </div>
       <Link
         href={href}
+        onClick={() => href.startsWith("/auth") && ctaClick("pricing_plan")}
         className={cn(
           "block w-full rounded-[10px] border px-4 py-3 text-center text-[15px] font-semibold transition-colors",
           picked

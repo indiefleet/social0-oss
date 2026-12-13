@@ -12,6 +12,7 @@ import {
 } from "@/lib/plan-pricing";
 import Link from "@/components/AppLink";
 import { signInUrl } from "@/lib/sign-in-url";
+import { ctaClick } from "@/lib/databull";
 
 type Cell = string | boolean;
 
@@ -406,6 +407,7 @@ export function PricingComparisonTable({
                     >
                       <Link
                         href={col.key === "free" ? freeHref : paidHref(col.key)}
+                        onClick={() => !signedIn && ctaClick("pricing_table")}
                         className={btnClass}
                       >
                         {signedIn

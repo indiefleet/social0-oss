@@ -1,9 +1,10 @@
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, type ReactNode } from "react";
 import { Check, Lock } from "lucide-react";
 import Link from "@/components/AppLink";
 import { useDashboardPath } from "@/components/app";
 import { PLAN_NAMES, type SellablePlanTier } from "@/lib/plans";
 import { cn } from "@/lib/utils";
+import { databullGoal } from "@/lib/databull";
 
 /**
  * Shown in place of a feature the current plan does not include. The page
@@ -29,6 +30,10 @@ export function LockedPlanPanel({
 }) {
   const dash = useDashboardPath();
   const titleId = useId();
+  useEffect(() => {
+    databullGoal("paywall_view", { from: "locked_feature" });
+  }, []);
+
   return (
     <section
       aria-labelledby={titleId}

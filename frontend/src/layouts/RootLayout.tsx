@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import { useTheme } from "next-themes";
 import { useSession } from "@/lib/auth-client";
 import { identifyVemetricUser } from "@/lib/vemetric";
+import { databullGoal } from "@/lib/databull";
 
 export function RootLayout() {
   const { data: session } = useSession();
@@ -33,6 +34,11 @@ export function RootLayout() {
       avatarUrl: user.image ?? null,
     });
   }, [session]);
+
+  const userId = session?.user?.id;
+  useEffect(() => {
+    if (userId) databullGoal("identify", { user_id: userId });
+  }, [userId]);
 
   return (
     <PostHogAnalytics>

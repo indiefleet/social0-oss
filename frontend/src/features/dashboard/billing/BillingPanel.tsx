@@ -47,6 +47,7 @@ import {
 } from "./BillingDialogs";
 import { PlansGrid } from "./PlansGrid";
 import { useBillingFlows } from "./use-billing-flows";
+import { databullCheckoutReturn, databullGoal } from "@/lib/databull";
 
 const POLL_INTERVAL_MS = 2000;
 const POLL_MAX_ATTEMPTS = 45; // ~1.5 min
@@ -174,6 +175,10 @@ export function BillingPanel({
     [setSearchParams],
   );
 
+  useEffect(() => {
+    if (plansOpen && !paid) databullGoal("paywall_view", { from: "billing" });
+  }, [plansOpen, paid]);
+
   // Bring the grid into view whenever it opens (button, `?view=plans`, `?upgrade=`).
   const wasOpenRef = useRef(false);
   useEffect(() => {
@@ -189,6 +194,7 @@ export function BillingPanel({
       return;
     }
     if (successParam !== "1") return;
+    databullCheckoutReturn();
     let cancelled = false;
     void (async () => {
       for (let attempt = 1; attempt <= 3; attempt++) {
@@ -374,13 +380,18 @@ export function BillingPanel({
         : `${renewalDate ? `Renews ${renewalDate}` : "Renews at the end of this period"} · billed ${currentInterval}`
     : `${getPlanLimits("free").maxConnectedAccounts} accounts and ${getPlanLimits("free").maxFreePosts} posts to try everything`;
 
+  const cancelClick = () => databullGoal("cancel_click", { plan: tier });
+
   const menuItems: BillingMenuItem[] = [
     {
       key: "portal",
       label: "Billing portal",
       hint: "Invoices, receipts and subscription details",
       icon: <FileText />,
-      onSelect: () => void flows.openPortal(),
+      onSelect: () => {
+        cancelClick();
+        void flows.openPortal();
+      },
     },
   ];
   if (paid) {
@@ -416,6 +427,7 @@ export function BillingPanel({
         tone: "danger",
         onSelect: () => {
           posthog?.capture("plan_cancellation_started", { current_plan: tier });
+          cancelClick();
           setCancelOpen(true);
         },
       });
@@ -735,7 +747,10 @@ export function BillingPanel({
                 variant="outline"
                 size="sm"
                 className="shrink-0"
-                onClick={() => void flows.openPortal()}
+                onClick={() => {
+                  cancelClick();
+                  void flows.openPortal();
+                }}
                 disabled={menuBusy}
               >
                 {flows.busy === "portal" ? "Opening…" : "Open billing portal"}

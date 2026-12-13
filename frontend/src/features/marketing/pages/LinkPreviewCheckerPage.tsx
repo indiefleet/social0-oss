@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick, databullGoal } from "@/lib/databull";
 import { postEverywhere } from "@/lib/tool-handoff";
 import {
   cardDescription, cardImage, cardTitle, checkPreview, unsafeUrl, type Check, type ImageInfo, type PreviewMeta,
@@ -141,7 +141,7 @@ export default function LinkPreviewCheckerPage() {
 
   const onSubmit = (e: { preventDefault: () => void }) => {
     e.preventDefault();
-    databullGoal("free_tool_use", { tool: T.slug });
+    databullGoal("core_action", { kind: "tool_use", tool: T.slug });
     void check(input);
   };
 
@@ -207,7 +207,7 @@ export default function LinkPreviewCheckerPage() {
                     </li>
                   ))}
                 </ul>
-                <button type="button" onClick={() => { databullGoal("free_tool_cta", { tool: T.slug }); void postEverywhere({ text: result.meta.url, from: T.slug }, !!session?.user, navigate, signInUrl); }}
+                <button type="button" onClick={() => { ctaClick("free_tool"); void postEverywhere({ text: result.meta.url, from: T.slug }, !!session?.user, navigate, signInUrl); }}
                   className="mt-2 w-fit rounded-lg border border-border px-4 py-2.5 text-[14px] font-semibold hover:border-emerald-500">
                   Schedule a post with this link →
                 </button>

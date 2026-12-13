@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick } from "@/lib/databull";
 import { postEverywhere } from "@/lib/tool-handoff";
 import { getLimitForAccount, postCharCount } from "@/lib/platform-limits";
 import {
@@ -176,7 +176,7 @@ export default function PostPreviewToolPage() {
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => { databullGoal("free_tool_cta", { tool: `post-preview/${p.slug}` }); void post(); }}
+              <button type="button" onClick={() => { ctaClick("free_tool"); void post(); }}
                 className="inline-flex items-center rounded-lg bg-emerald-500 px-4 py-2.5 text-[14px] font-bold text-emerald-950 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-2"
               >
                 Schedule this post free →

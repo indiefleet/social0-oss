@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { usePostHog } from "@posthog/react";
 import { toast } from "sonner";
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { BillingIntervalToggle } from "@/components/billing/BillingIntervalToggle";
 import { PlanDiscountPrice } from "@/components/billing/PlanDiscountPrice";
-import { databullAttribution, databullGoal } from "@/lib/databull";
+import { databullAttribution, databullCheckoutOpen, databullGoal } from "@/lib/databull";
 import { fetchApi } from "@/lib/fetch-api";
 import {
   AGENCY_INCLUDED_ACCOUNTS,
@@ -127,6 +127,10 @@ export function PlansDialog({
   const freePosts = getPlanLimits("free").maxFreePosts;
   const freeAccounts = getPlanLimits("free").maxConnectedAccounts;
 
+  useEffect(() => {
+    if (open) databullGoal("paywall_view", { from: "onboarding" });
+  }, [open]);
+
   async function openPortal(): Promise<boolean> {
     const portalRes = await fetchApi("/api/billing/portal", {
       method: "POST",
@@ -155,7 +159,6 @@ export function PlansDialog({
       interval,
       from: "onboarding",
     });
-    databullGoal("checkout", { plan, interval, from: "onboarding" });
     setLoadingPlan(plan);
     try {
       const res = await fetchApi("/api/billing/checkout", {
@@ -177,6 +180,7 @@ export function PlansDialog({
       };
       if (res.ok && typeof data.url === "string") {
         setStuckCheckoutPlan(null);
+        databullCheckoutOpen(plan, interval);
         if (!assignSafeRedirectUrl(data.url)) {
           toast.error("Couldn't open checkout. Try again.");
         }

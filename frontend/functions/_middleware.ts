@@ -413,7 +413,7 @@ async function handleRequest(context: PagesContext): Promise<Response> {
   }
 
   // Leave API proxies alone
-  if (path.startsWith("/api") || path.startsWith("/v1") || path.startsWith("/tools-api/")) {
+  if (path.startsWith("/api") || path.startsWith("/v1") || path.startsWith("/tools-api/") || path.startsWith("/s/")) {
     return context.next();
   }
 

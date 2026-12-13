@@ -10,6 +10,7 @@ import {
   Zap,
 } from "lucide-react";
 import { FlowAnimation } from "./FlowAnimation";
+import { ctaClick } from "@/lib/databull";
 
 function hashHref(pathname: string, hash: string) {
   return pathname === "/home" ? `/home${hash}` : `/${hash}`;
@@ -246,6 +247,7 @@ function MomentRow({
         <div className="flex flex-wrap items-center gap-3 pt-0.5">
           <Link
             href={primary.href}
+            onClick={() => primary.href.startsWith("/auth") && ctaClick("feature_moment")}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-2.5 text-[14px] font-semibold text-[#04140c] transition-[transform,background-color] duration-150 hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97]"
           >
             {primary.label}

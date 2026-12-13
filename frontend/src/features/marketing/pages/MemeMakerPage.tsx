@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick, databullGoal } from "@/lib/databull";
 import { postEverywhere } from "@/lib/tool-handoff";
 import { useToolDraft } from "@/lib/use-tool-draft";
 import { recordCanvas, recordingMime } from "@/lib/record-canvas";
@@ -189,7 +189,7 @@ export default function MemeMakerPage({ kind }: { kind: Kind }) {
     sizeCanvas(c, current, opts, EXPORT_W.image);
     drawMeme(c.getContext("2d")!, current.el, current.w, current.h, opts);
     downloadCanvas(c, `${baseName(current.name)}-meme.jpg`);
-    databullGoal("free_tool_download", { tool: T.slug });
+    databullGoal("core_action", { kind: "tool_download", tool: T.slug });
   };
 
   /** Play the clip through once onto a canvas and record it (with sound) to a file. */
@@ -223,12 +223,12 @@ export default function MemeMakerPage({ kind }: { kind: Kind }) {
     a.download = f.name;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    databullGoal("free_tool_download", { tool: T.slug });
+    databullGoal("core_action", { kind: "tool_download", tool: T.slug });
   };
 
   /** Record the meme, then open it in the composer (through sign-in if needed). */
   const post = async () => {
-    databullGoal("free_tool_cta", { tool: T.slug });
+    ctaClick("free_tool");
     let files: File[] | undefined;
     if (media) {
       const f = kind === "video" ? await recordVideo() : null;

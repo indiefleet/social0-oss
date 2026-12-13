@@ -6,7 +6,7 @@ import { fetchApi } from "@/lib/fetch-api";
 import { useInvalidateQueries } from "@/hooks/use-invalidate-queries";
 import { planName } from "@/lib/plan-name";
 import { isPaidPlan } from "@/components/billing/plan-catalog";
-import { databullGoal } from "@/lib/databull";
+import { databullCheckoutReturn } from "@/lib/databull";
 import {
   PAID_PARAM,
   PAYMENT_FAILED_PARAM,
@@ -116,6 +116,7 @@ export function useCheckoutReturn(): boolean {
       navigate(`${pathname}?${PAYMENT_FAILED_PARAM}=1`, { replace: true });
       return;
     }
+    databullCheckoutReturn();
     let cancelled = false;
     void (async () => {
       for (let attempt = 1; attempt <= CONFIRM_MAX_ATTEMPTS; attempt++) {
@@ -123,7 +124,6 @@ export function useCheckoutReturn(): boolean {
         if (cancelled) return;
         if (result.active) {
           invalidateQueries();
-          databullGoal("subscribed", result.tier ? { plan: result.tier } : undefined);
           celebrate();
           toast.success(
             result.tier

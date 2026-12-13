@@ -11,6 +11,7 @@ import {
 import { createAutoPlug, createResurfaceSchedule } from "@/api/resurface";
 import { uploadFile } from "@/lib/upload-file";
 import { capturePostLifecycle } from "@/lib/posthog-events";
+import { databullCoreAction } from "@/lib/databull";
 import { sortBySlowPlatformsLast } from "@/lib/publish-order";
 import { localId } from "@/features/dashboard/composer/media-intake";
 import {
@@ -226,6 +227,7 @@ export async function runSubmit(req: SubmitRequest): Promise<void> {
     keepAfterDismiss: !!xAccount && !!(draft.autoRepost || draft.autoPlug),
   });
   capturePostLifecycle(req.posthog, "post_published", type, accountIds.length);
+  if (finalRows.some((r) => r.status !== "failed")) databullCoreAction("publish");
 
   // Auto-repost / auto-plug attach to the live X post (old forms did this
   // after publishing finished).

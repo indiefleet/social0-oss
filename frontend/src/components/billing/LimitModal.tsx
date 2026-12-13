@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { usePostHog } from "@posthog/react";
@@ -30,6 +30,7 @@ import {
   toSubscriptionTier,
 } from "./plan-catalog";
 import { recommendedPlanFor, type LimitReason } from "./limit-reasons";
+import { databullGoal } from "@/lib/databull";
 
 export type { LimitReason } from "./limit-reasons";
 
@@ -287,6 +288,12 @@ export function LimitModal({
   const tier = toSubscriptionTier(needsTier ? layout?.subscriptionTier : currentTier);
   const next = recommendedPlanFor(reason, tier);
   const copy = useMemo(() => buildCopy(reason, tier, next, used), [reason, tier, next, used]);
+
+  useEffect(() => {
+    if (!open) return;
+    databullGoal("upgrade_limit_hit", { limit: reason });
+    databullGoal("paywall_view", { from: `limit_${reason}` });
+  }, [open, reason]);
 
   const upgrade = () => {
     if (!next) return;

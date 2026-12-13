@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Link from "@/components/AppLink";
 import { Banner, networkLabel } from "@/components/app";
 import { connectErrorMessage, isNetworkId, type NetworkId } from "./accounts-model";
+import { databullGoal } from "@/lib/databull";
 
 const RESULT_PARAMS = ["error", "platform", "message", "connected", "success", "reauth"];
 
@@ -127,6 +128,9 @@ function ErrorBanner({
     serverMessage,
   );
   const isLimit = code === "limit" || code === "limit_reached";
+  useEffect(() => {
+    if (isLimit) databullGoal("upgrade_limit_hit", { limit: "accounts" });
+  }, [isLimit]);
   return (
     <Banner
       tier="danger"

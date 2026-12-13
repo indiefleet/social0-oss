@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick, databullGoal } from "@/lib/databull";
 import { FREE_TOOLS_PATH, postPreviewPath } from "@/lib/content/free-tools";
 import {
   IMAGE_RESIZER_PATH,
@@ -43,7 +43,7 @@ function Tile({ src, f, mode, bg, platform, onPost }: { src: Source; f: ImageFor
     const c = document.createElement("canvas");
     draw(c, src, f, mode, bg);
     downloadCanvas(c, `${baseName(src.name)}-${platform}-${f.w}x${f.h}.jpg`);
-    databullGoal("free_tool_download", { tool: `image-resizer/${platform}` });
+    databullGoal("core_action", { kind: "tool_download", tool: `image-resizer/${platform}` });
   };
 
   return (
@@ -170,7 +170,7 @@ export default function ImageResizerPage() {
                 <input id={bgId} type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-8 w-10 cursor-pointer rounded border border-border bg-transparent" />
               </label>
             ) : null}
-            <button type="button" onClick={() => { databullGoal("free_tool_cta", { tool: `image-resizer/${p?.slug ?? "all"}` }); void post(); }}
+            <button type="button" onClick={() => { ctaClick("free_tool"); void post(); }}
               className="ml-auto inline-flex items-center rounded-lg bg-emerald-500 px-4 py-2 text-[14px] font-bold text-emerald-950 hover:bg-emerald-400">
               Post it everywhere with Social0 →
             </button>
@@ -185,7 +185,7 @@ export default function ImageResizerPage() {
               </h2>
             ) : null}
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {g.formats.map((f) => <Tile key={f.label} src={current} f={f} mode={mode} bg={bg} platform={g.slug} onPost={() => { databullGoal("free_tool_cta", { tool: `image-resizer/${g.slug}` }); void post(f, g.slug); }} />)}
+              {g.formats.map((f) => <Tile key={f.label} src={current} f={f} mode={mode} bg={bg} platform={g.slug} onPost={() => { ctaClick("free_tool"); void post(f, g.slug); }} />)}
             </div>
           </section>
         )) : null}

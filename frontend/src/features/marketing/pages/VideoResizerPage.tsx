@@ -7,7 +7,7 @@ import { SeoHead } from "@/components/seo/SeoHead";
 import { useSession } from "@/lib/auth-client";
 import { signInUrl } from "@/lib/sign-in-url";
 import { absoluteUrl } from "@/lib/seo";
-import { databullGoal } from "@/lib/databull";
+import { ctaClick, databullGoal } from "@/lib/databull";
 import { baseName } from "@/lib/canvas-image";
 import { drawBadge } from "@/lib/meme-render";
 import { TARGETS, drawReframe, type ReframeMode } from "@/lib/reframe";
@@ -172,11 +172,11 @@ export default function VideoResizerPage() {
     a.download = f.name;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    databullGoal("free_tool_download", { tool: T.slug });
+    databullGoal("core_action", { kind: "tool_download", tool: T.slug });
   };
 
   const post = async () => {
-    databullGoal("free_tool_cta", { tool: T.slug });
+    ctaClick("free_tool");
     const f = clip ? await record() : null;
     await postEverywhere({ files: f ? [f] : undefined, from: T.slug }, signedIn, navigate, signInUrl);
   };

@@ -31,6 +31,16 @@ import {
   EMPTY_LEGAL_CONSENT,
   type LegalConsentValues,
 } from "@/components/auth/legal-consent";
+import { AUTH_METHOD_KEY } from "@/lib/databull";
+
+/** Read once by `trackSignupOnce` for the `signup` goal. */
+function rememberAuthMethod(method: "google" | "email") {
+  try {
+    localStorage.setItem(AUTH_METHOD_KEY, method);
+  } catch {
+    // Storage blocked: the signup goal says "unknown".
+  }
+}
 
 const TIMEOUT_MS = 10_000;
 
@@ -112,6 +122,7 @@ function AuthPageContent() {
   const handleGoogleSignIn = async () => {
     setGoogleLoading(true);
     posthog?.capture("user_signed_in_with_google");
+    rememberAuthMethod("google");
     // Safety timeout: stop spinner if popup/redirect is blocked, but avoid noisy false errors.
     const timer = setTimeout(() => {
       setGoogleLoading(false);
@@ -208,6 +219,7 @@ function AuthPageContent() {
         name: name.trim(),
       });
       posthog?.capture("user_signed_up", { method: "email" });
+      rememberAuthMethod("email");
       created = true;
       // Built here, not from the response's `url`, so the callback (invite or
       // deep link) rides through verification to `/auth/continue`.

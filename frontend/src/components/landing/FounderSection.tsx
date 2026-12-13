@@ -1,4 +1,5 @@
 import Link from "@/components/AppLink";
+import { ctaClick } from "@/lib/databull";
 
 export function FounderSection({ signedIn = false }: { signedIn?: boolean }) {
   return (
@@ -110,6 +111,7 @@ export function FounderSection({ signedIn = false }: { signedIn?: boolean }) {
 
           <Link
             href={signedIn ? "/dashboard" : "/auth?mode=signin"}
+            onClick={() => signedIn || ctaClick("founder")}
             className="mt-2 inline-flex min-h-12 w-full max-w-sm items-center justify-center rounded-full bg-emerald-500 px-8 py-3.5 text-[15px] font-semibold text-[#04140c] transition-[transform,background-color] duration-150 ease-out hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]"
           >
             {signedIn ? "Go to dashboard" : "Try it out for free"}
