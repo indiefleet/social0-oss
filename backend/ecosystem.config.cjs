@@ -40,7 +40,7 @@ const api = (name, port) => ({
   wait_ready: true,
   listen_timeout: 60_000,
   kill_timeout: KILL_TIMEOUT_MS,
-  env: { PORT: String(port) },
+  env: { PORT: String(port), LIFECYCLE_EMAILS: "on" },
 });
 
 module.exports = {

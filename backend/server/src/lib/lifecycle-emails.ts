@@ -269,7 +269,7 @@ export function buildPackEmail(
       html: wrap(
         [
           hi,
-          `You've used all ${limit} free ${unit} on Social0. Nice.`,
+          `You've used your free ${unit} on Social0. Nice.`,
           `If it's been useful, the paid plan starts at ${CREATOR_MONTHLY_PRICE}/month: ${link("social0.app/pricing")}`,
           "If it's not worth that to you yet, reply and tell me what's missing.",
           "Abhishek",

@@ -45,7 +45,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-muted-foreground mb-10">
-          Last updated: September 2026 · Version 2.1
+          Last updated: December 2026 · Version 2.1
         </p>
 
         <div className="prose prose-zinc dark:prose-invert max-w-none space-y-8 text-base leading-relaxed">
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
               process subscriptions and taxes via our payment processor; send
               transactional emails (security, billing, legal notices); improve
               the Service (including product analytics); and
-              comply with law. We do not sell your personal information. We do
+              comply with law. We may also email you a few short notes about your account: a welcome, a reminder if you have not finished setting up, a weekly summary of your activity, a note after you cancel and one later check-in. Reply or use the unsubscribe link to stop them. If a payment fails or a checkout is left unfinished, our payment provider may email you a reminder. We do not sell your personal information. We do
               not use your connected account data for advertising targeting or
               for purposes unrelated to providing the Service.
             </p>
