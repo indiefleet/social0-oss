@@ -55,8 +55,8 @@ export default function AboutPage() {
             <ul>
               <li>
                 Priced by connected accounts, with unlimited posts on paid
-                plans: Creator is $29.90/month for 15 accounts, Agency is
-                $59.90/month for 59 accounts plus $1 for each extra one. See{" "}
+                plans: Creator is $29/month for 15 accounts, Agency is
+                $59/month for 59 accounts plus $1 for each extra one. See{" "}
                 <a href="/pricing" className={linkClass}>
                   pricing
                 </a>

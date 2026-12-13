@@ -194,7 +194,7 @@ export const instagramApiRateLimits: BlogPost = {
     },
     {
       type: "cta",
-      text: "Social0 publishes to Instagram per account, isolates a rate-limited account from the rest, and spreads bulk schedules across days. Free for 3 accounts; Creator is $29.90/mo.",
+      text: "Social0 publishes to Instagram per account, isolates a rate-limited account from the rest, and spreads bulk schedules across days. Free for 3 accounts; Creator is $29/mo.",
       href: "/features/instagram-scheduler",
       label: "Schedule Instagram posts with Social0",
     },

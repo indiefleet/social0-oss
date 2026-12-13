@@ -63,8 +63,8 @@ export const howToCancelBuffer: BlogPost = {
       caption: "Buffer vs Social0 pricing for 15 accounts (checked 2026-11-19)",
       columns: ["", "Buffer", "Social0"],
       rows: [
-        ["How it's priced", "Per channel: $5/mo Essentials, $10/mo Team", "Per plan: Creator $29.90/mo for 15 accounts"],
-        ["10 channels", "$50/mo on Essentials", "$29.90/mo (Creator covers 15)"],
+        ["How it's priced", "Per channel: $5/mo Essentials, $10/mo Team", "Per plan: Creator $29/mo for 15 accounts"],
+        ["10 channels", "$50/mo on Essentials", "$29/mo (Creator covers 15)"],
         ["Free plan", "3 channels, 10 scheduled posts each", "3 accounts, 10 posts"],
         ["API and MCP", "API on every plan; Buffer MCP", "REST API, MCP and CLI on every plan"],
       ],

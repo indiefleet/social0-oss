@@ -49,8 +49,8 @@ const OG_IMAGE = "https://social0.app/og-image.jpg";
 /** Plan prices for schema.org. Mirrors src/lib/plan-pricing.ts and _agent.ts PRICING_ROWS; update together. */
 const PLAN_OFFERS = [
   { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", description: "3 connected accounts, 10 posts, API, MCP and CLI included, no card" },
-  { "@type": "Offer", name: "Creator", price: "29.90", priceCurrency: "USD", description: "15 connected accounts, unlimited posts, API, MCP and CLI; $299 billed yearly" },
-  { "@type": "Offer", name: "Agency", price: "59.90", priceCurrency: "USD", description: "59 connected accounts then $1 per extra account per month, unlimited posts, teams; $599 billed yearly" },
+  { "@type": "Offer", name: "Creator", price: "29.00", priceCurrency: "USD", description: "15 connected accounts, unlimited posts, API, MCP and CLI; $290 billed yearly" },
+  { "@type": "Offer", name: "Agency", price: "59.00", priceCurrency: "USD", description: "59 connected accounts then $1 per extra account per month, unlimited posts, teams; $590 billed yearly" },
 ];
 const SITE = "https://social0.app";
 

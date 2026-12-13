@@ -16,7 +16,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - [Developers (API, MCP, CLI, OpenAPI)](https://social0.app/developers)
 - [Developers (markdown)](https://social0.app/developers.md)
 - [Auth docs](https://social0.app/auth.md)
-- [Pricing (Free, Creator $29.90/mo, Agency $59.90/mo + $1 per account above 59)](https://social0.app/pricing)
+- [Pricing (Free, Creator $29/mo, Agency $59/mo + $1 per account above 59)](https://social0.app/pricing)
 - [Pricing (markdown)](https://social0.app/pricing.md)
 - [MCP server for AI assistants](https://social0.app/mcp)
 - [Agent instructions](https://social0.app/agent.txt)

@@ -1,8 +1,8 @@
 /**
  * Single source of plan prices for the pricing page, onboarding and billing.
  *
- * Creator: $29.90/month or $299/year, 15 accounts, no paid extras.
- * Agency: $59.90/month or $599/year with 59 accounts, then $1/month
+ * Creator: $29/month or $290/year, 15 accounts, no paid extras.
+ * Agency: $59/month or $590/year with 59 accounts, then $1/month
  *   ($10/year) per extra account, no cap. Price = base + extra × (accounts
  *   above 59). Yearly is 10× monthly ("2 months free").
  *
@@ -26,8 +26,8 @@ export type PlanPrice = {
 };
 
 const MONTHLY: Record<PaidPlanTier, number> = {
-  creator: 29.9,
-  agency: 59.9,
+  creator: 29,
+  agency: 59,
   // Grandfathered (what existing customers were sold at).
   starter: 9,
   growth: 19,
@@ -36,8 +36,8 @@ const MONTHLY: Record<PaidPlanTier, number> = {
 };
 
 const YEARLY: Record<PaidPlanTier, number> = {
-  creator: 299,
-  agency: 599,
+  creator: 290,
+  agency: 590,
   starter: 99,
   growth: 199,
   pro: 349,

@@ -44,11 +44,11 @@ Do not use Social0 for social listening, inbox management as a primary product, 
 const PRICING_UPDATED = "2026-11";
 const PRICING_ROWS = [
   { plan: "Free", monthly: "$0", yearly: "$0", accounts: "3 (10 lifetime posts)", api: "60" },
-  { plan: "Creator", monthly: "$29.90", yearly: "$299", accounts: "15", api: "1,000" },
+  { plan: "Creator", monthly: "$29", yearly: "$290", accounts: "15", api: "1,000" },
   {
     plan: "Agency",
-    monthly: "$59.90 + $1 per account above 59",
-    yearly: "$599 + $10 per account above 59",
+    monthly: "$59 + $1 per account above 59",
+    yearly: "$590 + $10 per account above 59",
     accounts: "59 included, no cap",
     api: "5,000",
   },
@@ -75,7 +75,7 @@ export function pricingCrawlerHtml(): string {
       `<tr><th scope="row">${escapeHtml(r.plan)}</th><td>${escapeHtml(r.monthly)}</td><td>${escapeHtml(r.yearly)}</td><td>${escapeHtml(r.accounts)}</td><td>${escapeHtml(r.api)}</td></tr>`,
   ).join("\n      ");
   return `<article id="prerender">
-  <h1>Social0 pricing: one price per account, free, $29.90 or $59.90 a month</h1>
+  <h1>Social0 pricing: one price per account, free, $29 or $59 a month</h1>
   <p>Updated ${PRICING_UPDATED}. One price per account. Two plans. Every plan posts to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky and Pinterest, with unlimited posts, the API, MCP and CLI. Yearly billing is 2 months free.</p>
   <table>
     <thead><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Connected accounts</th><th>API requests / hour</th></tr></thead>
@@ -83,7 +83,7 @@ export function pricingCrawlerHtml(): string {
       ${rows}
     </tbody>
   </table>
-  <p>Agency price = $59.90 + $1 for each account above 59 per month (x10 yearly), with no cap. Agency never blocks a connect: each account over 59 is added to the bill automatically, and disconnecting one lowers the next bill. Creator and Agency both include bulk image and video tools, auto-repost, auto-plug, webhooks and multiple workspaces; Agency adds teammates and shared workspaces.</p>
+  <p>Agency price = $59 + $1 for each account above 59 per month (x10 yearly), with no cap. Agency never blocks a connect: each account over 59 is added to the bill automatically, and disconnecting one lowers the next bill. Creator and Agency both include bulk image and video tools, auto-repost, auto-plug, webhooks and multiple workspaces; Agency adds teammates and shared workspaces.</p>
   <p>Start free with 3 accounts and 10 posts, no card needed. Markdown: <a href="${SITE}/pricing.md">${SITE}/pricing.md</a>.</p>
 </article>`;
 }
@@ -247,7 +247,7 @@ export function homepageCrawlerHtml(opts: CrawlerOpts = {}): string {
   <h3>Teams and analytics</h3>
   <p>Workspaces keep separate brands and clients apart, teammates get admin, member, community, or analyst roles, and analytics plus a unified inbox cover the posts you published through Social0.</p>
   <h2>Pricing</h2>
-  <p>Free: 3 connected accounts and 10 posts, no credit card. Creator: $29.90 a month or $299 a year for 15 accounts. Agency: $59.90 a month or $599 a year for 59 accounts, then $1 a month per extra account. The API, MCP server, and CLI are included on every plan. Details: <a href="${SITE}/pricing">pricing</a>.</p>
+  <p>Free: 3 connected accounts and 10 posts, no credit card. Creator: $29 a month or $290 a year for 15 accounts. Agency: $59 a month or $590 a year for 59 accounts, then $1 a month per extra account. The API, MCP server, and CLI are included on every plan. Details: <a href="${SITE}/pricing">pricing</a>.</p>
   <h2>When to use Social0</h2>
   <p>Use Social0 when you need to publish or schedule one post to several networks, connect ChatGPT, Claude, or Cursor via MCP, or drive posting from a REST API or CLI. It fits creators, founders, agencies, and developers building AI agents that post on their behalf.</p>${faqHtml(opts.faqs)}
   <h2>Resources</h2>
@@ -286,7 +286,7 @@ export function aboutCrawlerHtml(opts: CrawlerOpts = {}): string {
   <p>Social0 is a social media scheduler with a REST API, MCP server and CLI that lets creators, agencies and AI agents publish one post to nine networks from one place: X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest.</p>
   <h2>What makes Social0 different</h2>
   <ul>
-    <li>Priced by connected accounts with unlimited posts on paid plans: Creator $29.90/month for 15 accounts; Agency $59.90/month for 59 accounts plus $1 per extra account.</li>
+    <li>Priced by connected accounts with unlimited posts on paid plans: Creator $29/month for 15 accounts; Agency $59/month for 59 accounts plus $1 per extra account.</li>
     <li>The REST API, hosted MCP server and CLI are on every plan, including Free (3 accounts, 10 posts, no card).</li>
     <li>One post goes out to every selected network in parallel, with per-network, per-account success or failure.</li>
   </ul>

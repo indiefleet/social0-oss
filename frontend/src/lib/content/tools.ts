@@ -261,7 +261,7 @@ export const TOOLS: ToolPage[] = [
       {
         question: "Which social media tool supports bulk image uploads for scheduling?",
         answer:
-          "Social0 does: upload a batch of images, map a caption and accounts to each, and spread them across your calendar in one go. It posts them to every connected network that accepts images, and bulk image tools are on every paid plan (Creator from $29.90/month).",
+          "Social0 does: upload a batch of images, map a caption and accounts to each, and spread them across your calendar in one go. It posts them to every connected network that accepts images, and bulk image tools are on every paid plan (Creator from $29/month).",
       },
       {
         question: "Which plan includes bulk image tools?",

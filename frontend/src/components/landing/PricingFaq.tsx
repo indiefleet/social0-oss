@@ -14,7 +14,7 @@ const PRICING_FAQS = [
   },
   {
     q: `What's the difference between ${CREATOR} and ${AGENCY}?`,
-    a: `${CREATOR} is $29.90/month for up to ${CREATOR_ACCOUNTS} accounts. ${AGENCY} is $59.90/month with ${AGENCY_INCLUDED_ACCOUNTS} accounts included, then $1/month per extra account with no cap, plus teammates, shared workspaces and higher API limits (5,000 requests/hour vs 1,000). Everything else, from all 9 networks to bulk tools, auto-repost and auto-plug, is on both.`,
+    a: `${CREATOR} is $29/month for up to ${CREATOR_ACCOUNTS} accounts. ${AGENCY} is $59/month with ${AGENCY_INCLUDED_ACCOUNTS} accounts included, then $1/month per extra account with no cap, plus teammates, shared workspaces and higher API limits (5,000 requests/hour vs 1,000). Everything else, from all 9 networks to bulk tools, auto-repost and auto-plug, is on both.`,
   },
   {
     q: "Is there a free plan?",
@@ -22,7 +22,7 @@ const PRICING_FAQS = [
   },
   {
     q: "How does yearly billing work?",
-    a: `Yearly is 10 times the monthly price, so you get 2 months free: ${CREATOR} is $299/year and ${AGENCY} is $599/year, plus $10/year per extra ${AGENCY} account.`,
+    a: `Yearly is 10 times the monthly price, so you get 2 months free: ${CREATOR} is $290/year and ${AGENCY} is $590/year, plus $10/year per extra ${AGENCY} account.`,
   },
   {
     q: "What happens if I go over my account limit?",

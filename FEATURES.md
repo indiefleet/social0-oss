@@ -216,7 +216,7 @@ FIXME: the analytics card still renders for any published/partial post; non-live
 
 ## Billing & plans
 
-| Feature | Free | Creator ($29.90/mo, $299/yr) | Agency ($59.90/mo, $599/yr) |
+| Feature | Free | Creator ($29/mo, $290/yr) | Agency ($59/mo, $590/yr) |
 | ------- | ---- | ------------------------- | ------------------------ |
 | Connected accounts | 3 | 15 (16th offers a one-click move to Agency) | 59 included, then $1/mo ($10/yr) each, billed automatically as they connect; never blocks (backstop 10,000 extras, `lib/extra-accounts.ts`) |
 | Lifetime free posts | 10 | — | — |

@@ -1,8 +1,8 @@
 /**
  * Subscription plan limits, feature flags and Dodo product mapping.
  *
- * Sold today: Creator ($29.90/mo, $299/yr, 15 accounts) and Agency ($59.90/mo,
- * $599/yr, 59 accounts, then a Dodo add-on at $1/mo or $10/yr per extra
+ * Sold today: Creator ($29/mo, $290/yr, 15 accounts) and Agency ($59/mo,
+ * $590/yr, 59 accounts, then a Dodo add-on at $1/mo or $10/yr per extra
  * account, no cap). Starter, Growth, Pro and Max are closed to new signups;
  * customers already on them keep their plan, limits and price.
  */
@@ -31,7 +31,7 @@ export const SELLABLE_PLAN_TIERS: readonly SellablePlanTier[] = [
 /** Accounts included in Agency before each extra account is billed. */
 export const AGENCY_INCLUDED_ACCOUNTS = 59;
 /** Creator's monthly price, for emails. Keep in step with the pricing page. */
-export const CREATOR_MONTHLY_PRICE = "$29.90";
+export const CREATOR_MONTHLY_PRICE = "$29";
 /** Creator's account cap. */
 export const CREATOR_ACCOUNTS = 15;
 /**

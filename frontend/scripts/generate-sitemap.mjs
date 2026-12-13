@@ -242,9 +242,9 @@ const STATIC_ROUTE_META = {
       "Publish and schedule across 9 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free.",
   },
   "/pricing": {
-    title: "Social0 Pricing: Free, Creator $29.90, Agency $59.90",
+    title: "Social0 Pricing: Free, Creator $29, Agency $59",
     description:
-      "Start free with 3 accounts. Creator $29.90/mo for 15 accounts, Agency $59.90/mo for 59 (+$1 per extra). Unlimited posts, API, MCP and CLI on every plan.",
+      "Start free with 3 accounts. Creator $29/mo for 15 accounts, Agency $59/mo for 59 (+$1 per extra). Unlimited posts, API, MCP and CLI on every plan.",
   },
   "/mcp": {
     title: "Social Media MCP Server for Claude, ChatGPT & Cursor | Social0",
@@ -544,11 +544,11 @@ function generateAiFiles() {
     },
     plans: [
       { name: "Free", price_usd_month: 0, accounts: 3, posts: 10 },
-      { name: "Creator", price_usd_month: 29.9, price_usd_year: 299, accounts: 15 },
+      { name: "Creator", price_usd_month: 29, price_usd_year: 290, accounts: 15 },
       {
         name: "Agency",
-        price_usd_month: 59.9,
-        price_usd_year: 599,
+        price_usd_month: 59,
+        price_usd_year: 590,
         accounts: 59,
         extra_account_usd_month: 1,
       },
@@ -607,7 +607,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - Developers (API, MCP, CLI, OpenAPI): ${base}/developers
 - Developers (markdown): ${base}/developers.md
 - Auth docs: ${base}/auth.md
-- Pricing (Free, Creator $29.90/mo, Agency $59.90/mo + $1 per account above 59): ${base}/pricing
+- Pricing (Free, Creator $29/mo, Agency $59/mo + $1 per account above 59): ${base}/pricing
 - Pricing (markdown): ${base}/pricing.md
 - MCP server for AI assistants: ${base}/mcp
 - Agent instructions: ${base}/agent.txt

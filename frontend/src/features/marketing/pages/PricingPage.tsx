@@ -30,8 +30,8 @@ export default function PricingPage() {
   return (
     <MarketingPageLayout signedIn={signedIn}>
       <SeoHead
-        title={`Social0 Pricing: Free, ${PLAN_NAMES.creator} $29.90, ${PLAN_NAMES.agency} $59.90`}
-        description={`Start free with 3 accounts. ${PLAN_NAMES.creator} $29.90/mo for 15 accounts, ${PLAN_NAMES.agency} $59.90/mo for 59 (+$1 per extra). Unlimited posts, API, MCP and CLI on every plan.`}
+        title={`Social0 Pricing: Free, ${PLAN_NAMES.creator} $29, ${PLAN_NAMES.agency} $59`}
+        description={`Start free with 3 accounts. ${PLAN_NAMES.creator} $29/mo for 15 accounts, ${PLAN_NAMES.agency} $59/mo for 59 (+$1 per extra). Unlimited posts, API, MCP and CLI on every plan.`}
         path="/pricing"
         canonical={absoluteUrl("/pricing")}
         keywords={[

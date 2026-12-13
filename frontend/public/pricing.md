@@ -5,7 +5,7 @@ Social0 is a multi-platform social media scheduler for creators, founders, and A
 Source of truth for humans: https://social0.app/pricing
 Checkout: https://social0.app/dashboard/billing
 
-Updated: 2026-11
+Updated: 2026-12
 
 ## Plans (USD)
 
@@ -14,10 +14,10 @@ Two paid plans, priced by connected social accounts. Each connected profile coun
 | Plan | Monthly | Yearly | Connected accounts | API requests / hour |
 | --- | ---: | ---: | ---: | ---: |
 | Free | $0 | $0 | 3 (10 lifetime posts) | 60 |
-| Creator | $29.90 | $299 | 15 | 1,000 |
-| Agency | $59.90 + $1 per account above 59 | $599 + $10 per account above 59 | 59 included, no cap | 5,000 |
+| Creator | $29 | $290 | 15 | 1,000 |
+| Agency | $59 + $1 per account above 59 | $590 + $10 per account above 59 | 59 included, no cap | 5,000 |
 
-Agency price = $59.90 + $1 × (accounts above 59) per month, or $599 + $10 × (accounts above 59) per year. Examples: 59 accounts $59.90/mo, 60 accounts $60.90/mo, 100 accounts $100.90/mo, 200 accounts $200.90/mo.
+Agency price = $59 + $1 × (accounts above 59) per month, or $590 + $10 × (accounts above 59) per year. Examples: 59 accounts $59/mo, 60 accounts $60/mo, 100 accounts $100/mo, 200 accounts $200/mo.
 
 Agency never blocks a connect. Each account over 59 is added to the bill automatically when it connects, charged pro rata for the rest of the billing period. Disconnecting one lowers the next bill (no mid-cycle refunds). Creator holds 15 accounts; connecting a 16th offers a one-click move to Agency. Free holds 3.
 

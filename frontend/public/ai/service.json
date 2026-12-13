@@ -38,17 +38,17 @@
     },
     {
       "name": "Creator",
-      "price_usd_month": 29.9,
-      "price_usd_year": 299,
+      "price_usd_month": 29,
+      "price_usd_year": 290,
       "accounts": 15
     },
     {
       "name": "Agency",
-      "price_usd_month": 59.9,
-      "price_usd_year": 599,
+      "price_usd_month": 59,
+      "price_usd_year": 590,
       "accounts": 59,
       "extra_account_usd_month": 1
     }
   ],
-  "updated": "2026-12-12T10:30:57.454Z"
+  "updated": "2026-12-13T16:00:12.755Z"
 }

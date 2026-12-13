@@ -203,7 +203,7 @@ export const socialMediaCharacterLimits: BlogPost = {
     },
     {
       type: "cta",
-      text: "Write one caption, see the binding limit as you pick accounts, and schedule to all nine networks. Free for 3 accounts; Creator is $29.90/mo.",
+      text: "Write one caption, see the binding limit as you pick accounts, and schedule to all nine networks. Free for 3 accounts; Creator is $29/mo.",
       href: "/pricing",
       label: "Start free with Social0",
     },

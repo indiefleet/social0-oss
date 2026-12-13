@@ -8,9 +8,9 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
   {
     slug: "buffer",
     competitorName: "Buffer",
-    metaTitle: "Buffer Alternative: 15 Accounts for $29.90 | Social0",
+    metaTitle: "Buffer Alternative: 15 Accounts for $29 | Social0",
     metaDescription:
-      "Buffer charges $5-10 per channel per month. Social0 is $29.90/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan, free to start.",
+      "Buffer charges $5-10 per channel per month. Social0 is $29/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan, free to start.",
     keywords: [
       "buffer alternative",
       "buffer vs social0",
@@ -21,7 +21,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     heroSubheadline:
       "Compose once, publish everywhere — without juggling separate queues per network.",
     intro:
-      "Buffer prices per channel: Essentials is $5 per channel per month and Team $10, with a Free plan of 3 channels and 10 scheduled posts each; its API is on every plan and it offers an MCP connector (buffer.com/pricing, checked 2026-11-19). Social0 prices per plan: Creator is $29.90/month for 15 accounts and Agency $59.90/month for 59 accounts plus $1 per extra, with unlimited posts on paid plans and the REST API, MCP server and CLI on every plan.",
+      "Buffer prices per channel: Essentials is $5 per channel per month and Team $10, with a Free plan of 3 channels and 10 scheduled posts each; its API is on every plan and it offers an MCP connector (buffer.com/pricing, checked 2026-11-19). Social0 prices per plan: Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts plus $1 per extra, with unlimited posts on paid plans and the REST API, MCP server and CLI on every plan.",
     whySwitch: [
       "One composer for text, images, video, threads, and carousels",
       "Publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest",
@@ -30,8 +30,8 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       "Calendar, drafts, and scheduled posts in the same workflow",
     ],
     comparisonRows: [
-      { feature: "How it's priced", social0: "Per plan: $29.90/mo for 15 accounts", competitor: "Per channel: $5/mo Essentials, $10/mo Team" },
-      { feature: "10 accounts", social0: "$29.90/mo (Creator covers 15)", competitor: "$50/mo on Essentials" },
+      { feature: "How it's priced", social0: "Per plan: $29/mo for 15 accounts", competitor: "Per channel: $5/mo Essentials, $10/mo Team" },
+      { feature: "10 accounts", social0: "$29/mo (Creator covers 15)", competitor: "$50/mo on Essentials" },
       { feature: "Free plan", social0: "3 accounts, 10 posts", competitor: "3 channels, 10 scheduled posts each" },
       { feature: "API and MCP", social0: "REST API, MCP server and CLI on every plan", competitor: "API on every plan; Buffer MCP connector" },
       { feature: "Export scheduled posts", social0: "Ask support", competitor: "Not available (Buffer help center)" },
@@ -63,9 +63,9 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
   {
     slug: "hootsuite",
     competitorName: "Hootsuite",
-    metaTitle: "Hootsuite Alternative From $29.90/Month | Social0",
+    metaTitle: "Hootsuite Alternative From $29/Month | Social0",
     metaDescription:
-      "Hootsuite Standard is $149/user/mo for 10 accounts. Social0 is $29.90/mo for 15 accounts, free to start, with API, MCP and CLI on every plan.",
+      "Hootsuite Standard is $149/user/mo for 10 accounts. Social0 is $29/mo for 15 accounts, free to start, with API, MCP and CLI on every plan.",
     keywords: [
       "hootsuite alternative",
       "hootsuite vs social0",
@@ -75,7 +75,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     heroSubheadline:
       "Schedule and publish across major platforms from one clean dashboard — built for speed, not boardrooms.",
     intro:
-      "Hootsuite Standard is $149 per user per month ($99 billed yearly) for 10 social accounts, Professional $299 and Advanced $499; its developer API needs an application, its MCP connector is Enterprise-only, and its terms give no refund when you cancel or downgrade (hootsuite.com/plans and terms, checked 2026-11-19). Social0 Creator is $29.90/month for 15 accounts, Agency $59.90/month for 59 accounts plus $1 per extra, with the REST API, MCP server and CLI on every plan including Free.",
+      "Hootsuite Standard is $149 per user per month ($99 billed yearly) for 10 social accounts, Professional $299 and Advanced $499; its developer API needs an application, its MCP connector is Enterprise-only, and its terms give no refund when you cancel or downgrade (hootsuite.com/plans and terms, checked 2026-11-19). Social0 Creator is $29/month for 15 accounts, Agency $59/month for 59 accounts plus $1 per extra, with the REST API, MCP server and CLI on every plan including Free.",
     whySwitch: [
       "Connect accounts and post in minutes",
       "Unified composer instead of stream-heavy tabs",
@@ -84,7 +84,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       "Clear per-platform publish results",
     ],
     comparisonRows: [
-      { feature: "Entry price", social0: "$29.90/mo for 15 accounts", competitor: "$149/user/mo for 10 accounts ($99 yearly)" },
+      { feature: "Entry price", social0: "$29/mo for 15 accounts", competitor: "$149/user/mo for 10 accounts ($99 yearly)" },
       { feature: "Free plan", social0: "3 accounts, 10 posts, no card", competitor: "Not listed on the plans page; 14-day trial" },
       { feature: "API", social0: "Every plan, self-serve key", competitor: "Developer API; approval required" },
       { feature: "MCP server", social0: "Every plan", competitor: "Enterprise only" },
@@ -110,7 +110,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Later",
     metaTitle: "Later Alternatives with a Free Plan, X and Bluesky | Social0",
     metaDescription:
-      "Want a free Later alternative? Later has a 14-day trial and no X or Bluesky. Social0 is free for 3 accounts on 9 networks, or $29.90/mo for 15.",
+      "Want a free Later alternative? Later has a 14-day trial and no X or Bluesky. Social0 is free for 3 accounts on 9 networks, or $29/mo for 15.",
     keywords: [
       "later alternatives",
       "later alternative",
@@ -124,7 +124,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     heroSubheadline:
       "Later is built for visual Instagram planning. Social0 is for people who post the same thing to many networks, including X and Bluesky, and want a free plan to start.",
     intro:
-      "Later's plans group profiles into Social Sets of Instagram, Facebook, TikTok, Pinterest, LinkedIn, YouTube, Threads and Snapchat; X (Twitter) and Bluesky aren't in them. It starts with a 14-day trial, and Growth is $37.50/month billed yearly for 16 profiles with up to 180 posts per profile (later.com/pricing, checked 2026-11-17). Social0 has a free plan (3 accounts, 10 posts), and Creator is $29.90/month for 15 accounts with unlimited posts on all 9 networks, plus a REST API, MCP server and CLI.",
+      "Later's plans group profiles into Social Sets of Instagram, Facebook, TikTok, Pinterest, LinkedIn, YouTube, Threads and Snapchat; X (Twitter) and Bluesky aren't in them. It starts with a 14-day trial, and Growth is $37.50/month billed yearly for 16 profiles with up to 180 posts per profile (later.com/pricing, checked 2026-11-17). Social0 has a free plan (3 accounts, 10 posts), and Creator is $29/month for 15 accounts with unlimited posts on all 9 networks, plus a REST API, MCP server and CLI.",
     whySwitch: [
       "You post to X or Bluesky as well as Instagram and TikTok",
       "You want a free plan instead of a 14-day trial",
@@ -150,7 +150,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       },
       {
         feature: "Mid-tier price",
-        social0: "Creator: $29.90/mo, 15 accounts",
+        social0: "Creator: $29/mo, 15 accounts",
         competitor: "Growth: $37.50/mo billed yearly, 16 profiles",
       },
       {
@@ -213,7 +213,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     ],
     comparisonRows: [
       { feature: "Free plan", social0: "3 accounts, 10 posts, X and LinkedIn included", competitor: "1 brand, 20 posts/month, no X or LinkedIn" },
-      { feature: "Paid pricing", social0: "Per account: Creator $29.90/mo for 15", competitor: "Per brand: Starter (5-10 brands), Advanced (15-50)" },
+      { feature: "Paid pricing", social0: "Per account: Creator $29/mo for 15", competitor: "Per brand: Starter (5-10 brands), Advanced (15-50)" },
       { feature: "API", social0: "Every plan", competitor: "Advanced and Custom" },
       { feature: "MCP server", social0: "Every plan, plus a CLI", competitor: "Every plan" },
       { feature: "Ads reporting, Google Business Profile, Twitch", social0: "No", competitor: "Yes" },
@@ -237,7 +237,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Publer",
     metaTitle: "Publer Alternative With API and MCP on Every Plan | Social0",
     metaDescription:
-      "Publer is $5-10 per account per month and keeps its API and MCP for Business. Social0: $29.90/mo for 15 accounts, API, MCP and CLI on every plan.",
+      "Publer is $5-10 per account per month and keeps its API and MCP for Business. Social0: $29/mo for 15 accounts, API, MCP and CLI on every plan.",
     keywords: [
       "publer alternative",
       "publer vs social0",
@@ -247,7 +247,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     heroSubheadline:
       "Publer covers many networks. Social0 focuses on one composer and simultaneous publishing to every account you select.",
     intro:
-      "Publer charges per account: Professional is $5 per account per month ($4 yearly) and Business $10 ($8 yearly), every 10th account free; its API and MCP are on Business only, and the Free plan can't connect X (publer.com/plans, checked 2026-11-19). Social0 Creator is $29.90/month for 15 accounts, with the REST API, MCP server and CLI on every plan including Free, and X on every plan.",
+      "Publer charges per account: Professional is $5 per account per month ($4 yearly) and Business $10 ($8 yearly), every 10th account free; its API and MCP are on Business only, and the Free plan can't connect X (publer.com/plans, checked 2026-11-19). Social0 Creator is $29/month for 15 accounts, with the REST API, MCP server and CLI on every plan including Free, and X on every plan.",
     whySwitch: [
       "Parallel publish to all selected accounts at once",
       "No workspace complexity for solo creators",
@@ -256,7 +256,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       "Clear success / fail feedback per network",
     ],
     comparisonRows: [
-      { feature: "15 accounts", social0: "$29.90/mo (Creator)", competitor: "About $70/mo on Professional or $140 on Business" },
+      { feature: "15 accounts", social0: "$29/mo (Creator)", competitor: "About $70/mo on Professional or $140 on Business" },
       { feature: "API and MCP", social0: "Every plan, including Free", competitor: "Business plan only" },
       { feature: "X (Twitter) on the free plan", social0: "Yes", competitor: "No (paid plans only)" },
       { feature: "Post limits", social0: "Unlimited on paid plans", competitor: "Unlimited scheduling with daily limits" },
@@ -335,7 +335,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Ayrshare",
     metaTitle: "Ayrshare Alternative: Social Media API From $0 | Social0",
     metaDescription:
-      "Ayrshare starts at $149/mo for one profile. Social0's REST API, MCP server and CLI are on every plan, free to start, then $29.90/mo for 15 accounts.",
+      "Ayrshare starts at $149/mo for one profile. Social0's REST API, MCP server and CLI are on every plan, free to start, then $29/mo for 15 accounts.",
     keywords: [
       "ayrshare alternative",
       "ayrshare alternatives",
@@ -348,15 +348,15 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     heroSubheadline:
       "Ayrshare is a capable posting API priced for businesses. Social0 gives the same publish-to-every-network API, plus an MCP server and CLI, from a free plan up.",
     intro:
-      "Ayrshare's plans start at $149/month for 1 profile (Premium), then $299 for up to 10 profiles and $599 for 30; it has no free plan, and its only trial is 28 days on the $299 plan. It covers 14+ networks with a hosted MCP server and no per-post fees (ayrshare.com/pricing, checked 2026-11-19). Social0's REST API, hosted MCP server and CLI are on every plan, including a free plan (3 accounts, 10 posts, no card); Creator is $29.90/month for 15 accounts and Agency $59.90/month for 59 accounts plus $1 per extra, with unlimited posts.",
+      "Ayrshare's plans start at $149/month for 1 profile (Premium), then $299 for up to 10 profiles and $599 for 30; it has no free plan, and its only trial is 28 days on the $299 plan. It covers 14+ networks with a hosted MCP server and no per-post fees (ayrshare.com/pricing, checked 2026-11-19). Social0's REST API, hosted MCP server and CLI are on every plan, including a free plan (3 accounts, 10 posts, no card); Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts plus $1 per extra, with unlimited posts.",
     whySwitch: [
       "You want to build and test against a posting API before paying (Social0's free plan includes the API, MCP and CLI)",
-      "You manage a handful of brands, not hundreds: 15 accounts for $29.90/month vs $149+ to start",
+      "You manage a handful of brands, not hundreds: 15 accounts for $29/month vs $149+ to start",
       "You also want a dashboard and calendar for the humans on the team, not only an API",
       "Your agents run in Claude, ChatGPT or Cursor and need an MCP server plus a terminal CLI",
     ],
     comparisonRows: [
-      { feature: "Starting price", social0: "Free; Creator $29.90/mo (15 accounts)", competitor: "Premium $149/mo (1 profile)" },
+      { feature: "Starting price", social0: "Free; Creator $29/mo (15 accounts)", competitor: "Premium $149/mo (1 profile)" },
       { feature: "Free plan or trial", social0: "Free plan: 3 accounts, 10 posts, no card", competitor: "No free plan; 28-day trial on the $299 Launch plan" },
       { feature: "REST API", social0: "Every plan", competitor: "Every plan" },
       { feature: "MCP server", social0: "Hosted (OAuth) + npx package", competitor: "Hosted MCP server" },
@@ -389,20 +389,20 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Postiz",
     metaTitle: "Postiz Alternative With a Free Plan and API | Social0",
     metaDescription:
-      "Postiz has no free plan and a 7-day trial; $29/mo gets 5 channels. Social0 is free to start, then $29.90/mo for 15 accounts, with API, MCP and CLI included.",
+      "Postiz has no free plan and a 7-day trial; $29/mo gets 5 channels. Social0 is free to start, then $29/mo for 15 accounts, with API, MCP and CLI included.",
     keywords: ["postiz alternative", "postiz alternatives", "postiz pricing", "postiz vs social0", "open source scheduler alternative"],
     heroHeadline: "A Postiz alternative with three times the accounts per dollar",
     heroSubheadline:
       "Postiz is a solid scheduler with an open-source version. Social0 gives you more accounts at the entry price and a free plan to try the API before you pay.",
     intro:
-      "Postiz Standard is $29/month for 5 channels ($39 for 10, $49 for 30, $99 for 100), with a 7-day trial and no free cloud plan. It includes its API, MCP server and CLI on every plan, but after you cancel, scheduled posts stay on the calendar without publishing (postiz.com/pricing and docs, checked 2026-11-19). Social0 Creator is $29.90/month for 15 accounts with unlimited posts, and its API, MCP server and CLI are on every plan including Free (3 accounts, 10 posts).",
+      "Postiz Standard is $29/month for 5 channels ($39 for 10, $49 for 30, $99 for 100), with a 7-day trial and no free cloud plan. It includes its API, MCP server and CLI on every plan, but after you cancel, scheduled posts stay on the calendar without publishing (postiz.com/pricing and docs, checked 2026-11-19). Social0 Creator is $29/month for 15 accounts with unlimited posts, and its API, MCP server and CLI are on every plan including Free (3 accounts, 10 posts).",
     whySwitch: [
-      "15 accounts for $29.90/month instead of 5 for $29",
+      "15 accounts for $29/month instead of 5 for $29",
       "A free plan to test the API, MCP and CLI with real accounts, not a 7-day clock",
       "Agency pricing that grows by $1 per extra account instead of jumping between tiers",
     ],
     comparisonRows: [
-      { feature: "Entry plan", social0: "Creator $29.90/mo, 15 accounts", competitor: "Standard $29/mo, 5 channels" },
+      { feature: "Entry plan", social0: "Creator $29/mo, 15 accounts", competitor: "Standard $29/mo, 5 channels" },
       { feature: "Free plan or trial", social0: "Free plan: 3 accounts, 10 posts", competitor: "7-day trial, no free cloud plan" },
       { feature: "API, MCP, CLI", social0: "Every plan, including Free", competitor: "Every paid plan" },
       { feature: "Self-hosting", social0: "Not offered", competitor: "Open-source version you can self-host" },
@@ -418,7 +418,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       {
         question: "Is Social0 cheaper than Postiz?",
         answer:
-          "Per account at the entry tier, yes: $29.90 for 15 accounts (about $2 each) vs $29 for 5 (about $5.80 each). At 100 channels Postiz Ultimate is $99; Social0 Agency is $59.90 for 59 plus $1 per extra, so $100.90 for 100 (prices checked 2026-11-19).",
+          "Per account at the entry tier, yes: $29 for 15 accounts (about $2 each) vs $29 for 5 (about $5.80 each). At 100 channels Postiz Ultimate is $99; Social0 Agency is $59 for 59 plus $1 per extra, so $100 for 100 (prices checked 2026-11-19).",
       },
     ],
     relatedFeatureSlugs: ["multi-platform-scheduler", "social-media-calendar"],
@@ -428,21 +428,21 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Post Bridge",
     metaTitle: "Post Bridge Alternative With a Free Plan | Social0",
     metaDescription:
-      "Post Bridge is $39/mo for 15 accounts. Social0 is $29.90/mo for the same 15 accounts, with a free plan and API, MCP and CLI on every plan.",
+      "Post Bridge is $39/mo for 15 accounts. Social0 is $29/mo for the same 15 accounts, with a free plan and API, MCP and CLI on every plan.",
     keywords: ["post bridge alternative", "post bridge alternatives", "postbridge alternative", "post bridge pricing", "best post bridge alternatives"],
     heroHeadline: "The Post Bridge alternative: same 15 accounts, $9 less",
     heroSubheadline:
       "Post Bridge and Social0 both post to the big networks with an API, MCP and CLI. Social0 starts free and costs less for the same account count.",
     intro:
-      "Post Bridge's Marketer plan is $39/month for 15 accounts and Operator $99/month for 99, then $1 per account; it has a 7-day trial and no ongoing free plan (5 free posts), and includes API, MCP and CLI on current plans (post-bridge.com/pricing and help center, checked 2026-11-19). Social0 Creator is $29.90/month for 15 accounts and Agency $59.90/month for 59 accounts then $1 each, with a free plan of 3 accounts and 10 posts.",
+      "Post Bridge's Marketer plan is $39/month for 15 accounts and Operator $99/month for 99, then $1 per account; it has a 7-day trial and no ongoing free plan (5 free posts), and includes API, MCP and CLI on current plans (post-bridge.com/pricing and help center, checked 2026-11-19). Social0 Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts then $1 each, with a free plan of 3 accounts and 10 posts.",
     whySwitch: [
-      "$29.90/month for 15 accounts instead of $39",
-      "Agency: 59 accounts for $59.90 instead of a $99 minimum for 99",
+      "$29/month for 15 accounts instead of $39",
+      "Agency: 59 accounts for $59 instead of a $99 minimum for 99",
       "A free plan you can keep, with the API, MCP and CLI included",
     ],
     comparisonRows: [
-      { feature: "15 accounts", social0: "$29.90/mo", competitor: "$39/mo (Marketer)" },
-      { feature: "Large plan", social0: "$59.90/mo for 59, then $1/account", competitor: "$99/mo for 99, then $1/account" },
+      { feature: "15 accounts", social0: "$29/mo", competitor: "$39/mo (Marketer)" },
+      { feature: "Large plan", social0: "$59/mo for 59, then $1/account", competitor: "$99/mo for 99, then $1/account" },
       { feature: "Free plan", social0: "3 accounts, 10 posts, no card", competitor: "5 free posts; 7-day trial" },
       { feature: "API, MCP, CLI", social0: "Every plan, including Free", competitor: "Every current paid plan" },
       { feature: "Google Business Profile", social0: "No", competitor: "Yes" },
@@ -451,7 +451,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       {
         question: "When is Post Bridge the better choice?",
         answer:
-          "If you post to Google Business Profile, or you already manage close to 99 accounts, where Operator's $99 lines up with Social0 Agency at 99 accounts ($99.90).",
+          "If you post to Google Business Profile, or you already manage close to 99 accounts, where Operator's $99 lines up with Social0 Agency at 99 accounts ($99).",
       },
     ],
     relatedFeatureSlugs: ["multi-platform-scheduler", "tiktok-scheduler"],
@@ -471,10 +471,10 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     whySwitch: [
       "No cap on how many posts you can have scheduled",
       "Test the API and MCP on a free plan instead of a card-required trial that excludes them",
-      "At agency scale: 59 accounts for $59.90/month vs 100 for $499",
+      "At agency scale: 59 accounts for $59/month vs 100 for $499",
     ],
     comparisonRows: [
-      { feature: "Entry plan", social0: "Creator $29.90/mo, 15 accounts", competitor: "Starter $29/mo, 20 accounts" },
+      { feature: "Entry plan", social0: "Creator $29/mo, 15 accounts", competitor: "Starter $29/mo, 20 accounts" },
       { feature: "Scheduled post cap", social0: "Unlimited on paid plans", competitor: "200 / 1,000 / 3,000 queued by plan" },
       { feature: "Trial", social0: "Free plan, no card", competitor: "7-day trial, card required, API/MCP excluded" },
       { feature: "AI image and video generation", social0: "No", competitor: "Yes (credits)" },
@@ -507,7 +507,7 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       "You want a free plan to try it with your own accounts",
     ],
     comparisonRows: [
-      { feature: "Entry price", social0: "Free; Creator $29.90/mo for 15", competitor: "$12/mo for 8 accounts" },
+      { feature: "Entry price", social0: "Free; Creator $29/mo for 15", competitor: "$12/mo for 8 accounts" },
       { feature: "X posts", social0: "Unlimited on paid plans", competitor: "Daily allowance, then credits; links always cost credits" },
       { feature: "API", social0: "Every plan", competitor: "API docs exist; plan terms not stated" },
       { feature: "MCP server and CLI", social0: "Yes", competitor: "Not stated" },
@@ -525,15 +525,15 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
   {
     slug: "planoly",
     competitorName: "Planoly",
-    metaTitle: "Planoly Alternatives: 15 Accounts for $29.90, API + MCP | Social0",
+    metaTitle: "Planoly Alternatives: 15 Accounts for $29, API + MCP | Social0",
     metaDescription:
-      "Planoly is $14/mo for 1 social set and adds $8-10 per extra set. Social0: free plan, 15 accounts for $29.90/mo, unlimited posts, API, MCP and CLI on every plan.",
+      "Planoly is $14/mo for 1 social set and adds $8-10 per extra set. Social0: free plan, 15 accounts for $29/mo, unlimited posts, API, MCP and CLI on every plan.",
     keywords: ["planoly alternative", "planoly alternatives", "planoly vs social0", "planoly pricing", "apps like planoly"],
     heroHeadline: "Planoly alternatives: when Social0 fits better",
     heroSubheadline:
       "Planoly is an Instagram-first visual planner. Social0 is for people who post to many accounts and networks, or want their AI agents to publish for them.",
     intro:
-      "Planoly is $14/month for 1 social set and 1 user, $24 for 2 sets and $47 for 6, with extra sets at $10 (Growth) or $8 (Pro) a month and a 14-day trial; its free plan is mobile-only with 10 uploads a month. It covers Instagram, Facebook, X, Pinterest, LinkedIn, YouTube, Threads and TikTok, with a grid planner, link in bio and digital product sales (planoly.com/pricing, checked 2026-11-24). Social0 adds Bluesky, gives 15 accounts for $29.90/month with unlimited posts, and includes a REST API, hosted MCP server and CLI on every plan.",
+      "Planoly is $14/month for 1 social set and 1 user, $24 for 2 sets and $47 for 6, with extra sets at $10 (Growth) or $8 (Pro) a month and a 14-day trial; its free plan is mobile-only with 10 uploads a month. It covers Instagram, Facebook, X, Pinterest, LinkedIn, YouTube, Threads and TikTok, with a grid planner, link in bio and digital product sales (planoly.com/pricing, checked 2026-11-24). Social0 adds Bluesky, gives 15 accounts for $29/month with unlimited posts, and includes a REST API, hosted MCP server and CLI on every plan.",
     whySwitch: [
       "You manage more accounts than a few social sets cover",
       "You post to Bluesky as well as the big networks",
@@ -541,8 +541,8 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
       "You want a free plan on the web, not only in a mobile app",
     ],
     comparisonRows: [
-      { feature: "Entry price", social0: "Free; Creator $29.90/mo for 15 accounts", competitor: "$14/mo for 1 social set" },
-      { feature: "Growing", social0: "Agency $59.90/mo for 59 accounts, then $1 each", competitor: "$8-10/mo per extra social set" },
+      { feature: "Entry price", social0: "Free; Creator $29/mo for 15 accounts", competitor: "$14/mo for 1 social set" },
+      { feature: "Growing", social0: "Agency $59/mo for 59 accounts, then $1 each", competitor: "$8-10/mo per extra social set" },
       { feature: "Free plan", social0: "Web and API, 3 accounts, 10 posts", competitor: "Mobile app only, 10 uploads/month" },
       { feature: "API, MCP server and CLI", social0: "Every plan", competitor: "Planoly MCP exists; plan not stated on pricing page" },
       { feature: "Instagram grid planner, link in bio, digital products", social0: "No", competitor: "Yes" },

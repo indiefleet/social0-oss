@@ -60,7 +60,7 @@ export const howToCancelHootsuite: BlogPost = {
     { type: "heading", text: "Moving to Social0" },
     {
       type: "paragraph",
-      text: "Hootsuite Standard is $149 per user per month ($99 billed yearly) for 10 social accounts. Social0 Creator is $29.90 per month for 15 accounts with unlimited posts, and Agency is $59.90 for 59 accounts plus $1 for each extra one. Connect your accounts, paste the posts from your CSV into the composer, and schedule them on the calendar.",
+      text: "Hootsuite Standard is $149 per user per month ($99 billed yearly) for 10 social accounts. Social0 Creator is $29 per month for 15 accounts with unlimited posts, and Agency is $59 for 59 accounts plus $1 for each extra one. Connect your accounts, paste the posts from your CSV into the composer, and schedule them on the calendar.",
     },
     {
       type: "cta",

@@ -150,7 +150,7 @@ export const xAlgorithmGuide: BlogPost = {
     },
     {
       type: "cta",
-      text: "Posts get no recommendation after 48 hours, so timing matters. Schedule X posts for when you can reply, and send the same thread to Threads and Bluesky. Free for 3 accounts; Creator is $29.90/mo.",
+      text: "Posts get no recommendation after 48 hours, so timing matters. Schedule X posts for when you can reply, and send the same thread to Threads and Bluesky. Free for 3 accounts; Creator is $29/mo.",
       href: "/features/twitter-scheduler",
       label: "Schedule X posts with Social0",
     },

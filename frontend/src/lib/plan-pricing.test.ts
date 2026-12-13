@@ -12,12 +12,12 @@ import { getPlanLimits } from "./plans";
 describe("priceForAccounts", () => {
   const cases: Array<[number, "creator" | "agency", number, number]> = [
     // accounts, plan, monthly, yearly
-    [1, "creator", 29.9, 299],
-    [15, "creator", 29.9, 299],
-    [16, "agency", 59.9, 599],
-    [59, "agency", 59.9, 599],
-    [60, "agency", 60.9, 609],
-    [200, "agency", 200.9, 2009],
+    [1, "creator", 29, 290],
+    [15, "creator", 29, 290],
+    [16, "agency", 59, 590],
+    [59, "agency", 59, 590],
+    [60, "agency", 60, 600],
+    [200, "agency", 200, 2000],
   ];
 
   for (const [accounts, plan, monthly, yearly] of cases) {
@@ -30,14 +30,14 @@ describe("priceForAccounts", () => {
 
 describe("planPriceForAccounts", () => {
   it("keeps Creator flat", () => {
-    expect(planPriceForAccounts("creator", 1, "monthly")).toBe(29.9);
-    expect(planPriceForAccounts("creator", 15, "yearly")).toBe(299);
+    expect(planPriceForAccounts("creator", 1, "monthly")).toBe(29);
+    expect(planPriceForAccounts("creator", 15, "yearly")).toBe(290);
   });
 
   it("adds $1/mo or $10/yr per Agency account above 59", () => {
-    expect(planPriceForAccounts("agency", 12, "monthly")).toBe(59.9);
-    expect(planPriceForAccounts("agency", 100, "monthly")).toBe(100.9);
-    expect(planPriceForAccounts("agency", 100, "yearly")).toBe(1009);
+    expect(planPriceForAccounts("agency", 12, "monthly")).toBe(59);
+    expect(planPriceForAccounts("agency", 100, "monthly")).toBe(100);
+    expect(planPriceForAccounts("agency", 100, "yearly")).toBe(1000);
   });
 });
 
@@ -53,8 +53,8 @@ describe("helpers", () => {
   });
 
   it("prices yearly as 2 months free", () => {
-    expect(yearlySavings("creator")).toBe(59.8);
-    expect(getEffectiveMonthly("creator")).toBe(24.92);
+    expect(yearlySavings("creator")).toBe(58);
+    expect(getEffectiveMonthly("creator")).toBe(24.17);
   });
 
   it("raises the Agency account limit by paid extras", () => {
