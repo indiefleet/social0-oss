@@ -427,6 +427,16 @@ async function handleRequest(context: PagesContext): Promise<Response> {
     return staticOr404(context, path);
   }
 
+  // Old docs URLs Google still requests.
+  const movedToDocs: Record<string, string> = {
+    "/docs": "/docs",
+    "/docs/api": "/docs/api",
+    "/tools/self-host": "/docs/self-host",
+  };
+  if (Object.hasOwn(movedToDocs, path)) {
+    return Response.redirect(`https://docs.social0.app${movedToDocs[path]}${url.search}`, 301);
+  }
+
   // Retired posts keep their backlinks.
   if (path === "/blog/black-friday-social-media-scheduler-deals") {
     return Response.redirect(new URL(`/pricing${url.search}`, url.origin).toString(), 301);
