@@ -10,48 +10,59 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Buffer",
     metaTitle: "Buffer Alternative: 15 Accounts for $29 | Social0",
     metaDescription:
-      "Buffer charges $5-10 per channel per month. Social0 is $29/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan, free to start.",
+      "15 Buffer channels cost $80/mo on Essentials. Social0 is $29/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan. Free to start.",
     keywords: [
       "buffer alternative",
       "buffer vs social0",
-      "social media scheduler",
+      "buffer pricing",
+      "import from buffer",
       "buffer replacement",
     ],
-    heroHeadline: "The Buffer alternative built for multi-platform publishing",
+    heroHeadline: "Buffer alternative: 15 accounts for $29, not $80",
     heroSubheadline:
-      "Compose once, publish everywhere — without juggling separate queues per network.",
+      "Buffer is great for a few channels and teams that need approvals. Social0 is cheaper once you post to many accounts, and your AI agent can post through it.",
+    verdict:
+      "Under 5 channels, Buffer is cheaper. At 15 channels Buffer Essentials is $80/month and Team $140; Social0 Creator is $29 with unlimited posts. Stay on Buffer if you need approval workflows, Google Business Profile, Mastodon or Substack.",
+    checkedOn: "2026-12-14",
     intro:
-      "Buffer prices per channel: Essentials is $5 per channel per month and Team $10, with a Free plan of 3 channels and 10 scheduled posts each; its API is on every plan and it offers an MCP connector (buffer.com/pricing, checked 2026-11-19). Social0 prices per plan: Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts plus $1 per extra, with unlimited posts on paid plans and the REST API, MCP server and CLI on every plan.",
+      "Buffer bills per channel with volume tiers: Essentials is $6 per channel per month for the first 10, then $4 up to 25, and Team is $12 then $4 (monthly billing; yearly saves about 2 months). The Free plan has 3 channels and 10 scheduled posts per channel, and the API comes with every plan (buffer.com/pricing.md, checked 2026-12-14). Social0 Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts plus $1 per extra, with unlimited posts on paid plans and the REST API, MCP server and CLI on every plan.",
     whySwitch: [
-      "One composer for text, images, video, threads, and carousels",
-      "Publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest",
-      "Parallel publishing — every selected account at once",
-      "Per-platform captions when you need a different hook",
-      "Calendar, drafts, and scheduled posts in the same workflow",
+      "15 accounts for $29/month instead of $80 (Essentials) or $140 (Team)",
+      "Agency: 59 accounts for $59/month, then $1 per extra account",
+      "Unlimited posts on paid plans, no per-channel queue limit",
+      "REST API, MCP server and CLI on every plan, including Free",
+      "Publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky and Pinterest from one composer",
+    ],
+    pickThemIf: [
+      "You manage 1-4 channels: Buffer Essentials is $6 per channel, so 3 channels is $18/month",
+      "You need approval workflows, per-channel access levels or branded reports (Buffer Team)",
+      "You post to Google Business Profile, Mastodon or Substack, which Social0 doesn't support",
+      "You rely on Buffer's mobile reminders to finish Instagram, TikTok or YouTube posts by hand",
     ],
     comparisonRows: [
-      { feature: "How it's priced", social0: "Per plan: $29/mo for 15 accounts", competitor: "Per channel: $5/mo Essentials, $10/mo Team" },
-      { feature: "10 accounts", social0: "$29/mo (Creator covers 15)", competitor: "$50/mo on Essentials" },
+      { feature: "How it's priced", social0: "Per plan: $29/mo for 15 accounts", competitor: "Per channel: $6 then $4 (Essentials), $12 then $4 (Team)" },
+      { feature: "15 accounts, monthly", social0: "$29/mo (Creator)", competitor: "$80/mo Essentials, $140/mo Team" },
+      { feature: "50 accounts, monthly", social0: "$59/mo (Agency covers 59)", competitor: "$195/mo Essentials, $255/mo Team" },
       { feature: "Free plan", social0: "3 accounts, 10 posts", competitor: "3 channels, 10 scheduled posts each" },
-      { feature: "API and MCP", social0: "REST API, MCP server and CLI on every plan", competitor: "API on every plan; Buffer MCP connector" },
-      { feature: "Export scheduled posts", social0: "Ask support", competitor: "Not available (Buffer help center)" },
+      { feature: "API and MCP", social0: "REST API, MCP server and CLI on every plan", competitor: "API on every plan; ChatGPT, Claude and Cursor integrations" },
+      { feature: "Approval workflows", social0: "No", competitor: "Team plan" },
       { feature: "Networks", social0: "9 incl. Bluesky and Threads", competitor: "Also Google Business Profile, Mastodon, Substack" },
     ],
     faq: [
       {
-        question: "Is Social0 a good Buffer alternative?",
+        question: "Can I import my scheduled posts from Buffer?",
         answer:
-          "If you post to more than one or two platforms and want one workflow instead of separate queues, yes. Write once, pick accounts, and publish or schedule in a single step.",
+          "There is no one-click importer yet. The fastest way is an AI agent: in Claude or ChatGPT, connect Buffer's integration and Social0's MCP server (https://mcp.social0.app/mcp), then ask it to read your scheduled Buffer posts and create each one as a Social0 draft on the matching account. Review the drafts, schedule them, then empty your Buffer queue so nothing posts twice. Developers can do the same with Buffer's API (a personal key reads scheduled posts) and the Social0 REST API or CLI. Step by step: [how to cancel Buffer](/blog/how-to-cancel-buffer).",
       },
       {
-        question: "Can I migrate scheduled posts from Buffer?",
+        question: "Is Social0 cheaper than Buffer?",
         answer:
-          "Buffer has no export for scheduled posts (per its help center), so copy the ones you want to keep before you cancel, then paste them into the Social0 composer and schedule them. There is no automatic importer yet. Step-by-step: [how to cancel Buffer](/blog/how-to-cancel-buffer).",
+          "From about 5 channels up, yes. Buffer Essentials is $30/month for 5 channels and $80 for 15 on monthly billing; Social0 Creator is $29 for up to 15. Below 5 channels Buffer is cheaper (checked 2026-12-14).",
       },
       {
         question: "Does Social0 support the same platforms as Buffer?",
         answer:
-          "Social0 supports X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest. Check your current Buffer channels against that list before switching.",
+          "Social0 supports X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky and Pinterest. Buffer also covers Google Business Profile, Mastodon and Substack, so check your channels against that list before switching.",
       },
     ],
     relatedFeatureSlugs: [
@@ -237,36 +248,51 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Publer",
     metaTitle: "Publer Alternative With API and MCP on Every Plan | Social0",
     metaDescription:
-      "Publer is $5-10 per account per month and keeps its API and MCP for Business. Social0: $29/mo for 15 accounts, API, MCP and CLI on every plan.",
+      "Publer bills per account and keeps its API and MCP for Business. Social0 is $29/mo for 15 accounts with API, MCP and CLI on every plan, X included.",
     keywords: [
       "publer alternative",
       "publer vs social0",
+      "publer pricing",
       "social media scheduler",
     ],
-    heroHeadline: "A Publer alternative with parallel publishing",
+    heroHeadline: "Publer alternative with the API on every plan",
     heroSubheadline:
-      "Publer covers many networks. Social0 focuses on one composer and simultaneous publishing to every account you select.",
+      "Publer covers more networks and has deeper analytics. Social0 is the cheaper pick at 15+ accounts when you want an API or an AI agent to post for you.",
+    verdict:
+      "If you want Publer's API or MCP you need Business: about $112/month (billed yearly) for 15 accounts. Social0 is $29 for 15 with the API, MCP and CLI on every plan. Stay on Publer for Telegram, WordPress, Mastodon, Google Business, competitor analysis, or a handful of accounts on yearly billing.",
+    checkedOn: "2026-12-14",
     intro:
-      "Publer charges per account: Professional is $5 per account per month ($4 yearly) and Business $10 ($8 yearly), every 10th account free; its API and MCP are on Business only, and the Free plan can't connect X (publer.com/plans, checked 2026-11-19). Social0 Creator is $29/month for 15 accounts, with the REST API, MCP server and CLI on every plan including Free, and X on every plan.",
+      "Publer charges per social account: Professional is $4 and Business $8 per account per month billed yearly, with every 10th account free; API and MCP access is on Business, X needs a paid plan, the Free plan has 3 accounts with 10 scheduled posts each, and VAT is added on top (publer.com/plans, checked 2026-12-14). Social0 Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts plus $1 per extra, tax included, with the REST API, MCP server and CLI on every plan including Free.",
     whySwitch: [
-      "Parallel publish to all selected accounts at once",
-      "No workspace complexity for solo creators",
-      "Native Threads and Bluesky support",
-      "Per-platform captions and validation",
-      "Clear success / fail feedback per network",
+      "15 accounts for $29/month instead of about $56 (Professional) or $112 (Business), both billed yearly",
+      "API, MCP server and CLI on every plan, not only Business",
+      "X (Twitter) on the free plan",
+      "Prices include tax",
+    ],
+    pickThemIf: [
+      "You post to Telegram, WordPress, Mastodon, Google Business Profile or Facebook Groups",
+      "You want analytics reports, best times to post and competitor analysis (Business)",
+      "You manage only a few accounts and pay yearly: 5 accounts on Professional is about $20/month",
+      "You want unlimited workspaces and RSS automations",
     ],
     comparisonRows: [
-      { feature: "15 accounts", social0: "$29/mo (Creator)", competitor: "About $70/mo on Professional or $140 on Business" },
-      { feature: "API and MCP", social0: "Every plan, including Free", competitor: "Business plan only" },
-      { feature: "X (Twitter) on the free plan", social0: "Yes", competitor: "No (paid plans only)" },
-      { feature: "Post limits", social0: "Unlimited on paid plans", competitor: "Unlimited scheduling with daily limits" },
+      { feature: "15 accounts", social0: "$29/mo (Creator)", competitor: "About $56/mo Professional or $112/mo Business, billed yearly" },
+      { feature: "API and MCP", social0: "Every plan, including Free", competitor: "Business plan" },
+      { feature: "X (Twitter)", social0: "Every plan", competitor: "Paid plans only" },
+      { feature: "Free plan", social0: "3 accounts, 10 posts", competitor: "3 accounts (no X), 10 scheduled posts each" },
+      { feature: "Tax", social0: "Included in the price", competitor: "VAT added on top where it applies" },
       { feature: "Networks", social0: "9", competitor: "Also Mastodon, Google Business, Telegram, WordPress" },
     ],
     faq: [
       {
-        question: "Is Social0 a good Publer alternative?",
+        question: "Is Social0 cheaper than Publer?",
         answer:
-          "If you want a faster compose-once workflow without workspace overhead, Social0 is a strong fit for multi-platform publishing.",
+          "At 15 accounts, yes: Social0 Creator is $29/month, Publer is about $56 on Professional or $112 on Business billed yearly (every 10th account free, checked 2026-12-14). With 5 or fewer accounts Publer Professional costs less.",
+      },
+      {
+        question: "Does Publer have an API?",
+        answer:
+          "Yes, Publer's API and MCP are on its Business plan. Social0's REST API, MCP server and CLI are on every plan, including Free.",
       },
     ],
     relatedFeatureSlugs: ["multi-platform-scheduler", "threads-scheduler"],
@@ -387,38 +413,48 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
   {
     slug: "postiz",
     competitorName: "Postiz",
-    metaTitle: "Postiz Alternative With a Free Plan and API | Social0",
+    metaTitle: "Postiz Alternative: 15 Accounts for $29 | Social0",
     metaDescription:
-      "Postiz has no free plan and a 7-day trial; $29/mo gets 5 channels. Social0 is free to start, then $29/mo for 15 accounts, with API, MCP and CLI included.",
+      "Postiz is $29/mo for 5 channels after a 7-day trial. Social0 is free to start, then $29/mo for 15 accounts, with API, MCP and CLI included.",
     keywords: ["postiz alternative", "postiz alternatives", "postiz pricing", "postiz vs social0", "open source scheduler alternative"],
-    heroHeadline: "A Postiz alternative with three times the accounts per dollar",
+    heroHeadline: "Postiz alternative: 15 accounts for the price of 5",
     heroSubheadline:
-      "Postiz is a solid scheduler with an open-source version. Social0 gives you more accounts at the entry price and a free plan to try the API before you pay.",
+      "Postiz is a strong agent-friendly scheduler with an open-source version and built-in AI. Social0 gives you three times the accounts at $29 and a free plan to start.",
+    verdict:
+      "Both put the API, MCP server and CLI on every plan. At $29 Postiz gives 5 channels and Social0 gives 15, and Social0 has a free plan instead of a 7-day trial. Stay on Postiz to self-host, for Reddit, Discord or Mastodon, or for built-in AI images, videos and clipping.",
+    checkedOn: "2026-12-14",
     intro:
-      "Postiz Standard is $29/month for 5 channels ($39 for 10, $49 for 30, $99 for 100), with a 7-day trial and no free cloud plan. It includes its API, MCP server and CLI on every plan, but after you cancel, scheduled posts stay on the calendar without publishing (postiz.com/pricing and docs, checked 2026-11-19). Social0 Creator is $29/month for 15 accounts with unlimited posts, and its API, MCP server and CLI are on every plan including Free (3 accounts, 10 posts).",
+      "Postiz Standard is $29/month for 5 channels, Team $39 for 10, Pro $49 for 30 and Ultimate $99 for 100 ($23, $31, $39 and $79 a month billed yearly). Every plan starts with a 7-day trial and includes the hosted MCP server, CLI, API and webhooks, plus AI images, AI videos and video clipping minutes on the higher plans (postiz.com/pricing, checked 2026-12-14). Social0 Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts then $1 each, and its API, MCP server and CLI are on every plan including Free (3 accounts, 10 posts).",
     whySwitch: [
-      "15 accounts for $29/month instead of 5 for $29",
+      "15 accounts for $29/month instead of 5",
       "A free plan to test the API, MCP and CLI with real accounts, not a 7-day clock",
       "Agency pricing that grows by $1 per extra account instead of jumping between tiers",
     ],
+    pickThemIf: [
+      "You want to self-host an open-source scheduler on your own server",
+      "You post to Reddit, Discord or Mastodon",
+      "You want AI images, AI videos or long-video clipping built into the scheduler",
+      "You need unlimited team members on a 10-channel plan (Team, $39)",
+    ],
     comparisonRows: [
-      { feature: "Entry plan", social0: "Creator $29/mo, 15 accounts", competitor: "Standard $29/mo, 5 channels" },
-      { feature: "Free plan or trial", social0: "Free plan: 3 accounts, 10 posts", competitor: "7-day trial, no free cloud plan" },
-      { feature: "API, MCP, CLI", social0: "Every plan, including Free", competitor: "Every paid plan" },
-      { feature: "Self-hosting", social0: "Not offered", competitor: "Open-source version you can self-host" },
+      { feature: "$29 a month gets", social0: "15 accounts (Creator)", competitor: "5 channels (Standard)" },
+      { feature: "15 accounts", social0: "$29/mo", competitor: "$49/mo (Pro, 30 channels)" },
+      { feature: "Free plan or trial", social0: "Free plan: 3 accounts, 10 posts", competitor: "7-day trial" },
+      { feature: "API, MCP, CLI", social0: "Every plan, including Free", competitor: "Every plan" },
+      { feature: "Self-hosting", social0: "Not offered", competitor: "Open-source version" },
+      { feature: "Built-in AI media", social0: "No", competitor: "AI images, videos and clipping (by plan)" },
       { feature: "Networks", social0: "9 incl. Bluesky, Threads, Pinterest", competitor: "Also Reddit, Discord, Mastodon" },
-      { feature: "Data export", social0: "Ask support", competitor: "No self-serve export (email support)" },
     ],
     faq: [
       {
-        question: "When should I stay on Postiz?",
-        answer:
-          "If you want to self-host the open-source version, or you post to Reddit, Discord or Mastodon, which Social0 doesn't support.",
-      },
-      {
         question: "Is Social0 cheaper than Postiz?",
         answer:
-          "Per account at the entry tier, yes: $29 for 15 accounts (about $2 each) vs $29 for 5 (about $5.80 each). At 100 channels Postiz Ultimate is $99; Social0 Agency is $59 for 59 plus $1 per extra, so $100 for 100 (prices checked 2026-11-19).",
+          "Per account, yes: $29 for 15 accounts (about $1.93 each) vs $29 for 5 (about $5.80 each). At 100 accounts Postiz Ultimate is $99 and Social0 Agency is $59 for 59 plus $1 per extra, so $100 (checked 2026-12-14).",
+      },
+      {
+        question: "Can I use Postiz for free?",
+        answer:
+          "The hosted Postiz starts with a 7-day trial; you can also self-host the open-source version. Social0 has a hosted free plan with 3 accounts and 10 posts, no card.",
       },
     ],
     relatedFeatureSlugs: ["multi-platform-scheduler", "social-media-calendar"],
@@ -428,33 +464,91 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     competitorName: "Post Bridge",
     metaTitle: "Post Bridge Alternative With a Free Plan | Social0",
     metaDescription:
-      "Post Bridge is $39/mo for 15 accounts. Social0 is $29/mo for the same 15 accounts, with a free plan and API, MCP and CLI on every plan.",
+      "Post Bridge is $39/mo for 15 accounts. Social0 is $29/mo for the same 15, with a free plan and API, MCP and CLI on every plan.",
     keywords: ["post bridge alternative", "post bridge alternatives", "postbridge alternative", "post bridge pricing", "best post bridge alternatives"],
-    heroHeadline: "The Post Bridge alternative: same 15 accounts, $9 less",
+    heroHeadline: "Post Bridge alternative: same 15 accounts, $10 less",
     heroSubheadline:
-      "Post Bridge and Social0 both post to the big networks with an API, MCP and CLI. Social0 starts free and costs less for the same account count.",
+      "Post Bridge and Social0 do the same core job: write once, post everywhere, with an API and MCP. Social0 starts free and costs less until about 99 accounts.",
+    verdict:
+      "For 15 accounts Social0 is $29 and Post Bridge $39. From 16 to 98 accounts Social0 Agency ($59 for 59, then $1 each) is cheaper than Post Bridge Operator ($99 for 99); at 99 they cost the same. Stay on Post Bridge if you post to Google Business Profile or want founder support on every plan.",
+    checkedOn: "2026-12-14",
     intro:
-      "Post Bridge's Marketer plan is $39/month for 15 accounts and Operator $99/month for 99, then $1 per account; it has a 7-day trial and no ongoing free plan (5 free posts), and includes API, MCP and CLI on current plans (post-bridge.com/pricing and help center, checked 2026-11-19). Social0 Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts then $1 each, with a free plan of 3 accounts and 10 posts.",
+      "Post Bridge's Marketer plan is $39/month for 15 accounts and Operator $99/month for 99 accounts, then $1 per account. Both have unlimited posts, the API and MCP, and a 7-day trial; refunds are available within 7 days of a charge (post-bridge.com/pricing, checked 2026-12-14). Social0 Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts then $1 each, with a free plan of 3 accounts and 10 posts.",
     whySwitch: [
       "$29/month for 15 accounts instead of $39",
       "Agency: 59 accounts for $59 instead of a $99 minimum for 99",
       "A free plan you can keep, with the API, MCP and CLI included",
     ],
+    pickThemIf: [
+      "You post to Google Business Profile",
+      "You already run about 99 accounts or more, where both cost the same",
+      "You want to talk to the founder directly for support",
+    ],
     comparisonRows: [
       { feature: "15 accounts", social0: "$29/mo", competitor: "$39/mo (Marketer)" },
-      { feature: "Large plan", social0: "$59/mo for 59, then $1/account", competitor: "$99/mo for 99, then $1/account" },
-      { feature: "Free plan", social0: "3 accounts, 10 posts, no card", competitor: "5 free posts; 7-day trial" },
-      { feature: "API, MCP, CLI", social0: "Every plan, including Free", competitor: "Every current paid plan" },
+      { feature: "59 accounts", social0: "$59/mo", competitor: "$99/mo (Operator minimum)" },
+      { feature: "100 accounts", social0: "$100/mo", competitor: "$100/mo" },
+      { feature: "Free plan", social0: "3 accounts, 10 posts, no card", competitor: "7-day trial" },
+      { feature: "API and MCP", social0: "Every plan, including Free", competitor: "Every plan" },
       { feature: "Google Business Profile", social0: "No", competitor: "Yes" },
     ],
     faq: [
       {
         question: "When is Post Bridge the better choice?",
         answer:
-          "If you post to Google Business Profile, or you already manage close to 99 accounts, where Operator's $99 lines up with Social0 Agency at 99 accounts ($99).",
+          "If you post to Google Business Profile, or you manage about 99 accounts or more, where Post Bridge Operator and Social0 Agency cost the same.",
+      },
+      {
+        question: "Is Social0 cheaper than Post Bridge?",
+        answer:
+          "Yes up to 98 accounts: $29 vs $39 for 15, and $59 vs $99 for 59. At 99 accounts and above the price is the same, $1 per extra account on both (checked 2026-12-14).",
       },
     ],
     relatedFeatureSlugs: ["multi-platform-scheduler", "tiktok-scheduler"],
+  },
+  {
+    slug: "feedhive",
+    competitorName: "FeedHive",
+    metaTitle: "FeedHive Alternative: 15 Accounts for $29 | Social0",
+    metaDescription:
+      "FeedHive is €29/mo for 10 accounts and €99 for 100. Social0 is $29/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan.",
+    keywords: ["feedhive alternative", "feedhive alternatives", "feedhive pricing", "feedhive vs social0"],
+    heroHeadline: "FeedHive alternative without post or scheduling caps",
+    heroSubheadline:
+      "FeedHive bundles AI writing, automation workflows and white label. Social0 is the simpler, cheaper pick when you mainly need to post to many accounts.",
+    verdict:
+      "FeedHive's cheaper plans cap accounts, scheduled posts and how far ahead you can schedule: Creator is 4 accounts and 30 scheduled posts, and 15 accounts means Business at €99. Social0 is $29 for 15 accounts with unlimited posts. Stay on FeedHive for AI writing credits, automation workflows, approvals or white label.",
+    checkedOn: "2026-12-14",
+    intro:
+      "FeedHive Creator is €19/month for 4 accounts, 30 scheduled posts and 14 days of future scheduling; Brand is €29 for 10 accounts and 500 scheduled posts; Business €99 for 100 accounts with unlimited posts; Agency €299 for 500 accounts with white label. All start with a 7-day trial and yearly saves up to 30% (feedhive.com/pricing, checked 2026-12-14). Social0 Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts then $1 each, with unlimited posts on paid plans and the API, MCP server and CLI on every plan.",
+    whySwitch: [
+      "15 accounts for $29/month instead of moving up to €99",
+      "No cap on scheduled posts or on how far ahead you schedule",
+      "A free plan instead of a 7-day trial",
+      "REST API, MCP server and CLI on every plan",
+    ],
+    pickThemIf: [
+      "You want AI writing, AI images and hashtag suggestions with monthly credits",
+      "You need automation workflows, post conditions or an approval workflow",
+      "You run an agency that needs white label, your own app domain or custom link domains",
+      "You manage 100 accounts: FeedHive Business is €99, Social0 Agency is $100",
+    ],
+    comparisonRows: [
+      { feature: "15 accounts", social0: "$29/mo (Creator)", competitor: "€99/mo (Business)" },
+      { feature: "Entry plan", social0: "Free: 3 accounts, 10 posts", competitor: "Creator €19/mo: 4 accounts, 30 scheduled posts" },
+      { feature: "Future scheduling", social0: "No plan cap", competitor: "14 days (Creator), 60 days (Brand), unlimited above" },
+      { feature: "AI credits", social0: "None", competitor: "2.5K to 100K per month" },
+      { feature: "White label", social0: "No", competitor: "Agency plan" },
+      { feature: "API, MCP, CLI", social0: "Every plan", competitor: "REST API, CLI and MCP server offered" },
+    ],
+    faq: [
+      {
+        question: "Is Social0 cheaper than FeedHive?",
+        answer:
+          "Between 11 and 99 accounts, yes: Social0 is $29 for up to 15 and $59 for up to 59, while FeedHive jumps from €29 for 10 to €99 for 100 (checked 2026-12-14). FeedHive includes AI credits and automations that Social0 doesn't.",
+      },
+    ],
+    relatedFeatureSlugs: ["multi-platform-scheduler", "social-media-calendar"],
   },
   {
     slug: "blotato",

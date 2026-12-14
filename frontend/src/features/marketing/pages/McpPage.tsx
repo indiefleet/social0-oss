@@ -519,6 +519,27 @@ export default function McpPage() {
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
+          <p className="mt-6 text-[13px] text-muted-foreground">
+            Listed on{" "}
+            <a
+              href="https://glama.ai/mcp/connectors/io.github.Abhishek-B-R/social0-mcp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              Glama
+            </a>{" "}
+            and the{" "}
+            <a
+              href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Abhishek-B-R/social0-mcp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              official MCP registry
+            </a>
+            .
+          </p>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T18:15:28.314Z",
+  "generatedAt": "2026-12-14T07:58:12.450Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -266,7 +266,7 @@
   "alternatives": {
     "buffer": {
       "title": "Buffer Alternative: 15 Accounts for $29 | Social0",
-      "description": "Buffer charges $5-10 per channel per month. Social0 is $29/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan, free to start."
+      "description": "15 Buffer channels cost $80/mo on Essentials. Social0 is $29/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan. Free to start."
     },
     "hootsuite": {
       "title": "Hootsuite Alternative From $29/Month | Social0",
@@ -282,7 +282,7 @@
     },
     "publer": {
       "title": "Publer Alternative With API and MCP on Every Plan | Social0",
-      "description": "Publer is $5-10 per account per month and keeps its API and MCP for Business. Social0: $29/mo for 15 accounts, API, MCP and CLI on every plan."
+      "description": "Publer bills per account and keeps its API and MCP for Business. Social0 is $29/mo for 15 accounts with API, MCP and CLI on every plan, X included."
     },
     "sprout-social": {
       "title": "Sprout Social Alternative - Social0 | Focused Scheduling",
@@ -293,12 +293,16 @@
       "description": "Ayrshare starts at $149/mo for one profile. Social0's REST API, MCP server and CLI are on every plan, free to start, then $29/mo for 15 accounts."
     },
     "postiz": {
-      "title": "Postiz Alternative With a Free Plan and API | Social0",
-      "description": "Postiz has no free plan and a 7-day trial; $29/mo gets 5 channels. Social0 is free to start, then $29/mo for 15 accounts, with API, MCP and CLI included."
+      "title": "Postiz Alternative: 15 Accounts for $29 | Social0",
+      "description": "Postiz is $29/mo for 5 channels after a 7-day trial. Social0 is free to start, then $29/mo for 15 accounts, with API, MCP and CLI included."
     },
     "postbridge": {
       "title": "Post Bridge Alternative With a Free Plan | Social0",
-      "description": "Post Bridge is $39/mo for 15 accounts. Social0 is $29/mo for the same 15 accounts, with a free plan and API, MCP and CLI on every plan."
+      "description": "Post Bridge is $39/mo for 15 accounts. Social0 is $29/mo for the same 15, with a free plan and API, MCP and CLI on every plan."
+    },
+    "feedhive": {
+      "title": "FeedHive Alternative: 15 Accounts for $29 | Social0",
+      "description": "FeedHive is €29/mo for 10 accounts and €99 for 100. Social0 is $29/mo for 15 accounts with unlimited posts and API, MCP and CLI on every plan."
     },
     "blotato": {
       "title": "Blotato Alternative With Unlimited Scheduled Posts | Social0",
@@ -452,11 +456,6 @@
     "fedica": {
       "title": "Fedica Alternative - Social0 | Multi-Platform Scheduler",
       "description": "Looking for a Fedica alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
-      "noindex": true
-    },
-    "feedhive": {
-      "title": "FeedHive Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a FeedHive alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "followr": {

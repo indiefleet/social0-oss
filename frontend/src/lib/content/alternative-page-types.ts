@@ -12,6 +12,12 @@ export type AlternativePage = {
   keywords: string[];
   heroHeadline: string;
   heroSubheadline: string;
+  /** One-paragraph answer shown first, before any pitch. */
+  verdict?: string;
+  /** Fair "stay with them if" reasons. */
+  pickThemIf?: string[];
+  /** Date the competitor's pricing and docs were last checked by hand (YYYY-MM-DD). */
+  checkedOn?: string;
   intro: string;
   whySwitch: string[];
   comparisonRows: ComparisonRow[];

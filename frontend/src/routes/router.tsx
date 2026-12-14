@@ -213,6 +213,7 @@ const VideoResizerPage = lazy(() => import("@/features/marketing/pages/VideoResi
 const LinkPreviewCheckerPage = lazy(() => import("@/features/marketing/pages/LinkPreviewCheckerPage"));
 const PricingPage = lazy(() => import("@/features/marketing/pages/PricingPage"));
 const AboutPage = lazy(() => import("@/features/marketing/pages/AboutPage"));
+const AffiliatesPage = lazy(() => import("@/features/marketing/pages/AffiliatesPage"));
 const ContactPage = lazy(() => import("@/features/marketing/pages/ContactPage"));
 const DevelopersPage = lazy(
   () => import("@/features/marketing/pages/DevelopersPage"),
@@ -679,6 +680,14 @@ function AppRoutes() {
           element={
             <Lazy>
               <PricingPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="affiliates"
+          element={
+            <Lazy>
+              <AffiliatesPage />
             </Lazy>
           }
         />

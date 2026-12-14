@@ -54,6 +54,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - [Ayrshare alternative](https://social0.app/alternatives/ayrshare)
 - [Postiz alternative](https://social0.app/alternatives/postiz)
 - [Post Bridge alternative](https://social0.app/alternatives/postbridge)
+- [FeedHive alternative](https://social0.app/alternatives/feedhive)
 - [Blotato alternative](https://social0.app/alternatives/blotato)
 - [PostFlow alternative](https://social0.app/alternatives/postflow)
 - [Planoly alternative](https://social0.app/alternatives/planoly)

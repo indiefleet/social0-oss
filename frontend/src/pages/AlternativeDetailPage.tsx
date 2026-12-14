@@ -75,6 +75,16 @@ export function AlternativeDetailPage() {
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">
             {page.heroSubheadline}
           </p>
+          {page.verdict && (
+            <div className="mt-8 max-w-2xl rounded-[12px] border border-border bg-muted/40 p-5">
+              <p className="text-[13px] font-medium uppercase tracking-wide text-muted-foreground">
+                Short answer
+              </p>
+              <p className="mt-2 text-[16px] leading-relaxed text-foreground">
+                {page.verdict}
+              </p>
+            </div>
+          )}
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/auth"
@@ -100,7 +110,7 @@ export function AlternativeDetailPage() {
           </p>
 
           <h2 className="mt-14 mb-6 font-serif text-[clamp(24px,3vw,36px)] tracking-tight text-[#333C4D] dark:text-white">
-            Why creators switch from {page.competitorName}
+            Why people switch from {page.competitorName}
           </h2>
           <ul className="max-w-2xl space-y-3">
             {page.whySwitch.map((item) => (
@@ -116,6 +126,35 @@ export function AlternativeDetailPage() {
               </li>
             ))}
           </ul>
+
+          {page.pickThemIf && page.pickThemIf.length > 0 && (
+            <div className="mt-12 max-w-2xl rounded-[12px] border border-border p-6">
+              <h2 className="font-serif text-[22px] tracking-tight text-[#333C4D] dark:text-white">
+                Pick {page.competitorName} if
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {page.pickThemIf.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 text-[15px] leading-relaxed text-foreground"
+                  >
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"
+                      aria-hidden
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {page.checkedOn && (
+            <p className="mt-6 text-[13px] text-muted-foreground">
+              {page.competitorName} pricing and docs checked by hand on{" "}
+              {page.checkedOn}. Prices change; check their site before you
+              decide.
+            </p>
+          )}
         </div>
       </section>
 
