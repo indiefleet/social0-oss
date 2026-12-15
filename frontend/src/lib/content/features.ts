@@ -13,6 +13,8 @@ export type FeaturePage = {
   howItWorks: { step: number; title: string; description: string }[];
   faq: { question: string; answer: string }[];
   relatedAlternativeSlugs: string[];
+  /** Extra internal links (guides, tools) shown under the FAQ. */
+  relatedLinks?: { href: string; label: string }[];
 };
 
 export const FEATURES: FeaturePage[] = [
@@ -209,34 +211,53 @@ export const FEATURES: FeaturePage[] = [
   {
     slug: "tiktok-scheduler",
     platformLabel: "TikTok",
-    metaTitle: "TikTok Scheduler - Schedule TikTok Videos & Photos | Social0",
+    metaTitle: "TikTok Scheduler: Schedule Videos & Photos Free | Social0",
     metaDescription:
-      "TikTok scheduler for videos and photo posts. Set title, privacy, comments, Duet, Stitch, branded disclosure, or send as a TikTok draft.",
+      "Schedule TikTok videos and photo posts days or weeks ahead. Direct Post or send to drafts, privacy, Duet, Stitch, disclosure. Free plan, API and MCP.",
     keywords: [
       "tiktok scheduler",
+      "tiktok post scheduler",
       "schedule tiktok posts",
       "tiktok content scheduler",
+      "tiktok scheduling tool",
+      "free tiktok scheduler",
+      "auto post to tiktok",
     ],
-    heroHeadline: "TikTok scheduler with Direct Post support",
+    heroHeadline: "TikTok scheduler: queue videos and photo posts ahead of time",
     heroSubheadline:
-      "Upload video or images, configure TikTok-specific settings, and schedule from the same composer you use for every network.",
+      "Upload once, set TikTok's privacy and disclosure options, pick a time. Social0 publishes through TikTok's official Content Posting API, from the same composer you use for Instagram, YouTube and the rest. Free plan, no credit card.",
     intro:
-      "TikTok publishing has extra requirements - titles, privacy, interaction toggles, and commercial labels. Social0's TikTok panel captures those settings, can send the post to TikTok as a draft instead of going live, processes photo formats when needed, and schedules through TikTok's Content Posting API.",
+      "Yes, you can schedule TikTok posts. TikTok's own scheduler lives in TikTok Studio on desktop and only looks a few days ahead. Social0 is a TikTok post scheduler built on the Content Posting API: connect your account with TikTok Login Kit, add a video or photos, set the TikTok options, and choose a date and time. The post publishes at that time (Direct Post), or lands in your TikTok drafts if you want to add sounds and effects first. Social0 supports 9 networks, so the same upload can also go to Instagram Reels and YouTube Shorts.",
     benefits: [
       {
-        title: "Video and photo posts",
+        title: "Videos and photo posts",
         description:
-          "Publish short videos and supported photo carousels. PNGs for photo posts are converted to JPEG automatically.",
+          "Schedule short videos and photo posts (up to 35 images). PNG files are converted to JPEG for you because TikTok photo posts do not accept PNG.",
       },
       {
-        title: "Full TikTok composer settings",
+        title: "Every TikTok setting before you post",
         description:
-          "Title, privacy, comments, Duet, Stitch, commercial disclosure, and send-as-draft live next to the upload.",
+          "Title, privacy, comments, Duet, Stitch, commercial disclosure and send-as-draft sit next to the upload, so nothing is left to fix in the app afterwards.",
       },
       {
-        title: "Scheduling built in",
+        title: "Direct Post or TikTok drafts",
         description:
-          "Queue TikTok content for later alongside Instagram Reels and YouTube Shorts, or post immediately.",
+          "Publish automatically at the scheduled time, or have Social0 deliver the video to your TikTok inbox so you finish it with sounds and effects in the app.",
+      },
+      {
+        title: "One upload, nine networks",
+        description:
+          "Add Instagram Reels, YouTube Shorts and others to the same post, with a different caption for each. One calendar shows the whole queue.",
+      },
+      {
+        title: "Free plan, then flat pricing",
+        description:
+          "Start free (3 accounts, 10 lifetime posts, API and MCP included). Creator is $29/month for 15 accounts with unlimited posts.",
+      },
+      {
+        title: "Auto post to TikTok from code or an AI agent",
+        description:
+          "Schedule through the REST API, CLI or MCP server (ChatGPT, Claude, Cursor) with an API key, using the same pipeline as the dashboard.",
       },
     ],
     prePostOptions: [
@@ -268,7 +289,7 @@ export const FEATURES: FeaturePage[] = [
       {
         title: "Per-platform caption",
         description:
-          "Override the TikTok caption independently from the copy you send to other networks.",
+          "Override the TikTok caption independently from the copy you send to other networks. Captions are checked against TikTok's 2,200-character limit.",
       },
     ],
     howItWorks: [
@@ -276,25 +297,47 @@ export const FEATURES: FeaturePage[] = [
         step: 1,
         title: "Connect TikTok",
         description:
-          "Authorize via TikTok Login Kit with the scopes required for publishing.",
+          "Authorize with TikTok Login Kit. Social0 asks only for the permissions needed to publish, upload drafts and read your own post stats.",
       },
       {
         step: 2,
         title: "Upload and configure",
         description:
-          "Add media, set title, privacy, interaction toggles, disclosure, or send as a TikTok draft.",
+          "Add your video or photos, write the caption, then set title, privacy, interaction toggles and disclosure, or switch on send as draft.",
       },
       {
         step: 3,
-        title: "Schedule or publish",
-        description: "Pick a time or post immediately.",
+        title: "Pick a time",
+        description:
+          "Choose a date and time on the calendar, or post now. Drag the post on the calendar to reschedule it later.",
+      },
+      {
+        step: 4,
+        title: "It publishes for you",
+        description:
+          "Social0 posts at the scheduled time. If TikTok rejects it (for example its own per-creator daily posting cap), you get a failed-post email with the reason.",
       },
     ],
     faq: [
       {
+        question: "Can you schedule TikTok posts?",
+        answer:
+          "Yes. TikTok has a built-in scheduler in TikTok Studio on desktop, and third-party schedulers like Social0 publish through TikTok's Content Posting API. With Social0 you connect your account, add the video, pick a time, and it posts for you.",
+      },
+      {
+        question: "Is there a free TikTok scheduler?",
+        answer:
+          "Social0 has a free plan with 3 connected accounts and 10 lifetime posts, no credit card needed, and TikTok scheduling is included. Paid plans start at $29/month (Creator, 15 accounts, unlimited posts). TikTok Studio's native scheduler is also free but desktop only.",
+      },
+      {
         question: "Does Social0 support scheduled TikTok posts?",
         answer:
           "Yes, when your TikTok account is connected and approved for the Content Posting API.",
+      },
+      {
+        question: "Can I schedule TikTok videos and photo posts?",
+        answer:
+          "Yes, both. Photo posts take up to 35 images; PNGs are converted to JPEG automatically because TikTok photo posts do not accept PNG.",
       },
       {
         question: "Can I send a post to TikTok as a draft?",
@@ -306,6 +349,31 @@ export const FEATURES: FeaturePage[] = [
         answer:
           "Privacy: Public, Friends, Followers, or Only me. You can allow or disable comments, and on videos Duet and Stitch. Commercial disclosure covers Your Brand and Branded Content (paid partnership).",
       },
+      {
+        question: "Can I schedule TikTok posts from my phone?",
+        answer:
+          "Social0 runs in the mobile browser, so you can queue a post from your phone. TikTok's own scheduler is not in the main app. Details in our guide to scheduling TikTok posts.",
+      },
+      {
+        question: "Can I auto post to TikTok with an API or AI agent?",
+        answer:
+          "Yes. The Social0 REST API, CLI and MCP server can create and schedule posts to a connected TikTok account with an API key. API access is included on the free plan, with a lower hourly request limit.",
+      },
+      {
+        question: "Why did my scheduled TikTok fail?",
+        answer:
+          "The usual causes are TikTok's own per-creator cap on posts made through its API in 24 hours, a video file TikTok rejects, or an expired connection that needs reconnecting. Social0 emails you the reason when a post fails.",
+      },
+    ],
+    relatedLinks: [
+      {
+        href: "/blog/how-to-schedule-tiktok-posts",
+        label: "How to schedule TikTok posts (guide)",
+      },
+      { href: "/free-tools/post-preview/tiktok", label: "TikTok caption counter" },
+      { href: "/free-tools/video-resizer", label: "Free video resizer (9:16)" },
+      { href: "/blog/tiktok-algorithm-guide", label: "TikTok algorithm guide" },
+      { href: "/pricing", label: "Social0 pricing" },
     ],
     relatedAlternativeSlugs: ["later", "buffer"],
   },

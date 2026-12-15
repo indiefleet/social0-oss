@@ -174,6 +174,7 @@ export function FeatureDetailPage() {
         </div>
       </section>
       <PseoFaq faqs={page.faq} />
+      <PseoRelatedLinks title="Guides and tools" links={page.relatedLinks ?? []} />
       <PseoRelatedLinks title="Compare tools" links={relatedAlternatives} />
       <PseoRelatedLinks
         title="More features"

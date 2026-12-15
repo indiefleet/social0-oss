@@ -73,7 +73,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 
 - [Threads](https://social0.app/features/threads-scheduler)
 - [Bluesky](https://social0.app/features/bluesky-scheduling-tool)
-- [TikTok](https://social0.app/features/tiktok-scheduler)
+- [TikTok scheduler: schedule videos and photo posts, Direct Post or drafts](https://social0.app/features/tiktok-scheduler)
 - [Instagram](https://social0.app/features/instagram-scheduler)
 - [LinkedIn](https://social0.app/features/linkedin-scheduler)
 - [X (Twitter)](https://social0.app/features/twitter-scheduler)
