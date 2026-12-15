@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:58:12.450Z",
+  "generatedAt": "2026-12-15T14:12:56.512Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -139,6 +139,22 @@
       "title": "Free Instagram Reel Scheduler: Post Reels, TikTok and Shorts | Social0",
       "description": "Schedule Instagram Reels free and send the same clip to TikTok and YouTube Shorts. Check the caption against every network's limit first."
     },
+    "/free-tools/instagram-font-generator": {
+      "title": "Instagram Font Generator: Fonts for Bio and Captions (Free) | Social0",
+      "description": "Turn plain text into 20+ fancy fonts for your Instagram bio, captions and names: bold, script, gothic, bubble and more. Copy and paste. Free, no signup."
+    },
+    "/free-tools/instagram-username-generator": {
+      "title": "Instagram Username Generator: Ideas That Fit Your Niche (Free) | Social0",
+      "description": "Get 30 Instagram username ideas from your name or niche, already checked against Instagram's rules (30 characters, letters, numbers, dots, underscores). Free."
+    },
+    "/free-tools/instagram-line-break-generator": {
+      "title": "Instagram Line Break Generator for Bios and Captions (Free) | Social0",
+      "description": "Keep blank lines and spacing in your Instagram bio or caption. Write it here, copy it with invisible spacers, paste it. Counts the 150 and 2,200 limits. Free."
+    },
+    "/free-tools/best-time-to-post": {
+      "title": "Best Time to Post on Instagram, TikTok, LinkedIn & X (2026) | Social0",
+      "description": "Best times to post on Instagram, TikTok, LinkedIn, X and Facebook from a 2026 study of 2 billion engagements, converted to your audience's and your own time zone."
+    },
     "/free-tools/image-resizer": {
       "title": "Social Media Image Resizer: Every Platform Size (Free) | Social0",
       "description": "Upload one image and get it sized for Instagram, X, LinkedIn, Facebook, YouTube, TikTok, Pinterest, Threads and Bluesky. Free, nothing uploaded."
@@ -227,8 +243,8 @@
       "description": "Schedule Bluesky posts with character limits, images, threads, and per-platform captions. Connect with your handle and app password."
     },
     "tiktok-scheduler": {
-      "title": "TikTok Scheduler - Schedule TikTok Videos & Photos | Social0",
-      "description": "TikTok scheduler for videos and photo posts. Set title, privacy, comments, Duet, Stitch, branded disclosure, or send as a TikTok draft."
+      "title": "TikTok Scheduler: Schedule Videos & Photos Free | Social0",
+      "description": "Schedule TikTok videos and photo posts days or weeks ahead. Direct Post or send to drafts, privacy, Duet, Stitch, disclosure. Free plan, API and MCP."
     },
     "instagram-scheduler": {
       "title": "Instagram Scheduler - Schedule Posts & Reels | Social0",

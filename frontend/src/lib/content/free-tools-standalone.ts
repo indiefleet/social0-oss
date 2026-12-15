@@ -506,13 +506,188 @@ export const REEL_SCHEDULER: StandaloneTool = {
   ],
 };
 
+export const INSTAGRAM_FONTS: StandaloneTool = {
+  slug: "instagram-font-generator",
+  name: "Instagram Font Generator",
+  metaTitle: "Instagram Font Generator: Fonts for Bio and Captions (Free) | Social0",
+  metaDescription:
+    "Turn plain text into 20+ fancy fonts for your Instagram bio, captions and names: bold, script, gothic, bubble and more. Copy and paste. Free, no signup.",
+  intro:
+    "Instagram has no font picker, so fancy fonts are Unicode letters that look like a different typeface. Type your text, see it in 20+ styles at once, and copy the one you like into your bio, caption, name or story. Nothing is uploaded and it works for TikTok, X, LinkedIn, Facebook and WhatsApp too.",
+  howTo: [
+    "Type or paste your text in the box. Every style updates as you type.",
+    "Press Copy next to the font you like.",
+    "Paste it into your Instagram bio, name, caption or comment. Use the bio counter to stay under 150 characters.",
+  ],
+  notes: [
+    "Only the letters A to Z, a to z and digits change. Accents, other alphabets and emoji stay as typed.",
+    "Fancy fonts are not real fonts: screen readers may read each letter by name and search will not match them. Use them for a name or a few words, not a whole caption.",
+    "A few devices show an empty box for rare characters such as the squared and upside-down styles. Check the preview on your phone before you commit.",
+    "Your Instagram username cannot use these. It only allows letters, numbers, periods and underscores. The display name and bio can.",
+  ],
+  faq: [
+    {
+      question: "How do I change the font on Instagram?",
+      answer:
+        "You cannot change Instagram's font itself. You paste text made of Unicode characters that look like another font. Type your text here, copy a style, and paste it into your bio, name or caption.",
+    },
+    {
+      question: "Can I use these fonts in my Instagram bio?",
+      answer:
+        "Yes. The bio and the Name field accept them. Instagram counts each styled letter as a character, and some styles use two code units, so check the counter against the 150-character bio limit.",
+    },
+    {
+      question: "Will these fonts work on every phone?",
+      answer:
+        "Bold, italic, script, gothic, double-struck and monospace work on current iPhone and Android. Squared, upside-down and a few small-caps letters can show as boxes on older devices.",
+    },
+    {
+      question: "Can I schedule a post that uses them?",
+      answer:
+        "Yes. Press Schedule this post and Social0 opens your text as a draft with the styling intact. The free plan covers 3 accounts.",
+    },
+  ],
+};
+
+export const INSTAGRAM_USERNAMES: StandaloneTool = {
+  slug: "instagram-username-generator",
+  name: "Instagram Username Generator",
+  metaTitle: "Instagram Username Generator: Ideas That Fit Your Niche (Free) | Social0",
+  metaDescription:
+    "Get 30 Instagram username ideas from your name or niche, already checked against Instagram's rules (30 characters, letters, numbers, dots, underscores). Free.",
+  intro:
+    "Type your name, your brand or what you post about, and get 30 username ideas built the way real accounts are named: your word plus a niche, a short prefix or suffix, or a clean separator. Every idea already follows Instagram's rules, and one tap opens instagram.com/name so you can see whether it is taken.",
+  howTo: [
+    "Enter your name or brand, plus an optional niche word such as travel, fitness or design.",
+    "Press Shuffle until a few ideas catch your eye.",
+    "Press Check to open the profile page: if it shows Sorry, this page isn't available, the name is free.",
+  ],
+  notes: [
+    "Instagram usernames are 1 to 30 characters, lowercase letters, numbers, periods and underscores. No spaces, no other symbols, and no two periods in a row.",
+    "Shorter is better: people type it from memory. Avoid long numbers; one or two digits at most read as a handle, not a bot.",
+    "The tool runs in your browser and cannot see which names are taken. The Check link is the real test, and the account app tells you for sure when you save.",
+    "Use the same handle on every network where you can, so people find you in one search.",
+  ],
+  faq: [
+    {
+      question: "What are the rules for an Instagram username?",
+      answer:
+        "Up to 30 characters using letters, numbers, periods and underscores. It must be unique and cannot contain spaces. Everything here already follows those rules.",
+    },
+    {
+      question: "How do I know if a username is taken?",
+      answer:
+        "Open instagram.com/yourname. If the page says it is not available, the name is free. Instagram also tells you when you type the name in Settings.",
+    },
+    {
+      question: "Can I use the same username on other networks?",
+      answer:
+        "Often, but TikTok, X and others have their own rules and their own taken names. Pick a base word you can get on the networks you care about most.",
+    },
+    {
+      question: "Can I post to every account from one place?",
+      answer:
+        "Yes. Social0 connects Instagram, TikTok, X, LinkedIn and 5 more and posts to all of them at once. The free plan covers 3 accounts.",
+    },
+  ],
+};
+
+export const INSTAGRAM_LINE_BREAKS: StandaloneTool = {
+  slug: "instagram-line-break-generator",
+  name: "Instagram Line Break Generator",
+  metaTitle: "Instagram Line Break Generator for Bios and Captions (Free) | Social0",
+  metaDescription:
+    "Keep blank lines and spacing in your Instagram bio or caption. Write it here, copy it with invisible spacers, paste it. Counts the 150 and 2,200 limits. Free.",
+  intro:
+    "Instagram sometimes collapses blank lines when you paste a bio or caption from a computer. This tool writes your text with an invisible spacer on every empty line, so the gaps survive the paste. Write it, copy it, paste it, and check the counter against the 150-character bio and 2,200-character caption limits.",
+  howTo: [
+    "Type or paste your text with the line breaks you want.",
+    "Press Copy with line breaks.",
+    "Paste into your Instagram bio or caption. If the gaps still vanish, edit the bio on your phone, where Instagram keeps them.",
+  ],
+  notes: [
+    "The spacer is an invisible Unicode character (the braille blank). It counts as one character, so it uses a little of your limit.",
+    "Instagram changes how it handles blank lines from time to time. If a gap disappears, use the phone app to edit the bio.",
+    "Short lines and a blank line between thoughts read better on a phone than one big block.",
+  ],
+  faq: [
+    {
+      question: "How do I add a line break in an Instagram bio?",
+      answer:
+        "In the phone app, press return in the bio box. On a computer, paste text that has an invisible character on each blank line, which this tool adds.",
+    },
+    {
+      question: "Why does Instagram remove my blank lines?",
+      answer:
+        "It trims empty lines and trailing spaces. A line holding one invisible character is not empty, so it stays.",
+    },
+    {
+      question: "How long can an Instagram bio and caption be?",
+      answer: "150 characters for the bio and 2,200 for a caption.",
+    },
+    {
+      question: "Can I schedule the caption with the spacing kept?",
+      answer:
+        "Yes. Press Schedule this post and Social0 opens your text as a draft with the spacers in place.",
+    },
+  ],
+};
+
+export const BEST_TIME: StandaloneTool = {
+  slug: "best-time-to-post",
+  name: "Best Time to Post on Social Media",
+  metaTitle: "Best Time to Post on Instagram, TikTok, LinkedIn & X (2026) | Social0",
+  metaDescription:
+    "Best times to post on Instagram, TikTok, LinkedIn, X and Facebook from a 2026 study of 2 billion engagements, converted to your audience's and your own time zone.",
+  intro:
+    "Pick a platform and the time zone your audience lives in, and see the best posting windows for each weekday in your own time. The windows come from Sprout Social's 2026 study of nearly 2 billion engagements and are given in your audience's local time, so the tool converts them for you. Use them as a starting point, then trust your own analytics.",
+  howTo: [
+    "Choose the platform.",
+    "Pick the time zone where most of your audience lives, and your own time zone.",
+    "Schedule posts inside the highlighted windows, then compare against your own results after a few weeks.",
+  ],
+  notes: [
+    "Source: Sprout Social, best times to post study, data from 27 Nov 2025 to 27 Feb 2026, about 307,000 profiles. Times are the audience's local time.",
+    "The study lists no weekend windows and no Friday window for Instagram, X or Facebook, so those days show as not listed instead of a guess.",
+    "Averages across all industries hide a lot. A B2B account and a gaming account have very different peaks: your own analytics beat any study.",
+    "Posting consistently matters more than finding the one perfect minute.",
+  ],
+  faq: [
+    {
+      question: "What is the best time to post on Instagram?",
+      answer:
+        "In the 2026 Sprout Social study, the strongest windows are weekday afternoons: Monday 2 to 4 p.m., Tuesday 1 to 7 p.m., Wednesday 12 to 9 p.m. and Thursday 12 to 2 p.m., in the audience's local time.",
+    },
+    {
+      question: "What is the best time to post on TikTok?",
+      answer:
+        "The same study points to weekday afternoons and early evenings, for example Tuesday 2 to 6 p.m. and Wednesday 1 to 8 p.m., in the audience's local time.",
+    },
+    {
+      question: "What is the best time to post on LinkedIn?",
+      answer:
+        "Late morning to mid-afternoon on weekdays, such as Tuesday 11 a.m. to 5 p.m., in your audience's local time.",
+    },
+    {
+      question: "Do these times work for my audience?",
+      answer:
+        "They are averages. Check your own analytics after a few weeks. Social0 shows how each published post performed so you can see your own pattern.",
+    },
+    {
+      question: "How do I post at the right time without being online?",
+      answer:
+        "Schedule it. Social0 posts at the exact time you pick in any time zone to up to 9 networks, free for 3 accounts.",
+    },
+  ],
+};
+
 export const MULTI_POSTER_SAMPLE = `We just shipped our free plan: connect 3 accounts and post to X, LinkedIn, Instagram and 6 more networks from one box.
 
 No card. No trial clock.
 
 Write once, check each network's limit, press post.`;
 
-export const STANDALONE_TOOLS: StandaloneTool[] = [LINKEDIN_FORMATTER, THREAD_MAKER, MEME_VIDEO, MEME_IMAGE, VIDEO_RESIZER, LINK_PREVIEW, INSTAGRAM_GRID, INSTAGRAM_CAROUSEL, SOCIAL_MEDIA_POSTER, YOUTUBE_UPLOADER, INSTAGRAM_POST_SCHEDULER, TWEET_SCHEDULER, REEL_SCHEDULER];
+export const STANDALONE_TOOLS: StandaloneTool[] = [LINKEDIN_FORMATTER, THREAD_MAKER, MEME_VIDEO, MEME_IMAGE, VIDEO_RESIZER, LINK_PREVIEW, INSTAGRAM_GRID, INSTAGRAM_CAROUSEL, SOCIAL_MEDIA_POSTER, YOUTUBE_UPLOADER, INSTAGRAM_POST_SCHEDULER, TWEET_SCHEDULER, REEL_SCHEDULER, INSTAGRAM_FONTS, INSTAGRAM_USERNAMES, INSTAGRAM_LINE_BREAKS, BEST_TIME];
 
 export const FORMATTER_SAMPLE = `𝗠𝗼𝘀𝘁 𝗳𝗼𝘂𝗻𝗱𝗲𝗿𝘀 𝗽𝗼𝘀𝘁 𝘁𝗼𝗼 𝗹𝗶𝘁𝘁𝗹𝗲.
 

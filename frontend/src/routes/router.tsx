@@ -203,6 +203,10 @@ const McpPage = lazy(() => import("@/features/marketing/pages/McpPage"));
 const FreeToolsIndexPage = lazy(() => import("@/features/marketing/pages/FreeToolsIndexPage"));
 const PostPreviewToolPage = lazy(() => import("@/features/marketing/pages/PostPreviewToolPage"));
 const LinkedInFormatterPage = lazy(() => import("@/features/marketing/pages/LinkedInFormatterPage"));
+const InstagramFontPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.InstagramFontPage })));
+const InstagramUsernamePage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.InstagramUsernamePage })));
+const InstagramLineBreakPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.InstagramLineBreakPage })));
+const BestTimePage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.BestTimePage })));
 const ImageResizerPage = lazy(() => import("@/features/marketing/pages/ImageResizerPage"));
 const ImageSplitterPage = lazy(() => import("@/features/marketing/pages/ImageSplitterPage"));
 const ThreadMakerPage = lazy(() => import("@/features/marketing/pages/ThreadMakerPage"));
@@ -632,6 +636,38 @@ function AppRoutes() {
           element={
             <Lazy>
               <LinkedInFormatterPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/instagram-font-generator"
+          element={
+            <Lazy>
+              <InstagramFontPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/instagram-username-generator"
+          element={
+            <Lazy>
+              <InstagramUsernamePage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/instagram-line-break-generator"
+          element={
+            <Lazy>
+              <InstagramLineBreakPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/best-time-to-post"
+          element={
+            <Lazy>
+              <BestTimePage />
             </Lazy>
           }
         />

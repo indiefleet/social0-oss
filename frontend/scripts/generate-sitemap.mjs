@@ -660,6 +660,10 @@ ${toolLines.join("\n")}
 - Meme generator (drag text and images anywhere, imgflip-style editor): ${base}/free-tools/meme-generator
 - Instagram grid maker (3:4 profile grid tiles in posting order): ${base}/free-tools/instagram-grid-maker
 - Instagram carousel splitter (seamless panorama slides): ${base}/free-tools/instagram-carousel-splitter
+- Instagram font generator (20+ fancy fonts for bio and captions): ${base}/free-tools/instagram-font-generator
+- Instagram username generator: ${base}/free-tools/instagram-username-generator
+- Instagram line break generator (keep blank lines in bio and captions): ${base}/free-tools/instagram-line-break-generator
+- Best time to post on Instagram, TikTok, LinkedIn, X and Facebook (2026 study, any time zone): ${base}/free-tools/best-time-to-post
 
 `
     : ""

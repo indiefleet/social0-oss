@@ -73,7 +73,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 
 - [Threads](https://social0.app/features/threads-scheduler)
 - [Bluesky](https://social0.app/features/bluesky-scheduling-tool)
-- [TikTok scheduler: schedule videos and photo posts, Direct Post or drafts](https://social0.app/features/tiktok-scheduler)
+- [TikTok](https://social0.app/features/tiktok-scheduler)
 - [Instagram](https://social0.app/features/instagram-scheduler)
 - [LinkedIn](https://social0.app/features/linkedin-scheduler)
 - [X (Twitter)](https://social0.app/features/twitter-scheduler)
@@ -111,6 +111,10 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - [Meme generator (drag text and images anywhere, imgflip-style editor)](https://social0.app/free-tools/meme-generator)
 - [Instagram grid maker (3:4 profile grid tiles in posting order)](https://social0.app/free-tools/instagram-grid-maker)
 - [Instagram carousel splitter (seamless panorama slides)](https://social0.app/free-tools/instagram-carousel-splitter)
+- [Instagram font generator (20+ fancy fonts for bio and captions)](https://social0.app/free-tools/instagram-font-generator)
+- [Instagram username generator](https://social0.app/free-tools/instagram-username-generator)
+- [Instagram line break generator (keep blank lines in bio and captions)](https://social0.app/free-tools/instagram-line-break-generator)
+- [Best time to post on Instagram, TikTok, LinkedIn, X and Facebook (2026 study, any time zone)](https://social0.app/free-tools/best-time-to-post)
 
 ## Guides and reference
 
