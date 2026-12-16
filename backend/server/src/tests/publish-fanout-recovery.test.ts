@@ -7,6 +7,7 @@ const {
   mockLoadTargets,
   mockProgress,
   applied,
+  failedPubWheres,
   post,
 } = vi.hoisted(() => ({
   mockDb: { select: vi.fn(), update: vi.fn() },
@@ -16,6 +17,8 @@ const {
   mockProgress: { initJob: vi.fn(), emit: vi.fn() },
   /** `status` of every UPDATE that matched a row, in order. */
   applied: [] as unknown[],
+  /** WHERE of every `post_publications` → `failed` write. */
+  failedPubWheres: [] as unknown[],
   post: { status: "scheduled", scheduledTimeHasPassed: true },
 }));
 
@@ -39,6 +42,9 @@ vi.mock("../publish/finalize-post.js", () => ({
   maybeFinalizePostPublish: mockFinalize,
 }));
 
+import { PgDialect } from "drizzle-orm/pg-core";
+import type { SQL } from "drizzle-orm";
+import { postPublications } from "../db/schema.js";
 import {
   prepareAndEnqueuePublish,
   PublishNotDispatchedError,
@@ -58,14 +64,15 @@ const PINTEREST = {
 
 function wireDb() {
   applied.length = 0;
+  failedPubWheres.length = 0;
   mockDb.select.mockReturnValue({
     from: () => ({
       where: () => ({ limit: async () => [{ status: post.status }] }),
     }),
   });
-  mockDb.update.mockImplementation(() => ({
+  mockDb.update.mockImplementation((table: unknown) => ({
     set: (values: { status?: unknown }) => ({
-      where: () => ({
+      where: (condition: unknown) => ({
         // The failed-past-due update's `scheduled_at <= now()` condition is
         // SQL, so the fixture decides whether it matches.
         returning: async () => {
@@ -76,6 +83,9 @@ function wireDb() {
           return [{ id: "post-1" }];
         },
         then: (resolve: (v: unknown) => unknown) => {
+          if (table === postPublications && values.status === "failed") {
+            failedPubWheres.push(condition);
+          }
           applied.push(values.status);
           return resolve(undefined);
         },
@@ -215,6 +225,22 @@ describe("prepareAndEnqueuePublish when the fan-out fails part way", () => {
     // `publishing` for finalize to settle.
     expect(applied).toEqual(["publishing", "failed"]);
     expect(mockFinalize).toHaveBeenCalledWith("post-1", "user-1");
+  });
+
+  /**
+   * A dispatch that timed out can still have reached the worker, which then
+   * claimed the row `publishing`. Failing it anyway showed a live upload as
+   * failed and let a Retry post it a second time.
+   */
+  it("only fails rows that no run has claimed", async () => {
+    await publishNow().catch(() => undefined);
+
+    expect(failedPubWheres).toHaveLength(1);
+    const where = new PgDialect().sqlToQuery(failedPubWheres[0] as SQL);
+    expect(where.sql).toMatch(
+      /\("post_publications"\."status" is null or "post_publications"\."status" = \$\d+\)/,
+    );
+    expect(where.params).toContain("pending");
   });
 
   it("still rethrows the dispatch failure when finalize itself fails", async () => {

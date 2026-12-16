@@ -53,6 +53,7 @@ vi.mock("../lib/workspace/room-cache.js", () => ({
 
 import {
   autoPlugs,
+  captionSnippets,
   connectedAccounts,
   postPublications,
   posts,
@@ -72,6 +73,7 @@ const render = (cond: SQL | undefined) =>
 
 const TABLE_NAMES = new Map<unknown, string>([
   [autoPlugs, "auto_plugs"],
+  [captionSnippets, "caption_snippets"],
   [connectedAccounts, "connected_accounts"],
   [postPublications, "post_publications"],
   [posts, "posts"],
@@ -245,6 +247,13 @@ describe("deleteTeamForUser keepConnections", () => {
     expect(ops[move]!.where.params).toEqual(["acc-a"]);
     expect(dupDelete).toBeLessThan(move);
     expect(move).toBeLessThan(teamDelete);
+    // Saved captions move to Main too, before the cascade would delete them.
+    const snippetsMove = ops.findIndex(
+      (o) => o.kind === "update" && o.table === "caption_snippets",
+    );
+    expect(ops[snippetsMove]).toMatchObject({ values: { workspaceId: null } });
+    expect(ops[snippetsMove]!.where.params).toEqual(["ws-a", "ws-b"]);
+    expect(snippetsMove).toBeLessThan(teamDelete);
     expect(h.invalidateTeamRoomCache).toHaveBeenCalledWith("team-1", [
       "ws-a",
       "ws-b",
@@ -351,6 +360,12 @@ describe("deleteWorkspaceInTeam", () => {
     expect(move?.where.params).toEqual(["acc-a2"]);
     const postsMove = ops.find((o) => o.kind === "update" && o.table === "posts");
     expect(postsMove).toMatchObject({ values: { workspaceId: "ws-default" } });
+    // Saved captions too: caption_snippets.workspace_id cascades on delete.
+    const snippetsMove = ops.find(
+      (o) => o.kind === "update" && o.table === "caption_snippets",
+    );
+    expect(snippetsMove).toMatchObject({ values: { workspaceId: "ws-default" } });
+    expect(snippetsMove?.where.params).toEqual(["ws-a"]);
     expect(ops.at(-1)).toMatchObject({ kind: "delete", table: "workspaces" });
   });
 });

@@ -65,6 +65,7 @@ import {
   type BatchOutcome,
   type ScheduleTarget,
 } from "./post-actions";
+import { ApprovalStatesProvider } from "../agency/approvals";
 import { listContextFromParams, type PostNavState } from "./post-nav";
 import { POSTS_PAGE_SIZE } from "./posts-constants";
 import {
@@ -602,6 +603,7 @@ export function PostsPage() {
             />
           )
         ) : (
+          <ApprovalStatesProvider postIds={ids}>
           <div className={cn("transition-opacity", query.isFetching && query.isPlaceholderData && "opacity-60")}>
             {view === "cards" ? (
               <PostsCards
@@ -633,6 +635,7 @@ export function PostsPage() {
               />
             )}
           </div>
+          </ApprovalStatesProvider>
         )}
 
         {data ? (

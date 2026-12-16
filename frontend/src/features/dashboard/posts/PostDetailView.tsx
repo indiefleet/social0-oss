@@ -44,6 +44,7 @@ import { cn } from "@/lib/utils";
 import { ActionMenu, type MenuItem } from "./ActionMenu";
 import { ActivityTimeline } from "./ActivityTimeline";
 import { DeletePostsDialog } from "./DeletePostsDialog";
+import { ApprovalCard } from "../agency/approvals";
 import { DeliveriesCard } from "./DeliveriesCard";
 import { PostAdjacentNav } from "./PostAdjacentNav";
 import { useAdjacentPosts } from "./use-adjacent-posts";
@@ -740,6 +741,7 @@ export function PostDetailView({ postId }: { postId: string }) {
             onRetryMedia={() => void mediaQ.refetch()}
             publications={publications}
           />
+          <ApprovalCard postId={post.id} isDraft={uiStatus === "draft"} canEdit={!readOnly} />
           <PostProperties
             postId={post.id}
             scheduledAt={uiStatus === "scheduled" || uiStatus === "draft" ? scheduledAt : null}

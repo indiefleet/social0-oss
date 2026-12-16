@@ -323,6 +323,47 @@ describe("X threads resume instead of reposting", () => {
     expect(mockCreateTweet).toHaveBeenCalledTimes(3);
   });
 
+  /**
+   * createTwitterTweetFetch hands back no id when X answered 2xx but the body
+   * could not be read: the tweet is live. The "---" path already records a
+   * lone tweet published then; a one-part composer thread failed it instead,
+   * so Retry posted it a second time.
+   */
+  it("records a one-part thread published when X answers 2xx with no id", async () => {
+    const writes = wireX({
+      status: "pending",
+      finalContent: "only part",
+      metadata: { twitterThread: { parts: [{ text: "only part", mediaIds: [] }] } },
+    });
+    mockCreateTweet.mockResolvedValue({ data: {} });
+
+    const result = await executePublish(POST_ID, USER_ID, PUB_ID);
+
+    expect(mockCreateTweet).toHaveBeenCalledTimes(1);
+    expect(result.results[0]?.status).toBe("published");
+    expect(writes.find((w) => w.status === "failed")).toBeUndefined();
+    expect(writes.find((w) => w.status === "published")).toMatchObject({
+      platformPostId: null,
+    });
+  });
+
+  it("still fails a longer thread whose part came back without an id", async () => {
+    const writes = wireX({
+      status: "pending",
+      finalContent: "part one",
+      metadata: { twitterThread: { parts: threadParts } },
+    });
+    mockCreateTweet.mockResolvedValue({ data: {} });
+
+    const result = await executePublish(POST_ID, USER_ID, PUB_ID);
+
+    expect(mockCreateTweet).toHaveBeenCalledTimes(1);
+    expect(result.results[0]?.status).toBe("failed");
+    expect(String(writes.find((w) => w.status === "failed")?.lastError)).toContain(
+      "did not return tweet ID",
+    );
+  });
+
   it("a split (---) thread keeps its root too", async () => {
     const writes = wireX({
       status: "pending",

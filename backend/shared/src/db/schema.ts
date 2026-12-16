@@ -523,6 +523,9 @@ export const userSettings = pgTable(
     /** When the user asked to cancel, and when the paid plan ended (0053). */
     cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
     planEndedAt: timestamp("plan_ended_at", { withTimezone: true }),
+    /** White-label name and logo URL on client approval pages and reports (0054). */
+    agencyBrandName: text("agency_brand_name"),
+    agencyBrandLogoUrl: text("agency_brand_logo_url"),
     /** Active Teams workspace for collaboration context (nullable). */
     activeWorkspaceId: uuid("active_workspace_id"),
   },
@@ -623,6 +626,51 @@ export const subscriptionCancellations = pgTable("subscription_cancellations", {
     .notNull(),
   subscriptionId: text("subscription_id").notNull(),
   reason: text("reason").notNull(),
+  /** Save offer shown before cancelling (e.g. "downgrade_creator"); null = none shown (0054). */
+  saveOffer: text("save_offer"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// ===== CLIENT APPROVALS + REPORT LINKS (Agency) =====
+/** One row per approval link sent for a post; the newest row is the current state. */
+export const postApprovals = pgTable(
+  "post_approvals",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    postId: uuid("post_id")
+      .references(() => posts.id, { onDelete: "cascade" })
+      .notNull(),
+    /** Workspace owner (the Agency subscriber). */
+    userId: text("user_id")
+      .references(() => user.id, { onDelete: "cascade" })
+      .notNull(),
+    createdByUserId: text("created_by_user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    token: text("token").notNull().unique(),
+    /** pending | approved | changes_requested */
+    status: text("status").default("pending").notNull(),
+    reviewerName: text("reviewer_name"),
+    comment: text("comment"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    decidedAt: timestamp("decided_at"),
+  },
+  (table) => ({
+    postIdx: index("post_approvals_post_idx").on(table.postId, table.createdAt),
+  }),
+);
+
+/** Share link for the white-label monthly client report of one workspace (null = Main). */
+export const clientReportLinks = pgTable("client_report_links", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: text("user_id")
+    .references(() => user.id, { onDelete: "cascade" })
+    .notNull(),
+  workspaceId: uuid("workspace_id").references(() => workspaces.id, {
+    onDelete: "cascade",
+  }),
+  token: text("token").notNull().unique(),
+  revokedAt: timestamp("revoked_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

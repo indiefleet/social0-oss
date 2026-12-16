@@ -13,6 +13,8 @@ Disallow: /oauth
 Disallow: /oauth/
 Disallow: /invite
 Disallow: /invite/
+Disallow: /approve/
+Disallow: /report/
 Disallow: /api/
 Disallow: /v1
 Disallow: /v1/
@@ -28,6 +30,8 @@ Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
+Disallow: /approve/
+Disallow: /report/
 Disallow: /api/
 Disallow: /v1
 
@@ -43,6 +47,8 @@ Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
+Disallow: /approve/
+Disallow: /report/
 Disallow: /api/
 Disallow: /v1
 
@@ -55,6 +61,8 @@ Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
+Disallow: /approve/
+Disallow: /report/
 Disallow: /api/
 Disallow: /v1
 
@@ -67,6 +75,8 @@ Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
+Disallow: /approve/
+Disallow: /report/
 Disallow: /api/
 Disallow: /v1
 

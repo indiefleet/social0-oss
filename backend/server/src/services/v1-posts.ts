@@ -18,6 +18,7 @@ import {
 import { clampInt } from "../lib/coerce-number.js";
 import { postStatusEnum } from "../db/schema.js";
 import { getValidToken } from "../lib/token-refresh.js";
+import { fetchWithTimeout } from "../lib/fetch-with-timeout.js";
 import { isValidUUID } from "../lib/validation.js";
 import {
   emitPostDeletedWebhook,
@@ -342,21 +343,59 @@ function normalizeTikTokPrivacy(value: string | undefined): string | undefined {
   return aliases[normalized] ?? normalized;
 }
 
-async function createPinterestBoard(input: {
+/** Pinterest v5 board privacy values. */
+type PinterestBoardPrivacy = "PUBLIC" | "PROTECTED" | "SECRET";
+
+/**
+ * Map a `/v1` `create_board.privacy` value onto Pinterest's own enum. Pinterest
+ * has no "PRIVATE": a private board is SECRET, which is what the dashboard
+ * sends for its "Private" choice too. Absent means public; an unknown value is
+ * refused rather than guessed, so a typo never makes a board public.
+ */
+export function pinterestBoardPrivacy(
+  value: string | undefined,
+): PinterestBoardPrivacy | null {
+  if (value === undefined) return "PUBLIC";
+  switch (value.trim().toUpperCase()) {
+    case "PUBLIC":
+      return "PUBLIC";
+    case "PROTECTED":
+      return "PROTECTED";
+    case "PRIVATE":
+    case "SECRET":
+      return "SECRET";
+    default:
+      return null;
+  }
+}
+
+const PINTEREST_BOARD_CREATE_TIMEOUT_MS = 15_000;
+
+export async function createPinterestBoard(input: {
   accountId: string;
   name: string;
-  privacy?: string;
+  privacy: PinterestBoardPrivacy;
 }): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
-  const accessToken = await getValidToken(input.accountId, "pinterest");
-  const privacy = input.privacy === "PRIVATE" ? "PRIVATE" : "PUBLIC";
-  const res = await fetch("https://api.pinterest.com/v5/boards", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ name: input.name, privacy }),
-  });
+  let res: Response;
+  try {
+    // getValidToken throws "...Please reconnect your account." on a dead
+    // token: that is the caller's to fix (400), not a server error.
+    const accessToken = await getValidToken(input.accountId, "pinterest");
+    res = await fetchWithTimeout("https://api.pinterest.com/v5/boards", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name: input.name, privacy: input.privacy }),
+      timeoutMs: PINTEREST_BOARD_CREATE_TIMEOUT_MS,
+    });
+  } catch (e) {
+    return {
+      ok: false,
+      error: `Pinterest board creation failed: ${e instanceof Error ? e.message : String(e)}`,
+    };
+  }
   const data = (await res.json().catch(() => ({}))) as {
     id?: string;
     message?: string;
@@ -483,10 +522,17 @@ async function compilePlatformOptions(input: {
       if (!boardId && createBoard) {
         const name = readString(createBoard, ["name", "title"]);
         if (!name) return { ok: false, error: "Pinterest create_board.name is required" };
+        const privacy = pinterestBoardPrivacy(readString(createBoard, ["privacy"]));
+        if (!privacy) {
+          return {
+            ok: false,
+            error: "Pinterest create_board.privacy must be public, protected or secret (private)",
+          };
+        }
         const created = await createPinterestBoard({
           accountId: account.id,
           name,
-          privacy: readString(createBoard, ["privacy"])?.toUpperCase(),
+          privacy,
         });
         if (!created.ok) return created;
         boardId = created.id;

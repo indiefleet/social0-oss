@@ -662,6 +662,124 @@ describe("updatePost after its transaction committed", () => {
   });
 });
 
+/** `h.chain`, but records what `.set(...)` was called with. */
+function setRecordingChain(result: unknown, sets: unknown[]): unknown {
+  const proxy: unknown = new Proxy(
+    {},
+    {
+      get(_t, prop) {
+        if (prop === "then") {
+          return (res: (v: unknown) => unknown) => Promise.resolve(result).then(res);
+        }
+        return (...args: unknown[]) => {
+          if (prop === "set") sets.push(args[0]);
+          return proxy;
+        };
+      },
+    },
+  );
+  return proxy;
+}
+
+/**
+ * Per-account media is only written by `/v1` (CLI, MCP): the composer has no
+ * control for it and rebuilds metadata without the key. Saving such a post in
+ * the dashboard (autosave included) replaced the column and dropped it, so the
+ * publish engine sent the top-level media to every account instead.
+ */
+describe("updatePost keeps per-account media the composer cannot see", () => {
+  const MEDIA_VIDEO = "77777777-7777-4777-8777-777777777777";
+
+  function wireEdit(existingMetadata: Record<string, unknown>) {
+    const sets: unknown[] = [];
+    h.mockDb.select
+      // accounts in scope
+      .mockReturnValueOnce(activeAccounts(ACC_X))
+      // the draft being edited
+      .mockReturnValueOnce(
+        h.chain([
+          { id: POST_ID, status: "draft", mediaIds: [], metadata: existingMetadata },
+        ]),
+      )
+      // ownership of every media id the post will refer to
+      .mockReturnValueOnce(h.chain([{ id: MEDIA_MINE }, { id: MEDIA_VIDEO }]));
+    h.mockDb.transaction.mockImplementation(async (cb: (tx: unknown) => unknown) =>
+      cb(h.tx),
+    );
+    h.tx.update.mockImplementation(() => setRecordingChain([{ id: POST_ID }], sets));
+    h.tx.delete.mockImplementation(() => h.chain(undefined));
+    h.tx.insert.mockImplementation(() => h.chain(undefined));
+    return sets;
+  }
+
+  it("carries accountMedia over a composer save that has no accountMedia", async () => {
+    const sets = wireEdit({
+      contentType: "image",
+      accountMedia: {
+        [ACC_X]: [MEDIA_MINE],
+        // An account no longer selected: dropped.
+        [ACC_LI]: [MEDIA_MINE],
+        // Keyed by platform: kept.
+        youtube: [MEDIA_VIDEO],
+      },
+    });
+
+    const res = await updatePost(POST_ID, "edited caption", [ACC_X], null, [], {
+      contentType: "image",
+    });
+
+    expect(res).toEqual({ success: true });
+    expect(sets[0]).toMatchObject({
+      metadata: {
+        contentType: "image",
+        accountMedia: { [ACC_X]: [MEDIA_MINE], youtube: [MEDIA_VIDEO] },
+      },
+    });
+    const saved = (sets[0] as { metadata: { accountMedia: Record<string, unknown> } })
+      .metadata.accountMedia;
+    expect(saved).not.toHaveProperty(ACC_LI);
+  });
+
+  it("lets metadata that does carry accountMedia replace it", async () => {
+    const sets = wireEdit({ accountMedia: { [ACC_X]: [MEDIA_VIDEO] } });
+
+    const res = await updatePost(POST_ID, "edited", [ACC_X], null, [], {
+      accountMedia: { [ACC_X]: [MEDIA_MINE] },
+    });
+
+    expect(res).toEqual({ success: true });
+    expect(sets[0]).toMatchObject({
+      metadata: { accountMedia: { [ACC_X]: [MEDIA_MINE] } },
+    });
+  });
+
+  it("does not delete an upload the carried accountMedia still uses", async () => {
+    wireEdit({ accountMedia: { [ACC_X]: [MEDIA_MINE] } });
+    // The top-level list drops MEDIA_MINE, but accountMedia still sends it.
+    h.mockDb.select.mockReset();
+    h.mockDb.select
+      .mockReturnValueOnce(activeAccounts(ACC_X))
+      .mockReturnValueOnce(
+        h.chain([
+          {
+            id: POST_ID,
+            status: "draft",
+            mediaIds: [MEDIA_MINE],
+            metadata: { accountMedia: { [ACC_X]: [MEDIA_MINE] } },
+          },
+        ]),
+      )
+      .mockReturnValueOnce(h.chain([{ id: MEDIA_MINE }]));
+
+    const res = await updatePost(POST_ID, "edited", [ACC_X], null, [], {
+      contentType: "text",
+    });
+
+    expect(res).toEqual({ success: true });
+    expect(h.mockDb.delete).not.toHaveBeenCalled();
+  });
+});
+
 describe("deleteDraft", () => {
   it("re-checks draft status under a row lock in one transaction", async () => {
     h.mockDb.transaction.mockImplementation(async (cb: (tx: unknown) => unknown) => cb(h.tx));

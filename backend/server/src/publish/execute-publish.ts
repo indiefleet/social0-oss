@@ -1281,7 +1281,15 @@ export async function executePublish(
 
             const tweetData = await sendTweet(payload);
             const id = tweetData.data?.id;
-            if (!id) throw new Error("Twitter did not return tweet ID");
+            if (!id) {
+              // X answered 2xx, so the tweet is live even though its id could
+              // not be read (createTwitterTweetFetch returns no id then rather
+              // than throwing). A lone tweet is done, as on the "---" path
+              // below: failing it would make Retry post it a second time. A
+              // thread cannot reply to a part without its id.
+              if (parts.length === 1) break;
+              throw new Error("Twitter did not return tweet ID");
+            }
             if (isFirst) firstTweetId = id;
             previousTweetId = id;
             posted = i + 1;

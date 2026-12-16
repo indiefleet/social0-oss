@@ -20,11 +20,16 @@ import * as settings from "../../services/settings.js";
 import * as snippets from "../../services/snippets.js";
 import * as analytics from "../../services/analytics.js";
 import * as inbox from "../../services/inbox.js";
+import * as agency from "../../services/agency.js";
 
 type RpcHandler = (...args: never[]) => Promise<unknown>;
 
 const RPC_MUTATION_HANDLERS = new Set([
   "posts.createPost",
+  "agency.createApprovalLink",
+  "agency.saveAgencyBrand",
+  "agency.getReportShareLink",
+  "agency.revokeReportShareLink",
   "posts.deletePost",
   "posts.deletePosts",
   "posts.duplicatePosts",
@@ -141,6 +146,14 @@ const RPC_HANDLERS: Record<string, RpcHandler> = Object.assign(
     "settings.updateTimezone": settings.updateTimezone,
     "settings.signOutAllDevices": settings.signOutAllDevices,
     "settings.deleteAccount": settings.deleteAccount,
+    "agency.createApprovalLink": agency.createApprovalLink,
+    "agency.getPostApproval": agency.getPostApproval,
+    "agency.getApprovalStates": agency.getApprovalStates,
+    "agency.getAgencyBrand": agency.getAgencyBrand,
+    "agency.saveAgencyBrand": agency.saveAgencyBrand,
+    "agency.getMonthlyReport": agency.getMonthlyReport,
+    "agency.getReportShareLink": agency.getReportShareLink,
+    "agency.revokeReportShareLink": agency.revokeReportShareLink,
     "snippets.listSnippets": snippets.listSnippets,
     "snippets.createSnippet": snippets.createSnippet,
     "snippets.updateSnippet": snippets.updateSnippet,

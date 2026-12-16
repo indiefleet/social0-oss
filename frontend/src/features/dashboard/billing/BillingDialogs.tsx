@@ -322,31 +322,48 @@ const CANCEL_LOSSES = [
   "Connected accounts get disconnected after 30 days",
 ];
 
+/** Save offer shown to Agency before cancelling: keep Social0 on Creator instead. */
+const SAVE_OFFER_DOWNGRADE_CREATOR = "downgrade_creator";
+
 export function CancelDialog({
   open,
   loading,
   renewalDate,
+  currentTier,
+  interval,
+  currentExtraAccounts = 0,
   onCancel,
+  onSaveDowngrade,
   onClose,
 }: {
   open: boolean;
   loading: boolean;
   renewalDate: string | null;
-  onCancel: (reason: string) => Promise<boolean>;
+  currentTier: SubscriptionTier;
+  interval: BillingInterval;
+  currentExtraAccounts?: number;
+  /** `saveOffer` is the offer the user saw and declined, recorded with the reason. */
+  onCancel: (reason: string, saveOffer?: string) => Promise<boolean>;
+  /** Schedules the move to Creator at period end (the existing downgrade call). */
+  onSaveDowngrade: (reason: string) => Promise<boolean>;
   onClose: () => void;
 }) {
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<1 | "offer" | 2>(1);
   const [reason, setReason] = useState("");
-  const close = () => {
-    if (loading) return;
+  const offerCreator = currentTier === "agency";
+  const closeAndReset = () => {
     setStep(1);
     setReason("");
     onClose();
   };
+  const close = () => {
+    if (loading) return;
+    closeAndReset();
+  };
   return (
     <Dialog open={open} onOpenChange={(o) => (!o ? close() : undefined)}>
       <DialogContent className="sm:max-w-lg">
-        <StepLabel step={step} />
+        {step !== "offer" ? <StepLabel step={step} /> : null}
         {step === 1 ? (
           <>
             <DialogHeader>
@@ -370,10 +387,40 @@ export function CancelDialog({
                 Close
               </Button>
               <Button
-                onClick={() => setStep(2)}
+                onClick={() => setStep(offerCreator ? "offer" : 2)}
                 disabled={loading || reason.trim().length === 0}
               >
                 Continue
+              </Button>
+            </DialogFooter>
+          </>
+        ) : step === "offer" ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>Keep Social0 for less?</DialogTitle>
+              <DialogDescription>
+                Move to Creator ({priceLabel("creator", interval)}) at the end of this billing
+                period instead of cancelling. You keep Agency until{" "}
+                {renewalDate ?? "then"}.
+              </DialogDescription>
+            </DialogHeader>
+            <LossList
+              title="On Creator you'd lose:"
+              items={lostOnDowngrade(currentTier, "creator", currentExtraAccounts)}
+              tone="danger"
+            />
+            <DialogFooter>
+              <Button variant="ghost" onClick={() => setStep(2)} disabled={loading}>
+                No thanks, cancel
+              </Button>
+              <Button
+                disabled={loading}
+                onClick={async () => {
+                  const ok = await onSaveDowngrade(`[cancel flow] ${reason}`);
+                  if (ok) closeAndReset();
+                }}
+              >
+                {loading ? "Switching…" : "Switch to Creator"}
               </Button>
             </DialogFooter>
           </>
@@ -393,14 +440,21 @@ export function CancelDialog({
               tone="danger"
             />
             <DialogFooter>
-              <Button variant="ghost" onClick={() => setStep(1)} disabled={loading}>
+              <Button
+                variant="ghost"
+                onClick={() => setStep(offerCreator ? "offer" : 1)}
+                disabled={loading}
+              >
                 Back
               </Button>
               <Button
                 variant="destructive"
                 disabled={loading}
                 onClick={async () => {
-                  const ok = await onCancel(reason);
+                  const ok = await onCancel(
+                    reason,
+                    offerCreator ? SAVE_OFFER_DOWNGRADE_CREATOR : undefined,
+                  );
                   if (ok) {
                     setStep(1);
                     setReason("");

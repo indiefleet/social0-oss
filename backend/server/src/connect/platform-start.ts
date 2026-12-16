@@ -30,8 +30,11 @@ export async function platformStart(
   const platform = platformParam as Platform;
   const session = await getRouteSession();
 
+  // The browser navigates here, so failures redirect into the app instead of returning JSON.
   if (!session) {
-    return Response.json({ error: "Unauthorized" }, { status: 401 });
+    return RouteResponse.redirect(
+      appUrlForPath("/auth?callbackUrl=%2Fdashboard%2Fconnections", req),
+    );
   }
 
   const { requireWorkspacePermissionForUser } = await import(
@@ -105,7 +108,17 @@ export async function platformStart(
     const callbackUrl = `${callbackBase}/api/connect/twitter_x/callback`;
 
     const client = new TwitterApi({ appKey: consumerKey, appSecret: consumerSecret });
-    const { url: authUrl, oauth_token_secret } = await client.generateAuthLink(callbackUrl);
+    let link: Awaited<ReturnType<typeof client.generateAuthLink>>;
+    try {
+      link = await client.generateAuthLink(callbackUrl);
+    } catch (error) {
+      console.error("[connect] X request token failed", error);
+      const message = "X did not start sign-in. Wait a minute and try Connect again.";
+      return RouteResponse.redirect(
+        appUrlForPath(`/dashboard/connections?error=${encodeURIComponent(message)}`, req),
+      );
+    }
+    const { url: authUrl, oauth_token_secret } = link;
 
     // Store request token secret in encrypted cookie (needed in callback)
     const cookieStore = await cookies();

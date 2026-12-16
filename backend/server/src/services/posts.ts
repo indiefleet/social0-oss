@@ -44,6 +44,7 @@ import {
   type SelectedAccountsCheck,
 } from "@/lib/post-account-refs";
 import {
+  carryAccountMedia,
   checkPostMediaOwnership,
   collectPostMediaIds,
   validatePostMediaCounts,
@@ -971,14 +972,33 @@ async function updatePostInScope(
       };
     }
 
+    // Composer metadata replaces the column, but `source` is server-owned
+    // (keep whatever creation stamped: an approved agent draft stays an agent
+    // post) and per-account media has no composer control (keep what `/v1`
+    // set, or the publish engine falls back to the top-level media).
+    const nextMetadata =
+      metadata != null
+        ? carryAccountMedia(
+            carryPostSource(sanitizePostMetadata(metadata), existing.metadata),
+            existing.metadata,
+            validIds,
+          )
+        : null;
+    // What the post will have after this edit: metadata left out keeps the
+    // stored column.
+    const effectiveMetadata =
+      nextMetadata ??
+      (metadata == null &&
+      existing.metadata &&
+      typeof existing.metadata === "object"
+        ? (existing.metadata as Record<string, unknown>)
+        : null);
+
     // Same ceiling the publish engine applies, checked against the metadata
     // the post will have after this edit.
     const mediaCountError = validatePostMediaCounts(
       finalMediaIds,
-      metadata ??
-        (existing.metadata && typeof existing.metadata === "object"
-          ? (existing.metadata as Record<string, unknown>)
-          : null),
+      effectiveMetadata,
     );
     if (mediaCountError) {
       return { success: false, error: mediaCountError };
@@ -989,7 +1009,7 @@ async function updatePostInScope(
     const mediaCheck = await checkPostMediaOwnership(
       userId,
       finalMediaIds,
-      metadata,
+      nextMetadata,
     );
     if (!mediaCheck.ok) {
       return {
@@ -1031,15 +1051,7 @@ async function updatePostInScope(
           status,
           scheduledAt: normalizedScheduledAt,
           mediaIds: finalMediaIds,
-          // Composer metadata replaces the column, but `source` is server-owned:
-          // keep whatever creation stamped (an approved agent draft stays an
-          // agent post).
-          ...(metadata != null && {
-            metadata: carryPostSource(
-              sanitizePostMetadata(metadata),
-              existing.metadata,
-            ),
-          }),
+          ...(metadata != null && { metadata: nextMetadata }),
           updatedAt: new Date(),
         })
         .where(and(eq(posts.id, postId), eq(posts.status, existing.status!)))
@@ -1105,8 +1117,13 @@ async function updatePostInScope(
     const charged = reservation;
     reservation = null;
 
+    // Ids the post still refers to anywhere (top level, thread parts, the
+    // accountMedia carried over) are not removed, whatever the top level says.
+    const stillReferenced = new Set(
+      collectPostMediaIds(finalMediaIds, effectiveMetadata),
+    );
     const removedMediaIds = oldMediaIds.filter(
-      (id) => !finalMediaIds.includes(id),
+      (id) => !stillReferenced.has(id),
     );
     if (removedMediaIds.length > 0) {
       try {

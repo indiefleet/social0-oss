@@ -3,6 +3,7 @@ import { and, asc, eq, gt, inArray, isNull, ne, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import {
   autoPlugs,
+  captionSnippets,
   connectedAccounts,
   posts,
   postPublications,
@@ -1818,6 +1819,13 @@ export async function deleteWorkspaceInTeam(
       .set({ workspaceId: defaultWorkspaceId, updatedAt: new Date() })
       .where(eq(posts.workspaceId, workspaceId));
 
+    // Saved captions too: caption_snippets.workspace_id is ON DELETE CASCADE,
+    // so leaving them would delete the workspace's snippet library.
+    await tx
+      .update(captionSnippets)
+      .set({ workspaceId: defaultWorkspaceId, updatedAt: new Date() })
+      .where(eq(captionSnippets.workspaceId, workspaceId));
+
     await tx.delete(workspaces).where(eq(workspaces.id, workspaceId));
     return moved;
   });
@@ -2064,6 +2072,11 @@ export async function deleteTeamForUser(
           .update(posts)
           .set({ workspaceId: null, updatedAt: new Date() })
           .where(inArray(posts.workspaceId, wsIds));
+        // Saved captions follow (ON DELETE CASCADE would delete them).
+        await tx
+          .update(captionSnippets)
+          .set({ workspaceId: null, updatedAt: new Date() })
+          .where(inArray(captionSnippets.workspaceId, wsIds));
       } else {
         await tx
           .delete(connectedAccounts)

@@ -41,6 +41,12 @@ export async function cancelSubscription(request: Request) {
     return RouteResponse.json({ error: "Reason is required" }, { status: 400 });
   }
 
+  // The save offer the user saw and turned down before cancelling (recorded only).
+  const saveOffer =
+    typeof body.saveOffer === "string" && /^[a-z_]{1,40}$/.test(body.saveOffer)
+      ? body.saveOffer
+      : null;
+
   const row = await db.query.userSettings.findFirst({
     where: eq(userSettings.userId, session.user.id),
     columns: { subscriptionId: true },
@@ -58,6 +64,7 @@ export async function cancelSubscription(request: Request) {
       userId: session.user.id,
       subscriptionId: row.subscriptionId,
       reason,
+      saveOffer,
     });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);

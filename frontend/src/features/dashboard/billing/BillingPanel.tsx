@@ -827,7 +827,11 @@ export function BillingPanel({
         open={cancelOpen}
         loading={flows.busy === "cancel"}
         renewalDate={renewalDate}
+        currentTier={tier}
+        interval={interval}
+        currentExtraAccounts={extraAccounts}
         onCancel={flows.cancel}
+        onSaveDowngrade={(reason) => flows.scheduleDowngrade("creator", interval, reason)}
         onClose={() => setCancelOpen(false)}
       />
     </div>

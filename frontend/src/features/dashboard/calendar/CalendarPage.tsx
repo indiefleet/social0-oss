@@ -46,6 +46,7 @@ import {
   type CalendarEvent,
   type CalendarView,
 } from "./calendar-model";
+import { ApprovalStatesProvider } from "../agency/approvals";
 import { CalendarMonthView } from "./CalendarMonthView";
 import { CalendarWeekView } from "./CalendarWeekView";
 import { CalendarAgenda } from "./CalendarListView";
@@ -141,6 +142,11 @@ function CalendarBody({ data, teamId }: { data: CalendarData; teamId: string | n
   );
   const events = useMemo(() => filterByAccount(allEvents, account), [allEvents, account]);
   const eventsByDay = useMemo(() => groupByDay(events), [events]);
+  // Client approvals only apply to drafts.
+  const draftIds = useMemo(
+    () => events.filter((e) => e.pill === "draft" || e.pill === "needs_review").map((e) => e.id),
+    [events],
+  );
 
   // ---- Queue slots -----------------------------------------------------
   const slotRows = slotsQuery.data;
@@ -270,6 +276,7 @@ function CalendarBody({ data, teamId }: { data: CalendarData; teamId: string | n
 
   return (
     <CalendarContext.Provider value={ctx}>
+      <ApprovalStatesProvider postIds={draftIds}>
       <PageContainer className="flex min-h-0 flex-1 flex-col">
         <PageHeader
           title={periodLabel(view, anchor)}
@@ -393,6 +400,7 @@ function CalendarBody({ data, teamId }: { data: CalendarData; teamId: string | n
         onRetrySlots={() => void slotsQuery.refetch()}
         onClose={() => setDayParam(null)}
       />
+      </ApprovalStatesProvider>
     </CalendarContext.Provider>
   );
 }

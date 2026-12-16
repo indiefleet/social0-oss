@@ -3,7 +3,7 @@ import { Webhook } from "standardwebhooks";
 import DodoPayments from "dodopayments";
 import { db } from "../../db/index.js";
 import { user, userSettings } from "../../db/schema.js";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, isNotNull, lt, sql } from "drizzle-orm";
 import {
   setSubscription,
   setSubscriptionIfCanonical,
@@ -354,11 +354,22 @@ async function passesPaymentGuard(args: {
 
     const planRow = await db.query.userSettings.findFirst({
       where: eq(userSettings.userId, userId),
-      columns: { subscriptionUpdatedAt: true },
+      columns: {
+        subscriptionUpdatedAt: true,
+        subscriptionExpiresAt: true,
+        subscriptionId: true,
+      },
     });
+    // Free on the same subscription means the plan lapsed waiting for this
+    // renewal: the lapse bumped subscriptionUpdatedAt past the charge, so
+    // measure from the billing date that was missed instead.
+    const lapsed =
+      currentTier === "free" && planRow?.subscriptionId === incomingSubId;
     const upgradePayment = await findRecentPaidUpgradePayment(
       incomingSubId,
-      planRow?.subscriptionUpdatedAt ?? null,
+      (lapsed ? planRow?.subscriptionExpiresAt : null) ??
+        planRow?.subscriptionUpdatedAt ??
+        null,
     );
     if (!upgradePayment) {
       console.log("[dodo webhook] Skipping upgrade: no recent paid payment", {
@@ -917,6 +928,67 @@ const SUBSCRIPTION_EVENTS = new Set([
   "subscription.expired",
   "subscription.failed",
 ]);
+
+/** A renewal or cancel webhook gets this long to arrive before it counts as missed. */
+const RECONCILE_AFTER_MS = 60 * 60 * 1000;
+
+/**
+ * Safety net for webhooks that never arrived (a disabled or misaddressed
+ * endpoint): re-read every subscription whose billing date has passed and apply
+ * it exactly as its webhook would. `changed` above 0 means webhooks are being
+ * missed.
+ */
+export async function reconcileLapsedSubscriptions(): Promise<{
+  checked: number;
+  changed: number;
+  failed: number;
+}> {
+  const columns = {
+    userId: true,
+    subscriptionId: true,
+    subscriptionTier: true,
+    subscriptionExpiresAt: true,
+  } as const;
+  const rows = apiKey
+    ? await db.query.userSettings.findMany({
+        where: and(
+          isNotNull(userSettings.subscriptionId),
+          lt(
+            userSettings.subscriptionExpiresAt,
+            new Date(Date.now() - RECONCILE_AFTER_MS),
+          ),
+        ),
+        columns,
+      })
+    : [];
+  let changed = 0;
+  let failed = 0;
+  for (const row of rows) {
+    try {
+      await handleSubscriptionEvent("subscription.renewed", {
+        subscription_id: row.subscriptionId!,
+      });
+      const after = await db.query.userSettings.findFirst({
+        where: eq(userSettings.userId, row.userId),
+        columns,
+      });
+      if (
+        after?.subscriptionTier !== row.subscriptionTier ||
+        after?.subscriptionExpiresAt?.getTime() !==
+          row.subscriptionExpiresAt?.getTime()
+      ) {
+        changed += 1;
+      }
+    } catch (e) {
+      failed += 1;
+      console.error("[billing-reconcile] failed", {
+        subscriptionId: row.subscriptionId,
+        message: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  return { checked: rows.length, changed, failed };
+}
 
 export async function handleDodoWebhook(request: Request) {
   if (!webhookSecret) {

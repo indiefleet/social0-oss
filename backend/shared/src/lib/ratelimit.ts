@@ -175,6 +175,9 @@ export async function enforceRateLimit(
   };
 }
 
+// Public client approval / report links: per IP, no login.
+export const publicClientLinkLimiter = slidingWindowLimiter(120, "1 h", "rl:client_link");
+
 // 400 uploads/hour per user (supports bulk sessions: ~50 images × 8 sessions)
 export const uploadLimiter = slidingWindowLimiter(400, "1 h", "rl:upload");
 

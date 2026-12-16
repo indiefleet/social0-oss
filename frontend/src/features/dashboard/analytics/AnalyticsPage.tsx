@@ -375,6 +375,12 @@ function AnalyticsView({ canCreatePosts }: { canCreatePosts: boolean }) {
       }
       actions={
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:justify-end">
+          <Link
+            href={dash("reports")}
+            className="text-[13px] font-medium text-text-muted underline-offset-2 hover:text-text hover:underline"
+          >
+            Client report
+          </Link>
           <AnalyticsRangeControl
             value={url.window}
             onChange={url.setWindow}

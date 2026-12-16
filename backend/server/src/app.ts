@@ -7,6 +7,8 @@ import {
   setupFastifyErrorHandler,
   captureSentryTestError,
 } from "./instrument.js";
+import { sql } from "drizzle-orm";
+import { db } from "./db/index.js";
 import cors from "@fastify/cors";
 import cookie from "@fastify/cookie";
 import { registerQueuePlugin } from "./plugins/queue.js";
@@ -222,11 +224,15 @@ export async function buildApp() {
   await app.register(registerMetricsPlugin);
   await app.register(registerQueuePlugin);
 
-  app.get("/health", async () => ({
-    ok: true,
-    service: "server",
-    ts: new Date().toISOString(),
-  }));
+  app.get("/health", async (_request, reply) => {
+    const ok = await db.execute(sql`select 1`).then(
+      () => true,
+      () => false,
+    );
+    return reply
+      .status(ok ? 200 : 503)
+      .send({ ok, service: "server", ts: new Date().toISOString() });
+  });
 
   if (process.env.SENTRY_DSN && process.env.NODE_ENV !== "production") {
     app.get("/debug-sentry", async () => captureSentryTestError());

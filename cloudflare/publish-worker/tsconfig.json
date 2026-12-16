@@ -8,7 +8,10 @@
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    // Server publish modules import "@/lib/..."; wrangler resolves it through
+    // backend/server/tsconfig.json at bundle time, tsc needs it spelled out.
+    "paths": { "@/*": ["../../backend/server/src/*"] }
   },
   "include": ["src", "test", "env.d.ts", "worker-configuration.d.ts"]
 }

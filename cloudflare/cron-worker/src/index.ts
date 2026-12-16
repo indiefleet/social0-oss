@@ -180,6 +180,21 @@ async function watchXCredits(env: Env): Promise<void> {
   );
 }
 
+async function watchBilling(env: Env): Promise<void> {
+  const res = await hitCron(env, "billing-reconcile");
+  const r = res.ok ? ((await res.json()) as { checked: number; changed: number; failed: number }) : null;
+  console.log("[social0-cron] billing-reconcile", res.status, JSON.stringify(r));
+  if (r && !r.changed && !r.failed) return;
+  await sendAlert(
+    env,
+    "💳 Social0 billing: webhooks may be missing",
+    r
+      ? `The daily check found ${r.changed} subscription(s) out of step with Dodo (now fixed) and ${r.failed} it could not read, of ${r.checked} past their billing date.\n\nCheck Dodo → Developer → Webhooks: the endpoint must be enabled and point at https://api.social0.app/api/webhooks/dodo.`
+      : `/api/cron/billing-reconcile answered ${res.status}.`,
+    env.BILLING_ALERT_EMAIL ?? env.ALERT_EMAIL,
+  );
+}
+
 export default {
   async scheduled(
     controller: ScheduledController,
@@ -204,6 +219,10 @@ export default {
       if (new Date(controller.scheduledTime).getUTCMinutes() < 10) {
         ctx.waitUntil(watchXCredits(env).catch((e: unknown) => console.error("[social0-cron] x-credits", String(e))));
       }
+    }
+
+    if (controller.cron === "0 6 * * *") {
+      ctx.waitUntil(watchBilling(env).catch((e: unknown) => console.error("[social0-cron] billing-reconcile", String(e))));
     }
 
     for (const job of jobs) {

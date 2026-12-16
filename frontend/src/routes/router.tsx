@@ -88,6 +88,11 @@ const DashboardHomePage = lazy(() =>
     default: m.HomePage,
   })),
 );
+const ReportsPage = lazy(() =>
+  import("@/features/dashboard/agency/ReportsPage").then((m) => ({ default: m.ReportsPage })),
+);
+const ApprovePage = lazy(() => import("@/features/agency-public/ApprovePage"));
+const ClientReportPage = lazy(() => import("@/features/agency-public/ReportPage"));
 const NewPostPage = lazy(() =>
   import("@/features/dashboard/create/NewPostPage").then((m) => ({
     default: m.NewPostPage,
@@ -312,6 +317,7 @@ function workspaceRoutes() {
   return (
     <>
       <Route path="home" element={<DashboardHomePage />} />
+      <Route path="reports" element={<ReportsPage />} />
       <Route path="new" element={<NewPostPage />} />
       {/* Old composer entry points render the same one-screen composer and
           keep ?edit= / ?draft= / ?scheduled= / fromComposer. */}
@@ -769,6 +775,22 @@ function AppRoutes() {
           element={
             <Lazy>
               <McpOAuthConnectPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="approve/:token"
+          element={
+            <Lazy>
+              <ApprovePage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="report/:token"
+          element={
+            <Lazy>
+              <ClientReportPage />
             </Lazy>
           }
         />

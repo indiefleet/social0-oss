@@ -2,6 +2,12 @@
 
 All notable changes to the Social0 MCP server are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- `publish_post` called again with different `platforms`, `media` or `platform_options` within 10 minutes no longer gets the first call's stored answer (an error included) replayed. The derived idempotency key now covers what the call changes
+
 ## [0.6.0] - 2026-11-23
 
 ### Added

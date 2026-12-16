@@ -40,6 +40,7 @@ import {
   MAX_CONCURRENT_PUBLISHES_PER_ACCOUNT,
   MAX_SLOT_WAITS,
   PublishSlotBusyError,
+  REDIS_COMMAND_TIMEOUT_MS,
   slotRetryDelaySeconds,
 } from "../src/publish-concurrency";
 import { processPlatformJob } from "../src/process-platform";
@@ -124,6 +125,30 @@ describe("acquirePublishSlot", () => {
   it("publishes without a slot when Redis is failing", async () => {
     evalResult = new Error("connect ETIMEDOUT");
     expect(await acquirePublishSlot(JOB)).toBeNull();
+  });
+
+  it("publishes without a slot when Redis hangs, instead of waiting on it", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(
+          (_url: string, init: RequestInit) =>
+            new Promise((_resolve, reject) => {
+              init.signal?.addEventListener("abort", () =>
+                reject(new DOMException("The operation was aborted.", "AbortError")),
+              );
+            }),
+        ),
+      );
+
+      const pending = acquirePublishSlot(JOB);
+      await vi.advanceTimersByTimeAsync(REDIS_COMMAND_TIMEOUT_MS);
+
+      expect(await pending).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("publishes without a slot when Redis is the worker stub", async () => {

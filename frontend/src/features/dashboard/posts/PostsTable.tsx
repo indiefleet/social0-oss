@@ -1,3 +1,4 @@
+import { ApprovalBadge } from "../agency/approvals";
 import {
   DataTable,
   DataTableBody,
@@ -47,7 +48,12 @@ export type PostsListViewProps = {
  * the time cell says they came from the queue.
  */
 export function RowPill({ item }: { item: PostListItem }) {
-  return <StatusPill status={item.pill} />;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1">
+      <StatusPill status={item.pill} />
+      <ApprovalBadge postId={item.id} />
+    </span>
+  );
 }
 
 /**

@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { PgDialect } from "drizzle-orm/pg-core";
+import type { SQL } from "drizzle-orm";
 
 type Applied = {
   status?: unknown;
@@ -8,6 +10,8 @@ type Applied = {
   metadata?: unknown;
   /** Which table the write went to; set by the mock, not the code under test. */
   table?: unknown;
+  /** The write's WHERE condition; set by the mock. */
+  where?: unknown;
 };
 
 const { mockDb, dispatch, finalize, fixture, updates } = vi.hoisted(() => ({
@@ -139,12 +143,12 @@ function wireDb() {
 
   mockDb.update.mockImplementation((table: unknown) => ({
     set: (values: Applied) => ({
-      where: () => {
+      where: (condition: unknown) => {
         const claimed =
           values.status === "publishing"
             ? fixture.claimablePostIds.has(POST_ID)
             : true;
-        const record = () => updates.push({ ...values, table });
+        const record = () => updates.push({ ...values, table, where: condition });
         return {
           returning: async () => {
             // The only `failed` write that reads rows back is the sweep.
@@ -180,6 +184,15 @@ function statuses(): unknown[] {
 function dispatchFailures(): Applied[] {
   return updates.filter(
     (u) => u.failureReason && u.failureReason !== STALE_PUBLISH_REASON,
+  );
+}
+
+/** Whether a WHERE only matches rows still `pending` (or null): unclaimed. */
+function claimGuard(where: unknown): boolean {
+  const q = new PgDialect().sqlToQuery(where as SQL);
+  return (
+    /\("post_publications"\."status" is null or "post_publications"\."status" = \$\d+\)/.test(q.sql) &&
+    q.params.includes("pending")
   );
 }
 
@@ -543,6 +556,52 @@ describe("runPublishScheduledCron", () => {
     // Not handed back for a retry: X is already out.
     expect(statuses()).not.toContain("scheduled");
     expect(finalize).toHaveBeenCalledWith(POST_ID, USER_ID);
+  });
+
+  /**
+   * The failed dispatch may have timed out after its runner got the job and
+   * claimed the row `publishing`. Failing that row made a live upload read as
+   * failed and let a Retry post it a second time.
+   */
+  it("after a partial fan-out, only fails publication rows no run has claimed", async () => {
+    fixture.scheduledPosts = [
+      { id: POST_ID, userId: USER_ID, scheduledAt: new Date(Date.now() - 60_000) },
+    ];
+    vi.mocked(loadPublicationTargets).mockResolvedValueOnce([
+      {
+        publicationId: "22222222-2222-4222-8222-222222222222",
+        connectedAccountId: "33333333-3333-4333-8333-333333333333",
+        platform: "twitter_x",
+      },
+      {
+        publicationId: "44444444-4444-4444-8444-444444444444",
+        connectedAccountId: "55555555-5555-4555-8555-555555555555",
+        platform: "bluesky",
+      },
+    ] as Awaited<ReturnType<typeof loadPublicationTargets>>);
+    dispatch
+      .mockResolvedValueOnce("server")
+      .mockRejectedValueOnce(new Error("The operation was aborted due to timeout"));
+
+    await runPublishScheduledCron();
+
+    const pubWrite = updates.find((u) => u.table === postPublications);
+    expect(pubWrite?.status).toBe("failed");
+    expect(claimGuard(pubWrite?.where)).toBe(true);
+  });
+
+  it("when giving up on a post, only fails publication rows no run has claimed", async () => {
+    fixture.scheduledPosts = [
+      { id: POST_ID, userId: USER_ID, scheduledAt: new Date(Date.now() - 60_000) },
+    ];
+    fixture.dispatchFirstFailedAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    dispatch.mockRejectedValueOnce(new Error("The operation was aborted due to timeout"));
+
+    await runPublishScheduledCron();
+
+    const pubWrite = updates.find((u) => u.table === postPublications);
+    expect(pubWrite?.status).toBe("failed");
+    expect(claimGuard(pubWrite?.where)).toBe(true);
   });
 
   it("dispatches API-hosted platforms first, so an API restart hands the post back", async () => {

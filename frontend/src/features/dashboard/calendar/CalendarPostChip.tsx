@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { AlertCircle, Loader2, PenLine } from "lucide-react";
 import Link from "@/components/AppLink";
+import { ApprovalBadge } from "../agency/approvals";
 import { NetworkIcon, NetworkStack, SourceChipView, StatusPill } from "@/components/app";
 import { cn } from "@/lib/utils";
 import { useCalendar } from "./calendar-context";
@@ -134,6 +135,7 @@ export function CalendarPostCard({
           </span>
           <span className="mt-1.5 flex flex-wrap items-center gap-2">
             <StatusPill status={event.pill} />
+            <ApprovalBadge postId={event.id} />
             {event.networks.length > 0 ? (
               <NetworkStack items={event.networks} size={14} />
             ) : null}

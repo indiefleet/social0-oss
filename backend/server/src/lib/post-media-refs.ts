@@ -57,6 +57,44 @@ export function collectPostMediaIds(
 }
 
 /**
+ * `next` with the post's existing `accountMedia` carried over when `next` has
+ * none of its own.
+ *
+ * Per-account media is only ever written by `/v1` (and so the CLI and MCP):
+ * the dashboard composer has no control for it and rebuilds metadata without
+ * the key. Replacing the column on a dashboard save (autosave included) used
+ * to drop it, and the publish engine then sent the top-level media to every
+ * account: the agent's YouTube video to Instagram, or nothing at all to a
+ * network that needs media.
+ *
+ * Entries keyed by an account id that is no longer selected are dropped;
+ * platform-keyed entries (`accountMedia.youtube`) are kept, since the engine
+ * only reads them for that platform's accounts.
+ */
+export function carryAccountMedia(
+  next: Record<string, unknown> | null,
+  existingMetadata: unknown,
+  selectedAccountIds: readonly string[],
+): Record<string, unknown> | null {
+  if (next && Object.prototype.hasOwnProperty.call(next, "accountMedia")) {
+    return next;
+  }
+  const existing = asRecord(asRecord(existingMetadata)?.["accountMedia"]);
+  if (!existing) return next;
+
+  const selected = new Set(selectedAccountIds.map((id) => id.toLowerCase()));
+  const kept = Object.fromEntries(
+    Object.entries(existing).filter(
+      ([key, ids]) =>
+        Array.isArray(ids) &&
+        (!isValidUUID(key) || selected.has(key.toLowerCase())),
+    ),
+  );
+  if (Object.keys(kept).length === 0) return next;
+  return { ...(next ?? {}), accountMedia: kept };
+}
+
+/**
  * Of `ids`, the ones that are well-formed UUIDs naming an upload `userId`
  * owns. Returned lower-cased (Postgres' uuid text form); compare with
  * `id.toLowerCase()`.

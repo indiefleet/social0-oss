@@ -556,13 +556,13 @@ export function useBillingFlows({
   };
 
   // ---- Cancel / undo ------------------------------------------------------
-  const cancel = async (reason: string): Promise<boolean> => {
+  const cancel = async (reason: string, saveOffer?: string): Promise<boolean> => {
     setBusy("cancel");
     try {
       const res = await fetchApi("/api/billing/cancel", {
         method: "POST",
         headers: JSON_HEADERS,
-        body: JSON.stringify({ reason }),
+        body: JSON.stringify({ reason, ...(saveOffer ? { saveOffer } : {}) }),
       });
       const data = await readJson(res);
       if (res.ok && data.success) {

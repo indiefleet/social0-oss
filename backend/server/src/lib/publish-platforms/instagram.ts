@@ -334,7 +334,7 @@ export async function publishToInstagram(
       },
     );
 
-    const rawContainerJson = await containerRes.json().catch(() => ({}));
+    const rawContainerJson = (await containerRes.json().catch(() => ({}))) as object;
     containerData = rawContainerJson as {
       id?: string;
       error?: { message?: string; type?: string; code?: number };

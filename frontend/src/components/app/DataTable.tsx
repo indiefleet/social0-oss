@@ -110,7 +110,7 @@ export function DataTableRow({
   ...props
 }: RowProps) {
   const isInteractiveTarget = (target: EventTarget | null) =>
-    target instanceof HTMLElement &&
+    target instanceof Element &&
     !!target.closest("a,button,input,select,textarea,label,[data-row-stop]");
 
   const handleClick = (e: MouseEvent<HTMLTableRowElement>) => {

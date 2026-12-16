@@ -17,6 +17,7 @@ import { runReconnectAlerts } from "../../lib/reconnect-alert.js";
 import { runQueueEmptyReminders } from "../../lib/queue-empty-reminder.js";
 import { getPublishHealth } from "../../lib/publish-health.js";
 import { reconcileTikTokUnconfirmed } from "../../lib/tiktok-reconcile.js";
+import { reconcileLapsedSubscriptions } from "../../handlers/webhooks/dodo.js";
 
 async function enqueueSchedulerCron(
   request: FastifyRequest,
@@ -115,6 +116,14 @@ export async function registerCronRoutes(app: FastifyInstance) {
       );
     },
   );
+
+  /** Catch subscriptions whose webhook never arrived; the cron worker emails on drift. Daily. */
+  app.post("/cron/billing-reconcile", async (request, reply) => {
+    if (!verifyCronSecretFromAuthorizationHeader(request.headers.authorization)) {
+      return reply.status(401).send({ error: "Unauthorized" });
+    }
+    return reply.send(await reconcileLapsedSubscriptions());
+  });
 
   /**
    * Run one platform publish on the API server (used for Twitter from cron).

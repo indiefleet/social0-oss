@@ -2,6 +2,13 @@
 
 All notable changes to `social0` will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- `--schedule "in 2 hours"`, `"in 1 week"` and `now` are sent as an absolute time. They were sent as wall-clock time in your dashboard timezone, so on a machine in another timezone the post went out hours early or late
+- `-p linkedin` (or any platform name) with two accounts on that platform now stops and lists their numbers. It used to post to the oldest one without saying so. A platform name also prefers an active account over one your plan switched off, and account UUIDs are accepted wherever account numbers are
+
 ## [0.3.0] - 2026-11-23
 
 ### Added

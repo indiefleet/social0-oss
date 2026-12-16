@@ -52,6 +52,28 @@ export function resolveAliasesToIds(aliases: number[], accounts?: ConnectedAccou
     .filter((id): id is string => id !== null);
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function normalizePlatformRef(platform: string): string {
+  return platform
+    .toLowerCase()
+    .replace(/^twitter$/, "twitter_x")
+    .replace(/^x$/, "twitter_x")
+    .replace(/^ig$/, "instagram")
+    .replace(/^fb$/, "facebook")
+    .replace(/^yt$/, "youtube")
+    .replace(/^li$/, "linkedin")
+    .replace(/^bsky$/, "bluesky")
+    .replace(/^pin$/, "pinterest");
+}
+
+/**
+ * The one account a platform name stands for. Active accounts win over ones
+ * the plan switched off. With two accounts on the platform (a personal and a
+ * company LinkedIn) the name is ambiguous: this throws and lists their
+ * numbers instead of picking the oldest, which used to post to the wrong
+ * account without a word.
+ */
 export function resolvePlatformToIds(
   platforms: string[],
   accounts?: ConnectedAccount[],
@@ -59,26 +81,36 @@ export function resolvePlatformToIds(
   const list = accounts ?? cachedAccounts;
   const ids: string[] = [];
   for (const platform of platforms) {
-    const normalized = platform
-      .toLowerCase()
-      .replace(/^twitter$/, "twitter_x")
-      .replace(/^x$/, "twitter_x")
-      .replace(/^ig$/, "instagram")
-      .replace(/^fb$/, "facebook")
-      .replace(/^yt$/, "youtube")
-      .replace(/^li$/, "linkedin")
-      .replace(/^bsky$/, "bluesky")
-      .replace(/^pin$/, "pinterest");
-    const match = list.find(
+    const normalized = normalizePlatformRef(platform);
+    const candidates = list.filter(
       (a) =>
         a.platform === normalized ||
         formatPlatformName(a.platform) === platform.toLowerCase(),
     );
+    const active = candidates.filter((a) => a.is_active);
+    const pool = active.length > 0 ? active : candidates;
+    if (pool.length > 1) {
+      const options = pool
+        .map((a) => {
+          const alias = list.indexOf(a) + 1;
+          return `${alias} (${a.username ?? a.id})`;
+        })
+        .join(", ");
+      throw new Error(
+        `More than one ${formatPlatformName(normalized)} account is connected: ${options}. Pass the account number from \`social0 accounts\` instead of "${platform}".`,
+      );
+    }
+    const match = pool[0];
     if (match && !ids.includes(match.id)) ids.push(match.id);
   }
   return ids;
 }
 
+/**
+ * Account refs as the CLI takes them: the number from `social0 accounts`, a
+ * platform name (when only one account is on it), or an account UUID (what
+ * `/v1` and the MCP take).
+ */
 export function resolveAccountRefs(
   refs: string[],
   accounts?: ConnectedAccount[],
@@ -87,13 +119,18 @@ export function resolveAccountRefs(
   const ids: string[] = [];
   const unmatched: string[] = [];
   for (const ref of refs) {
-    const num = Number(ref);
-    if (!Number.isNaN(num) && Number.isInteger(num) && String(num) === ref.trim()) {
+    const trimmed = ref.trim();
+    const num = Number(trimmed);
+    if (trimmed !== "" && Number.isInteger(num) && String(num) === trimmed) {
       const id = resolveAliasToId(num, list);
       if (id) ids.push(id);
       else unmatched.push(ref);
+    } else if (UUID_RE.test(trimmed)) {
+      const match = list.find((a) => a.id.toLowerCase() === trimmed.toLowerCase());
+      if (match) ids.push(match.id);
+      else unmatched.push(ref);
     } else {
-      const platformIds = resolvePlatformToIds([ref], list);
+      const platformIds = resolvePlatformToIds([trimmed], list);
       if (platformIds.length === 0) unmatched.push(ref);
       else ids.push(...platformIds);
     }

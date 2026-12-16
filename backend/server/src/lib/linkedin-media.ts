@@ -54,7 +54,7 @@ export async function uploadLinkedInImage(
     throw new Error(`LinkedIn image registration: ${msg}`);
   }
 
-  const registerData = await registerRes.json();
+  const registerData = (await registerRes.json()) as Record<string, unknown>;
   
   // Parse the nested response structure from Assets API
   const value = registerData.value as {
@@ -211,7 +211,7 @@ export async function uploadLinkedInVideo(
     throw new Error(`LinkedIn video registration: ${msg}`);
   }
 
-  const registerData = await registerRes.json();
+  const registerData = (await registerRes.json()) as Record<string, unknown>;
 
   // Parse the nested response structure from Assets API
   const value = registerData.value as {

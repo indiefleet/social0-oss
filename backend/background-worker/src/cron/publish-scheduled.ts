@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, lt, lte, sql, type SQL } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, lt, lte, or, sql, type SQL } from "drizzle-orm";
 import { INTERRUPTED_PUBLISH_ERROR, type PublishPlatformJob } from "@social0/shared";
 import { db } from "../db/index.js";
 import { postPublications, posts, queuedPosts } from "../db/schema.js";
@@ -191,6 +191,20 @@ function asFailureReason(message: string): string {
   return flat.length > 500 ? `${flat.slice(0, 497)}...` : flat;
 }
 
+/**
+ * Rows no run has claimed yet: the only ones a failed dispatch may fail. A
+ * dispatch that timed out (the API's 15 s limit, the CF enqueue's) may still
+ * have reached its runner, which then claimed the row `publishing`. Failing
+ * that row would show a live upload as failed, send the failure email, and
+ * let a Retry upload it a second time.
+ */
+function stillUndispatched(): SQL | undefined {
+  return or(
+    isNull(postPublications.status),
+    eq(postPublications.status, "pending"),
+  );
+}
+
 /** Mark a post (and whatever never left) failed, with the reason attached. */
 async function failUndispatchedPost(
   postId: string,
@@ -205,9 +219,12 @@ async function failUndispatchedPost(
       .update(postPublications)
       .set({ status: "failed", lastError: message, updatedAt: new Date() })
       .where(
-        inArray(
-          postPublications.id,
-          targets.map((t) => t.publicationId),
+        and(
+          inArray(
+            postPublications.id,
+            targets.map((t) => t.publicationId),
+          ),
+          stillUndispatched(),
         ),
       );
   }
@@ -372,9 +389,12 @@ async function enqueueAllTargets(
           updatedAt: new Date(),
         })
         .where(
-          inArray(
-            postPublications.id,
-            targets.slice(dispatched).map((t) => t.publicationId),
+          and(
+            inArray(
+              postPublications.id,
+              targets.slice(dispatched).map((t) => t.publicationId),
+            ),
+            stillUndispatched(),
           ),
         );
       if (hasDispatchMark) {

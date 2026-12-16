@@ -29,6 +29,18 @@ export function formatLocalWallClock(date: Date, timezone = "default"): string {
   return timezone === "default" ? `${base}+default` : base;
 }
 
+/** An absolute instant, `YYYY-MM-DDTHH:mm:ssZ`. */
+function formatInstant(date: Date): string {
+  return date.toISOString().replace(/\.\d{3}Z$/, "Z");
+}
+
+/**
+ * "in 2 hours", "in an hour", "in 3 days": a span from now, with no clock
+ * time. ("in 2 days at 3pm" names a clock time and stays wall clock.)
+ */
+const RELATIVE_DURATION =
+  /^in\s+(?:\d+|an?|one)\s+(?:seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?)$/;
+
 function assertFuture(date: Date, input: string): void {
   if (date.getTime() <= Date.now()) {
     throw new Error(`Scheduled time must be in the future: "${input}"`);
@@ -136,8 +148,16 @@ export function parseNaturalTime(input: string, timezone = "default"): string {
     );
   }
 
+  // A duration from now is an instant, not a wall-clock time: send it as UTC.
+  // Formatted as wall clock it was read in the dashboard timezone, so on a
+  // machine in another zone "in 2 hours" landed hours early or late.
   if (trimmed === "now") {
-    return formatLocalWallClock(new Date(), timezone);
+    return formatInstant(new Date());
+  }
+  if (RELATIVE_DURATION.test(trimmed)) {
+    const date = parseWithChrono(raw, trimmed);
+    assertFuture(date, input);
+    return formatInstant(date);
   }
 
   const explicit = parseExplicitIso(raw, trimmed);

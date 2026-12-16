@@ -1,4 +1,4 @@
-import { and, eq, inArray, lte } from "drizzle-orm";
+import { and, eq, inArray, isNull, lte, or } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import {
   getServerSidePublishPlatforms,
@@ -178,6 +178,14 @@ function isPublishablePostStatus(
   );
 }
 
+/** Rows no run has claimed yet: the only ones a failed dispatch may fail. */
+function stillUndispatched() {
+  return or(
+    isNull(postPublications.status),
+    eq(postPublications.status, "pending"),
+  );
+}
+
 /**
  * Put the post back where the user can act on it when the fan-out failed.
  *
@@ -244,9 +252,15 @@ async function recoverFromFanOutFailure(
       .update(postPublications)
       .set({ status: "failed", lastError: message, updatedAt: new Date() })
       .where(
-        inArray(
-          postPublications.id,
-          undispatched.map((t) => t.publicationId),
+        and(
+          inArray(
+            postPublications.id,
+            undispatched.map((t) => t.publicationId),
+          ),
+          // A dispatch that timed out may still have reached the worker, which
+          // has since claimed the row. Failing a `publishing` row would let a
+          // Retry upload it a second time; only rows nothing picked up fail.
+          stillUndispatched(),
         ),
       );
   }

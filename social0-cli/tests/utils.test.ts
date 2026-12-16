@@ -85,6 +85,42 @@ describe("aliases", () => {
     expect(ids).toEqual(["uuid-twitter", "uuid-linkedin"]);
   });
 
+  describe("with two accounts on one platform", () => {
+    const personal = { ...mockAccounts[1]!, id: "uuid-li-personal", username: "jane" };
+    const company: ConnectedAccount = {
+      ...mockAccounts[1]!,
+      id: "uuid-li-company",
+      username: "acme",
+      created_at: "2026-01-04T00:00:00Z",
+    };
+    const accounts = [mockAccounts[0]!, personal, mockAccounts[2]!, company];
+
+    it("refuses the platform name instead of picking the oldest account", () => {
+      expect(() => resolveAccountRefs(["linkedin"], accounts)).toThrow(
+        /More than one linkedin account is connected: 2 \(jane\), 4 \(acme\)/,
+      );
+      expect(() => resolvePlatformToIds(["li"], accounts)).toThrow(/More than one linkedin/);
+    });
+
+    it("still resolves each one by its number", () => {
+      expect(resolveAccountRefs(["4"], accounts)).toEqual(["uuid-li-company"]);
+    });
+
+    it("uses the active one when the plan switched the other off", () => {
+      const off = [mockAccounts[0]!, { ...personal, is_active: false }, company];
+      expect(resolveAccountRefs(["linkedin"], off)).toEqual(["uuid-li-company"]);
+    });
+  });
+
+  it("accepts account UUIDs, as /v1 and the MCP do", () => {
+    const uuid = "123e4567-e89b-42d3-a456-426614174000";
+    const accounts = [{ ...mockAccounts[0]!, id: uuid }, mockAccounts[1]!];
+    expect(resolveAccountRefs([uuid.toUpperCase()], accounts)).toEqual([uuid]);
+    expect(() =>
+      resolveAccountRefs(["00000000-0000-4000-8000-000000000000"], accounts),
+    ).toThrow(/No matching accounts/);
+  });
+
   it("formats twitter_x as twitter", () => {
     expect(formatPlatformName("twitter_x")).toBe("twitter");
   });
@@ -96,9 +132,25 @@ describe("dates", () => {
     expect(result).toMatch(/T09:00:00\+default$/);
   });
 
-  it("parses relative hours without UTC shifting", () => {
-    const result = parseNaturalTime("in 2 hours");
-    expect(result).toMatch(/T\d{2}:\d{2}:\d{2}\+default$/);
+  it("sends a span from now as an absolute UTC instant", () => {
+    // As wall clock (+default) the server read it in the dashboard timezone,
+    // so a machine in another zone scheduled it hours early or late.
+    for (const [phrase, ms] of [
+      ["in 2 hours", 2 * 60 * 60 * 1000],
+      ["in 30 minutes", 30 * 60 * 1000],
+      ["in an hour", 60 * 60 * 1000],
+      ["in 1 week", 7 * 24 * 60 * 60 * 1000],
+    ] as const) {
+      const result = parseNaturalTime(phrase);
+      expect(result).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+      expect(Math.abs(Date.parse(result) - (Date.now() + ms))).toBeLessThan(60_000);
+    }
+  });
+
+  it("sends now as an absolute UTC instant", () => {
+    const result = parseNaturalTime("now");
+    expect(result).toMatch(/Z$/);
+    expect(Math.abs(Date.parse(result) - Date.now())).toBeLessThan(60_000);
   });
 
   it("parses in N days at time", () => {
@@ -127,7 +179,6 @@ describe("dates", () => {
   it("parses noon, next week, and in N weeks", () => {
     expect(parseNaturalTime("tomorrow noon")).toMatch(/T12:00:00\+default$/);
     expect(parseNaturalTime("next week 9am")).toMatch(/T09:00:00\+default$/);
-    expect(parseNaturalTime("in 1 week")).toMatch(/T\d{2}:\d{2}:\d{2}\+default$/);
   });
 
   it("parses ISO including date-only and preserves Z", () => {

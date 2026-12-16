@@ -76,23 +76,38 @@ function redisConfigured(): boolean {
   return true;
 }
 
+/**
+ * How long one Upstash call may take. The slot is an optimisation: a call that
+ * hangs must fail like any other Redis error, so the job publishes without a
+ * slot instead of waiting on Redis until the isolate is killed and the message
+ * is redelivered (and, after max_retries, dead-lettered unpublished).
+ */
+export const REDIS_COMMAND_TIMEOUT_MS = 5_000;
+
 async function redisCommand(args: (string | number)[]): Promise<unknown> {
   const url = process.env.UPSTASH_REDIS_REST_URL!;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN!;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(args),
-  });
-  if (!res.ok) {
-    throw new Error(`Upstash ${res.status}`);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REDIS_COMMAND_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(args),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`Upstash ${res.status}`);
+    }
+    const data = (await res.json()) as { result?: unknown; error?: string };
+    if (data.error) throw new Error(`Upstash: ${data.error}`);
+    return data.result;
+  } finally {
+    clearTimeout(timer);
   }
-  const data = (await res.json()) as { result?: unknown; error?: string };
-  if (data.error) throw new Error(`Upstash: ${data.error}`);
-  return data.result;
 }
 
 export type PublishSlot = {

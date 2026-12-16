@@ -1,5 +1,11 @@
 /** Secrets / vars — set via `wrangler secret put` or `.dev.vars`. */
 interface Env {
+  /** HMAC shared with the API's CF_PUBLISH_HMAC_SECRET (required). */
+  PUBLISH_HMAC_SECRET: string;
+  /** Same 64-hex key as the API's ENCRYPTION_KEY (required). */
+  ENCRYPTION_KEY: string;
+  /** SPA origin, e.g. https://social0.app (required). */
+  APP_URL: string;
   /** Old ENCRYPTION_KEY values still accepted for decryption while rotating (comma-separated). */
   ENCRYPTION_KEYS_PREVIOUS?: string;
   /** loadServerEnv() stubs — not used on the publish path */
