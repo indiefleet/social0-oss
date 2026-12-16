@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:23:53.508Z",
+  "generatedAt": "2026-12-16T06:11:34.155Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -68,6 +68,22 @@
           "answer": "No. MCP, the REST API and the CLI are on every plan, including Free, with the same posting limits as the dashboard."
         }
       ]
+    },
+    "/claude-code": {
+      "title": "Post to Social Media from Claude Code: MCP & CLI Setup | Social0",
+      "description": "Add Social0 to Claude Code with one claude mcp add command, or use the CLI. Schedule posts to X, LinkedIn, Threads and 6 more from your terminal. Free plan."
+    },
+    "/cursor": {
+      "title": "Social Media MCP for Cursor: Setup & Example Prompts | Social0",
+      "description": "Add the Social0 MCP server to Cursor with a small mcp.json, sign in with OAuth and post to X, LinkedIn and 7 more networks. Free plan includes MCP."
+    },
+    "/chatgpt": {
+      "title": "Schedule Social Media Posts from ChatGPT with MCP | Social0",
+      "description": "Connect ChatGPT to Social0 with one MCP URL and OAuth, then schedule and publish to X, LinkedIn, Instagram, TikTok and 5 more from chat. Free plan, no API key."
+    },
+    "/codex": {
+      "title": "Post to Social Media from OpenAI Codex CLI: MCP Setup | Social0",
+      "description": "Add Social0 to the OpenAI Codex CLI with codex mcp add, log in with OAuth and schedule posts to X, LinkedIn, Threads and 6 more from your terminal. Free plan."
     },
     "/features": {
       "title": "Social0 — Platform features",
@@ -370,6 +386,10 @@
       "title": "Planoly Alternatives: 15 Accounts for $29, API + MCP | Social0",
       "description": "Planoly is $14/mo for 1 social set and adds $8-10 per extra set. Social0: free plan, 15 accounts for $29/mo, unlimited posts, API, MCP and CLI on every plan."
     },
+    "upload-post": {
+      "title": "Upload-Post Alternative: Free API, MCP and CLI | Social0",
+      "description": "Upload-Post's free plan has 2 profiles and 10 uploads a month, no TikTok. Social0's free plan has 3 accounts with the API, MCP and CLI included."
+    },
     "agorapulse": {
       "title": "Agorapulse Alternative - Social0 | Multi-Platform Scheduler",
       "description": "Looking for a Agorapulse alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
@@ -621,10 +641,6 @@
       "title": "Unbox Social Alternative - Social0 | Multi-Platform Scheduler",
       "description": "Looking for a Unbox Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
-    },
-    "upload-post": {
-      "title": "Upload-Post Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Upload-Post alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
     }
   },
   "tools": {

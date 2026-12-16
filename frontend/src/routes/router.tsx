@@ -1,3 +1,4 @@
+import { AGENT_SETUPS } from "@/lib/content/agent-setups";
 import { lazy, Suspense, type ReactNode } from "react";
 import {
   createBrowserRouter,
@@ -200,6 +201,7 @@ const HomeMarketingPage = lazy(() =>
   })),
 );
 const McpPage = lazy(() => import("@/features/marketing/pages/McpPage"));
+const AgentSetupPage = lazy(() => import("@/features/marketing/pages/AgentSetupPage"));
 const FreeToolsIndexPage = lazy(() => import("@/features/marketing/pages/FreeToolsIndexPage"));
 const PostPreviewToolPage = lazy(() => import("@/features/marketing/pages/PostPreviewToolPage"));
 const LinkedInFormatterPage = lazy(() => import("@/features/marketing/pages/LinkedInFormatterPage"));
@@ -511,6 +513,17 @@ function AppRoutes() {
             </Lazy>
           }
         />
+        {AGENT_SETUPS.map((s) => (
+          <Route
+            key={s.slug}
+            path={s.slug}
+            element={
+              <Lazy>
+                <AgentSetupPage slug={s.slug} />
+              </Lazy>
+            }
+          />
+        ))}
         <Route
           path="free-tools"
           element={

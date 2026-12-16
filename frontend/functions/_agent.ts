@@ -84,7 +84,7 @@ export function pricingCrawlerHtml(opts: CrawlerOpts = {}): string {
     </tbody>
   </table>
   <p>Agency price = $59 + $1 for each account above 59 per month (x10 yearly), with no cap. Agency never blocks a connect: each account over 59 is added to the bill automatically, and disconnecting one lowers the next bill. Creator and Agency both include bulk image and video tools, auto-repost, auto-plug, webhooks and multiple workspaces; Agency adds teammates and shared workspaces.</p>
-  <p>Start free with 3 accounts and 10 posts, no card needed. Markdown: <a href="${SITE}/pricing.md">${SITE}/pricing.md</a>.</p>${faqHtml(opts.faqs)}
+  <p>Start free with 3 accounts and 10 posts, no card needed. The free plan includes the REST API, MCP server and CLI at 60 API requests per hour. Setup guides: <a href="${SITE}/claude-code">Claude Code</a>, <a href="${SITE}/codex">Codex</a>, <a href="${SITE}/cursor">Cursor</a>, <a href="${SITE}/chatgpt">ChatGPT</a>. Markdown: <a href="${SITE}/pricing.md">${SITE}/pricing.md</a>.</p>${faqHtml(opts.faqs)}
 </article>`;
 }
 
@@ -264,6 +264,17 @@ export function mcpCrawlerHtml(opts: CrawlerOpts = {}): string {
   <h1>The social media MCP server for Claude, ChatGPT and any MCP or CLI agent</h1>
   ${updatedLine(opts.updated)}
   <p>Social0's official Model Context Protocol server lets AI assistants schedule and publish social media posts. Add <code>https://mcp.social0.app/mcp</code> in ChatGPT, Claude or Cursor, sign in with Social0 (OAuth, no API key), and post to X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest from chat.</p>
+  <table>
+    <caption>Free plan, no credit card</caption>
+    <tbody>
+      <tr><th scope="row">MCP server, REST API and CLI</th><td>Included</td></tr>
+      <tr><th scope="row">Connected accounts</th><td>3</td></tr>
+      <tr><th scope="row">Posts</th><td>10 lifetime posts</td></tr>
+      <tr><th scope="row">API requests</th><td>60 per hour</td></tr>
+      <tr><th scope="row">Paid plans</th><td>Creator $29/mo (15 accounts), Agency $59/mo (59 accounts)</td></tr>
+    </tbody>
+  </table>
+  <p>Step-by-step setup: <a href="${SITE}/claude-code">Claude Code</a> · <a href="${SITE}/codex">Codex</a> · <a href="${SITE}/cursor">Cursor</a> · <a href="${SITE}/chatgpt">ChatGPT</a>.</p>
   <h2>How to schedule social media posts with MCP</h2>
   <p>${MCP_SCHEDULE_ANSWER}</p>
   <ol>

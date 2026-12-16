@@ -228,6 +228,7 @@ const alternativeMeta = [
     .map(buildCatalogMeta),
 ];
 const toolMeta = extractMetaEntries("tools.ts");
+const agentSetupMeta = extractMetaEntries("agent-setups.ts");
 const freeToolMeta = extractMetaEntries("free-tools.ts");
 const standaloneToolMeta = extractMetaEntries("free-tools-standalone.ts");
 const resizerMeta = extractMetaEntries("image-resizer.ts");
@@ -320,6 +321,9 @@ const STATIC_ROUTE_META = {
       },
     ],
   },
+  ...Object.fromEntries(
+    agentSetupMeta.map((t) => [`/${t.slug}`, { title: t.title, description: t.description }]),
+  ),
   "/features": {
     title: "Social0 — Platform features",
     description:
@@ -657,6 +661,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - Pricing (Free, Creator $29/mo, Agency $59/mo + $1 per account above 59): ${base}/pricing
 - Pricing (markdown): ${base}/pricing.md
 - MCP server for AI assistants: ${base}/mcp
+${agentSetupMeta.map((t) => `- ${t.title.replace(/ \| Social0$/, "")}: ${base}/${t.slug}`).join("\n")}
 - Agent instructions: ${base}/agent.txt
 - Sign up (free, no credit card): ${base}/auth
 - Documentation: https://docs.social0.app
@@ -740,6 +745,11 @@ const entries = [
   { loc: base, changefreq: "weekly", priority: "1.0" },
   { loc: `${base}/pricing`, changefreq: "weekly", priority: "0.9" },
   { loc: `${base}/mcp`, changefreq: "weekly", priority: "0.8" },
+  ...agentSetupMeta.map((t) => ({
+    loc: `${base}/${t.slug}`,
+    changefreq: "weekly",
+    priority: "0.8",
+  })),
   { loc: `${base}/about`, changefreq: "monthly", priority: "0.6" },
   { loc: `${base}/contact`, changefreq: "monthly", priority: "0.6" },
   { loc: `${base}/developers`, changefreq: "weekly", priority: "0.8" },

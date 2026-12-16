@@ -8,6 +8,7 @@ import { BLOG_POSTS } from "../src/lib/content/blog";
 import type { BlogBlock, BlogPost } from "../src/lib/content/blog-types";
 import { FEATURES, type FeaturePage } from "../src/lib/content/features";
 import { TOOLS, type ToolPage } from "../src/lib/content/tools";
+import { AGENT_SETUPS, FREE_PLAN_FACTS, PAID_PLAN_LINE, type AgentSetup } from "../src/lib/content/agent-setups";
 import { PREVIEW_PLATFORMS, postPreviewPath, type PreviewPlatform } from "../src/lib/content/free-tools";
 import { STANDALONE_TOOLS, freeToolPath, type StandaloneTool } from "../src/lib/content/free-tools-standalone";
 import { IMAGE_RESIZER_PATH, RESIZER_PLATFORMS, resizerPath, type ResizerPlatform } from "../src/lib/content/image-resizer";
@@ -152,6 +153,32 @@ function toolPage(t: ToolPage): CrawlerPage {
       `<p><a href="${SITE}/pricing">Pricing</a>${docs} · <a href="${SITE}/tools">All tools</a></p>`,
   );
   return { html, faqs: t.faq };
+}
+
+function agentSetupPage(a: AgentSetup): CrawlerPage {
+  const blocks = a.blocks
+    .map(
+      (b) =>
+        `<h3>${esc(b.label)}</h3><pre><code>${esc(b.code)}</code></pre>${b.note ? `<p>${inline(b.note)}</p>` : ""}`,
+    )
+    .join("");
+  const prompts = a.prompts
+    .map((p) => `<li><strong>${esc(p.prompt)}</strong> ${inline(p.result)}</li>`)
+    .join("");
+  const facts = FREE_PLAN_FACTS.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  const related = a.related.map((r) => `<a href="${esc(absolute(r.href))}">${esc(r.label)}</a>`).join(" · ");
+  const html = article(
+    `<h1>${esc(a.heroHeadline)}</h1><p>${inline(a.heroSubheadline)}</p>` +
+      `<h2>Install</h2>${blocks}` +
+      `<h2>Setup in 3 steps</h2><ol>${a.steps.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>` +
+      `<h2>Example prompts and what happens</h2><ul>${prompts}</ul>` +
+      `<h2>Sign-in and security</h2><p>${inline(a.auth)}</p>` +
+      `<h2>Free plan and limits</h2><table><tbody>${facts}</tbody></table><p>${esc(PAID_PLAN_LINE)}</p>` +
+      `<ul>${a.limits.map((l) => `<li>${inline(l)}</li>`).join("")}</ul>` +
+      faqHtml(a.faq) +
+      `<p>${related} · <a href="${SITE}/mcp">MCP server</a> · <a href="https://docs.social0.app/docs/integrations/mcp">MCP docs</a> · <a href="${SITE}/pricing">Pricing</a></p>`,
+  );
+  return { html, faqs: a.faq };
 }
 
 function previewToolPage(p: PreviewPlatform): CrawlerPage {
@@ -307,6 +334,7 @@ export function buildCrawlerPages(): Record<string, CrawlerPage> {
   for (const post of BLOG_POSTS) pages[`/blog/${post.slug}`] = blogPage(post);
   for (const f of FEATURES) pages[`/features/${f.slug}`] = featurePage(f);
   for (const t of TOOLS) pages[`/tools/${t.slug}`] = toolPage(t);
+  for (const a of AGENT_SETUPS) pages[`/${a.slug}`] = agentSetupPage(a);
   for (const p of PREVIEW_PLATFORMS) pages[postPreviewPath(p.slug)] = previewToolPage(p);
   for (const t of STANDALONE_TOOLS) pages[freeToolPath(t.slug)] = standaloneToolPage(t);
   pages[IMAGE_RESIZER_PATH] = resizerHubPage();

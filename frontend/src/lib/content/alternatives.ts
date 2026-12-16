@@ -650,6 +650,54 @@ const ALL_ALTERNATIVES: AlternativePage[] = [
     ],
     relatedFeatureSlugs: ["instagram-scheduler", "multi-platform-scheduler"],
   },
+  {
+    slug: "upload-post",
+    competitorName: "Upload-Post",
+    metaTitle: "Upload-Post Alternative: Free API, MCP and CLI | Social0",
+    metaDescription:
+      "Upload-Post's free plan has 2 profiles and 10 uploads a month, no TikTok. Social0's free plan has 3 accounts with the API, MCP and CLI included.",
+    keywords: ["upload-post alternative", "upload-post alternatives", "upload-post pricing", "upload-post vs social0", "social media posting api alternative"],
+    heroHeadline: "An Upload-Post alternative with a dashboard for humans too",
+    heroSubheadline:
+      "Upload-Post is a posting API with a free tier. Social0 also has a free plan with the API, MCP server and CLI, plus a composer and calendar for the people on your team.",
+    verdict:
+      "Both have a free plan with the REST API and an MCP server. Upload-Post lists more networks (22 on paid plans); Social0 posts to 9 networks, includes TikTok on Free and adds a CLI. Stay on Upload-Post if you need Reddit or Google Business, or white-label from its $50 plan.",
+    checkedOn: "2026-12-16",
+    intro:
+      "Upload-Post's Free plan is $0 with 2 profiles, 10 uploads a month and no TikTok; Basic is $24/month ($16/month billed yearly) for 5 profiles and unlimited uploads, Professional $50 for 25 profiles with white-label, Advanced $147 for 75 and Business $438 for 225. The REST API, SDKs, n8n and Make integrations, MCP server, scheduling and analytics are on every plan (upload-post.com/pricing, checked 2026-12-16; the page shows both monthly and yearly prices, so confirm in their app). Social0's free plan has 3 accounts and 10 posts with the REST API, hosted MCP server and CLI included; Creator is $29/month for 15 accounts and Agency $59/month for 59 accounts, then $1 each. Upload-Post counts profiles and Social0 counts connected accounts, so compare them against how many brands and channels you actually run.",
+    whySwitch: [
+      "A free plan that includes TikTok, the API, MCP server and CLI",
+      "A composer and calendar for the humans on your team, not only an API",
+      "One plan covers the API, MCP server and CLI, so agents and people work from the same accounts",
+    ],
+    pickThemIf: [
+      "You need Reddit, Google Business or other networks beyond Social0's nine",
+      "You want white-label for client-facing use from the $50 Professional plan",
+      "You are building a product that posts on behalf of many end users, where profile-based tiers up to 225 fit",
+    ],
+    comparisonRows: [
+      { feature: "Free plan", social0: "3 accounts, 10 posts, TikTok included, no card", competitor: "2 profiles, 10 uploads/month, no TikTok, no card" },
+      { feature: "First paid plan", social0: "Creator $29/mo, 15 accounts", competitor: "Basic $24/mo ($16/mo yearly), 5 profiles" },
+      { feature: "REST API", social0: "Every plan", competitor: "Every plan" },
+      { feature: "MCP server", social0: "Hosted (OAuth) + npx package, every plan", competitor: "Every plan, including Free" },
+      { feature: "CLI", social0: "Yes (npm social0)", competitor: "Not stated on pricing page" },
+      { feature: "Networks", social0: "9: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Pinterest", competitor: "22 on paid plans, incl. Reddit and Google Business" },
+      { feature: "White-label", social0: "Not offered", competitor: "From Professional ($50/mo)" },
+    ],
+    faq: [
+      {
+        question: "Is there a free alternative to Upload-Post?",
+        answer:
+          "Social0 has a free plan with the REST API, MCP server and CLI: 3 connected accounts and 10 posts, no card, TikTok included. Upload-Post's free plan has 2 profiles and 10 uploads a month, without TikTok (checked 2026-12-16).",
+      },
+      {
+        question: "When is Upload-Post the better choice?",
+        answer:
+          "When you need networks Social0 does not post to, such as Reddit or Google Business, or you resell posting to many end users and want its larger profile tiers and white-label from $50 a month.",
+      },
+    ],
+    relatedFeatureSlugs: ["multi-platform-scheduler", "social-media-calendar"],
+  },
   ...CATALOG_ALTERNATIVES,
 ];
 

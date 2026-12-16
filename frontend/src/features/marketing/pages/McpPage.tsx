@@ -519,6 +519,43 @@ export default function McpPage() {
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
+          <div className="mx-auto mt-8 max-w-xl overflow-hidden rounded-2xl border border-border bg-card text-left dark:border-white/10 dark:bg-[#1A1A1A]">
+            <table className="w-full text-[14px]">
+              <caption className="border-b border-border px-4 py-2.5 text-left text-[12px] font-medium uppercase tracking-widest text-muted-foreground dark:border-white/10">
+                Free plan, no credit card
+              </caption>
+              <tbody>
+                {[
+                  ["MCP server, REST API and CLI", "Included"],
+                  ["Connected accounts", "3"],
+                  ["Posts", "10 lifetime posts"],
+                  ["API requests", "60 per hour"],
+                  ["Paid plans", "Creator $29/mo (15 accounts), Agency $59/mo (59 accounts)"],
+                ].map(([k, v]) => (
+                  <tr key={k} className="border-b border-border last:border-0 dark:border-white/10">
+                    <th scope="row" className="px-4 py-2.5 text-left font-medium text-foreground">{k}</th>
+                    <td className="px-4 py-2.5 text-muted-foreground">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-5 text-[14px] text-muted-foreground">
+            Step-by-step setup:{" "}
+            {[
+              ["/claude-code", "Claude Code"],
+              ["/codex", "Codex"],
+              ["/cursor", "Cursor"],
+              ["/chatgpt", "ChatGPT"],
+            ].map(([href, label], i) => (
+              <span key={href}>
+                {i ? " · " : ""}
+                <Link href={href} className="font-medium text-emerald-700 underline-offset-2 hover:underline dark:text-emerald-400">
+                  {label}
+                </Link>
+              </span>
+            ))}
+          </p>
           <p className="mt-6 text-[13px] text-muted-foreground">
             Listed on{" "}
             <a
