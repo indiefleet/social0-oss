@@ -13,6 +13,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PgDialect } from "drizzle-orm/pg-core";
+import { INTERRUPTED_PUBLISH_ERROR } from "@social0/shared";
 
 const {
   mockDb,
@@ -148,6 +149,8 @@ describe("thread progress", () => {
     expect(partialThreadError("boom", 2, 3)).toContain("2 of 3");
     expect(partialThreadError("boom", 0, 3)).toBe("boom");
     expect(partialThreadError("boom", 3, 3)).toBe("boom");
+    // The marker is matched by equality, so it never gets the suffix.
+    expect(partialThreadError(INTERRUPTED_PUBLISH_ERROR, 2, 3)).toBe(INTERRUPTED_PUBLISH_ERROR);
   });
 });
 
@@ -347,7 +350,7 @@ describe("X threads resume instead of reposting", () => {
     });
   });
 
-  it("still fails a longer thread whose part came back without an id", async () => {
+  it("stops a longer thread with the interrupted marker when a part came back without an id", async () => {
     const writes = wireX({
       status: "pending",
       finalContent: "part one",
@@ -359,9 +362,31 @@ describe("X threads resume instead of reposting", () => {
 
     expect(mockCreateTweet).toHaveBeenCalledTimes(1);
     expect(result.results[0]?.status).toBe("failed");
-    expect(String(writes.find((w) => w.status === "failed")?.lastError)).toContain(
-      "did not return tweet ID",
+    expect(writes.find((w) => w.status === "failed")?.lastError).toBe(
+      INTERRUPTED_PUBLISH_ERROR,
     );
+  });
+
+  it("a middle part without an id keeps the root, is not recorded, and carries the exact marker", async () => {
+    const writes = wireX({
+      status: "pending",
+      finalContent: "a --- b --- c",
+      metadata: null,
+    });
+    mockCreateTweet.mockImplementation(async () =>
+      mockCreateTweet.mock.calls.length === 2 ? { data: {} } : { data: { id: "s1" } },
+    );
+
+    await executePublish(POST_ID, USER_ID, PUB_ID);
+
+    expect(mockCreateTweet).toHaveBeenCalledTimes(2);
+    // Only part 1 is recorded: part 2's id is unknown, so nothing resumes into it.
+    expect(mockSaveProgress).toHaveBeenCalledTimes(1);
+    expect(writes.find((w) => w.status === "failed")).toMatchObject({
+      lastError: INTERRUPTED_PUBLISH_ERROR,
+      platformPostId: "s1",
+      platformPostUrl: "https://twitter.com/acme/status/s1",
+    });
   });
 
   it("a split (---) thread keeps its root too", async () => {

@@ -2,6 +2,8 @@
  * Small shared helpers used across platform publishers.
  */
 
+import { INTERRUPTED_PUBLISH_ERROR } from "@social0/shared";
+
 export const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const IDEMPOTENT_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
@@ -72,4 +74,32 @@ export async function fetchWithRetry(
     }
   }
   throw lastError;
+}
+
+/** Cap for a call that creates the post; it is also the worker's only bound (the lease heartbeat keeps renewing). */
+export const CREATE_TIMEOUT_MS = 120_000;
+
+function isTimeoutError(e: unknown): boolean {
+  if (e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError")) return true;
+  const code = networkErrorCode(e);
+  return code === "ETIMEDOUT" || code === "UND_ERR_HEADERS_TIMEOUT" || code === "UND_ERR_BODY_TIMEOUT";
+}
+
+/**
+ * fetch for a call that creates the post. A timeout is ambiguous (the platform
+ * may have made the post), so it ends as INTERRUPTED_PUBLISH_ERROR, which no
+ * automatic claim re-sends, instead of a plain transient failure a Retry would
+ * post again. Callers must pass the error message through unchanged.
+ */
+export async function fetchCreate(
+  url: string,
+  init: RequestInit,
+  timeoutMs = CREATE_TIMEOUT_MS,
+): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, signal: init.signal ?? AbortSignal.timeout(timeoutMs) });
+  } catch (e) {
+    if (isTimeoutError(e)) throw new Error(INTERRUPTED_PUBLISH_ERROR, { cause: e });
+    throw e;
+  }
 }

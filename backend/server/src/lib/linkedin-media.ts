@@ -22,6 +22,7 @@ export async function uploadLinkedInImage(
     "https://api.linkedin.com/v2/assets?action=registerUpload",
     {
       method: "POST",
+      signal: AbortSignal.timeout(30_000),
       headers: {
         "Content-Type": "application/json",
         "X-Restli-Protocol-Version": "2.0.0",
@@ -124,6 +125,7 @@ export async function uploadLinkedInImage(
       "Content-Type": contentType,
     },
     body: imageBuffer,
+    signal: AbortSignal.timeout(300_000),
   });
 
   if (!uploadRes.ok) {
@@ -179,6 +181,7 @@ export async function uploadLinkedInVideo(
     "https://api.linkedin.com/v2/assets?action=registerUpload",
     {
       method: "POST",
+      signal: AbortSignal.timeout(30_000),
       headers: {
         "Content-Type": "application/json",
         "X-Restli-Protocol-Version": "2.0.0",
@@ -252,6 +255,7 @@ export async function uploadLinkedInVideo(
         "Content-Length": totalSize.toString(),
       },
       body: videoBuffer,
+      signal: AbortSignal.timeout(300_000),
     });
 
     if (!uploadRes.ok) {
@@ -295,6 +299,7 @@ export async function uploadLinkedInVideo(
           "Content-Length": chunk.length.toString(),
         },
         body: chunk,
+        signal: AbortSignal.timeout(300_000),
       });
 
       if (!chunkRes.ok) {

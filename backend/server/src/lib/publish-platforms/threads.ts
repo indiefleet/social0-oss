@@ -6,7 +6,7 @@ import { publishLog } from "@/lib/publish-log";
 
 import { truncate } from "@/lib/publish-validation";
 import type { Post, Pub, PublishPlatformResult, ThreadPart } from "./types";
-import { sleep } from "./helpers";
+import { fetchCreate, sleep } from "./helpers";
 import { getMediaWithUrls, getOrderedMediaWithUrls } from "./media";
 import { getThreadParts } from "./thread-parts";
 import {
@@ -63,15 +63,20 @@ function threadsFail(
   return { status: "failed", lastError, error };
 }
 
+/** `publishesPost`: only threads_publish makes the post, so only its timeout is "interrupted". */
 async function postThreadsForm(
   url: string,
   body: Record<string, string | boolean | undefined>,
+  publishesPost = false,
 ): Promise<{ ok: boolean; status: number; data: unknown }> {
-  const res = await fetch(url, {
+  const init = {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: threadsFormBody(body),
-  });
+  };
+  const res = publishesPost
+    ? await fetchCreate(url, init)
+    : await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
   const data = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, data };
 }
@@ -118,9 +123,15 @@ async function pollThreadsContainer(opts: {
   const params = new URLSearchParams({ access_token: accessToken });
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     await sleep(delayMs);
-    const statusRes = await fetch(
-      `https://graph.threads.net/v1.0/${encodeURIComponent(containerId)}?fields=status,error_message&${params}`,
-    );
+    let statusRes: Response;
+    try {
+      statusRes = await fetch(
+        `https://graph.threads.net/v1.0/${encodeURIComponent(containerId)}?fields=status,error_message&${params}`,
+        { signal: AbortSignal.timeout(15_000) },
+      );
+    } catch {
+      continue; // one dropped status read shouldn't fail the publish
+    }
     if (!statusRes.ok) {
       publishLog.warn(
         `[Threads] ${label} status check failed (attempt ${attempt + 1}/${maxAttempts}): HTTP ${statusRes.status}`,
@@ -175,6 +186,7 @@ async function fetchThreadsPermalink(
     });
     const res = await fetch(
       `https://graph.threads.net/v1.0/${encodeURIComponent(threadId)}?${params}`,
+      { signal: AbortSignal.timeout(15_000) },
     );
     if (!res.ok) return fallbackProfileUrl;
     const data = (await res.json().catch(() => ({}))) as {
@@ -395,6 +407,7 @@ async function publishThreadsParts(
     const publish = await postThreadsForm(
       `https://graph.threads.net/v1.0/${threadsUserId}/threads_publish?${threadParams}`,
       { creation_id: containerId },
+      true,
     );
     const publishedId = parseThreadsPublishId(publish.data);
     if (!publish.ok || !publishedId) {
@@ -629,6 +642,7 @@ export async function publishToThreads(
   const publishRes = await postThreadsForm(
     `https://graph.threads.net/v1.0/${threadsUserId}/threads_publish?${threadParams}`,
     { creation_id: creationId },
+    true,
   );
   if (!publishRes.ok) {
     return threadsFail(

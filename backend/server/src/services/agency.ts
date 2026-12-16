@@ -152,7 +152,7 @@ function reportScope(ctx: { resourceUserId: string; workspaceId: string | null }
 
 /** The workspace's live report link, created on first ask. */
 export async function getReportShareLink(): Promise<{ ok: true; token: string } | Fail> {
-  const ws = await agencySession("view_analytics");
+  const ws = await agencySession("manage_workspace_settings");
   if (!ws.ok) return ws;
   const [existing] = await db
     .select({ token: clientReportLinks.token })
@@ -170,7 +170,7 @@ export async function getReportShareLink(): Promise<{ ok: true; token: string } 
 }
 
 export async function revokeReportShareLink(): Promise<{ ok: true } | Fail> {
-  const ws = await agencySession("view_analytics");
+  const ws = await agencySession("manage_workspace_settings");
   if (!ws.ok) return ws;
   await db
     .update(clientReportLinks)

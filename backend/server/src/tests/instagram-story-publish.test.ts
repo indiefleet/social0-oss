@@ -20,7 +20,10 @@ vi.mock("@/lib/platform-view-url", () => ({
 vi.mock("../lib/publish-platforms/media.js", () => ({
   getOrderedMediaWithUrls: vi.fn(async () => h.media),
 }));
-vi.mock("../lib/publish-platforms/helpers.js", () => ({ sleep: vi.fn(async () => {}) }));
+vi.mock("../lib/publish-platforms/helpers.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/publish-platforms/helpers.js")>()),
+  sleep: vi.fn(async () => {}),
+}));
 
 const { publishToInstagram, isInstagramStory } = await import(
   "../lib/publish-platforms/instagram.js"

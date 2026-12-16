@@ -72,7 +72,7 @@ export async function updateQueueSlot(
     const effHour = updates.hour ?? current.hour;
     const effMinute = updates.minute ?? current.minute;
     const duplicate = await db
-      .select({ id: queueSlots.id })
+      .select({ id: queueSlots.id, isActive: queueSlots.isActive })
       .from(queueSlots)
       .where(
         and(
@@ -83,7 +83,11 @@ export async function updateQueueSlot(
         ),
       )
       .limit(1);
-    if (duplicate.length > 0) {
+    // A soft-deleted slot at that time only holds the unique (user, hour,
+    // minute) index; drop it so this slot can take the time.
+    if (duplicate[0] && !duplicate[0].isActive) {
+      await db.delete(queueSlots).where(eq(queueSlots.id, duplicate[0].id));
+    } else if (duplicate.length > 0) {
       return RouteResponse.json(
         { error: "A queue slot at this time already exists" },
         { status: 409 },

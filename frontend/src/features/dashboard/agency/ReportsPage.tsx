@@ -82,7 +82,8 @@ export function ReportsPage() {
   });
   const revoke = useMutation({
     mutationFn: revokeReportShareLink,
-    onSuccess: () => {
+    onSuccess: (res) => {
+      if (!res.ok) return toast.error(res.error);
       toast.success("Link turned off");
       void qc.invalidateQueries({ queryKey: ["agency-report"] });
     },

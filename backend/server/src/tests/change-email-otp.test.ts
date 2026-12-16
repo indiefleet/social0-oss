@@ -140,6 +140,7 @@ describe("change-email OTP verification", () => {
     vi.clearAllMocks();
     mocks.getSession.mockResolvedValue({
       user: { id: USER_ID, email: "old@example.com" },
+      session: { createdAt: new Date() },
     });
     mocks.enforceRateLimit.mockResolvedValue({ allowed: true });
     mocks.sendEmail.mockResolvedValue({});
@@ -160,6 +161,17 @@ describe("change-email OTP verification", () => {
     expect(results.every((r) => r.status === 400)).toBe(true);
     expect(mocks.userUpdate).not.toHaveBeenCalled();
     expect(store.rows.get("v1")?.value).toBe(`${CODE}:1:${USER_ID}`);
+  });
+
+  it("refuses a session older than 15 minutes", async () => {
+    mocks.getSession.mockResolvedValue({
+      user: { id: USER_ID, email: "old@example.com" },
+      session: { createdAt: new Date(Date.now() - 16 * 60 * 1000) },
+    });
+    const res = await submit(CODE);
+    expect(res.status).toBe(403);
+    expect(res.body.error).toMatch(/Sign in again/);
+    expect(mocks.userUpdate).not.toHaveBeenCalled();
   });
 
   it("burns the code after five wrong guesses, even if the sixth is right", async () => {

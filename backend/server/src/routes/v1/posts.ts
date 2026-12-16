@@ -286,7 +286,7 @@ export async function registerPostsRoutes(app: FastifyInstance) {
     if (!body.success) {
       return reply
         .status(400)
-        .send(apiError("validation_error", "scheduledAt is required (ISO datetime)."));
+        .send(apiError("validation_error", "scheduledAt is required.", { issues: body.error.flatten() }));
     }
     const at = await resolveScheduledAt(
       userId,
@@ -310,7 +310,9 @@ export async function registerPostsRoutes(app: FastifyInstance) {
       if (!body.success) {
         return {
           status: 400,
-          body: apiError("validation_error", "Invalid request body."),
+          body: apiError("validation_error", "Invalid request body.", {
+            issues: body.error.flatten(),
+          }),
         };
       }
       const result = await v1CreateAndPublish(app, v1Scope(request), body.data, {
@@ -451,7 +453,10 @@ async function createAndSchedule(request: FastifyRequest): Promise<IdempotentRes
     }))
     .safeParse(request.body);
   if (!body.success) {
-    return { status: 400, body: apiError("validation_error", "Invalid request body.") };
+    return {
+      status: 400,
+      body: apiError("validation_error", "Invalid request body.", { issues: body.error.flatten() }),
+    };
   }
   const at = await resolveScheduledAt(
     userId,

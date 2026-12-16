@@ -6,6 +6,7 @@ import { publishLog } from "@/lib/publish-log";
 
 import { truncate } from "@/lib/publish-validation";
 import type { Post, Pub, PublishPlatformResult } from "./types";
+import { fetchCreate } from "./helpers";
 import {
   bufferedMediaTooLargeError,
   fetchMediaBytes,
@@ -36,6 +37,7 @@ async function uploadPinterestVideo(
 
   const registerRes = await fetch(`${PINTEREST_API_BASE}/media`, {
     method: "POST",
+    signal: AbortSignal.timeout(30_000),
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`,
@@ -219,7 +221,7 @@ export async function publishToPinterest(
     pinPayload.destination_link = link;
   }
   publishLog.info("[Pinterest] pinPayload:", JSON.stringify(pinPayload, null, 2));
-  const res = await fetch(`${PINTEREST_API_BASE}/pins`, {
+  const res = await fetchCreate(`${PINTEREST_API_BASE}/pins`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

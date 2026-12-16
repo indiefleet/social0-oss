@@ -22,6 +22,7 @@ import { eq, sql, type SQL } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { posts } from "../../db/schema.js";
 import { publishLog } from "../publish-log.js";
+import { INTERRUPTED_PUBLISH_ERROR } from "@social0/shared";
 
 export const THREAD_PROGRESS_KEY = "_threadProgress";
 
@@ -142,6 +143,7 @@ export function partialThreadError(
   posted: number,
   total: number,
 ): string {
-  if (posted <= 0 || posted >= total) return error;
+  // The exact marker is matched by equality: a suffix would turn it into a plain failure.
+  if (posted <= 0 || posted >= total || error === INTERRUPTED_PUBLISH_ERROR) return error;
   return `${error} (${posted} of ${total} thread parts are live; Retry continues from part ${posted + 1}.)`;
 }

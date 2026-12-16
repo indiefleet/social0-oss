@@ -15,6 +15,7 @@ import {
   uploadLinkedInVideo,
 } from "../lib/linkedin-media.js";
 import { publishToPlatform } from "../lib/publish-platforms/index.js";
+import { fetchCreate } from "../lib/publish-platforms/helpers.js";
 import { instagramCollaborators, isInstagramStory } from "../lib/publish-platforms/instagram.js";
 import type { PlatformPublishOptions } from "../lib/publish-platforms/types.js";
 import {
@@ -925,7 +926,7 @@ export async function executePublish(
         },
       };
 
-      const linkedInRes = await fetch("https://api.linkedin.com/v2/ugcPosts", {
+      const linkedInRes = await fetchCreate("https://api.linkedin.com/v2/ugcPosts", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -951,19 +952,27 @@ export async function executePublish(
         : null;
 
       // Live on LinkedIn now: retry the write rather than let a DB blip read as failed.
-      await retryDbWrite(() =>
-        db
-          .update(postPublications)
-          .set({
-            status: "published",
-            publishedAt: new Date(),
-            platformPostId: postUrn ?? null,
-            platformPostUrl,
-            lastError: null,
-            updatedAt: new Date(),
-          })
-          .where(eq(postPublications.id, pub.publicationId)),
-      );
+      try {
+        await retryDbWrite(() =>
+          db
+            .update(postPublications)
+            .set({
+              status: "published",
+              publishedAt: new Date(),
+              platformPostId: postUrn ?? null,
+              platformPostUrl,
+              lastError: null,
+              updatedAt: new Date(),
+            })
+            .where(eq(postPublications.id, pub.publicationId)),
+        );
+      } catch (e) {
+        // Same rule as the generic path: the post is live, so never end as a
+        // retryable "failed". The row stays "publishing" for the stuck sweep,
+        // which flags it INTERRUPTED_PUBLISH_ERROR instead of a blind Retry.
+        publishLog.error("[executePublish] LinkedIn result write failed after retries:", e);
+        return;
+      }
 
       results.push({
         platform: pub.platform,
@@ -1288,7 +1297,9 @@ export async function executePublish(
               // below: failing it would make Retry post it a second time. A
               // thread cannot reply to a part without its id.
               if (parts.length === 1) break;
-              throw new Error("Twitter did not return tweet ID");
+              // Part i is live but unrecorded: Retry would resume at part i
+              // and post it again, so stop with the interrupted marker.
+              throw new Error(INTERRUPTED_PUBLISH_ERROR);
             }
             if (isFirst) firstTweetId = id;
             previousTweetId = id;
@@ -1463,7 +1474,9 @@ export async function executePublish(
             // A lone tweet is live even without an id in the response (it
             // was always recorded published); a thread cannot go on.
             if (parts.length === 1) break;
-            throw new Error("Twitter did not return tweet ID");
+            // Part i is live but unrecorded: Retry would resume at part i and
+            // post it again, so stop with the interrupted marker.
+            throw new Error(INTERRUPTED_PUBLISH_ERROR);
           }
           if (isFirst) firstTweetId = id;
           previousTweetId = id;

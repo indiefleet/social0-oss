@@ -142,7 +142,7 @@ export type { PostSummary };
 
 export async function bulkDeletePosts(
   ids: string[],
-): Promise<{ deleted: number; failed: { id: string; error: string }[] }> {
+): Promise<{ deleted: string[]; failed: { id: string; error: string }[] }> {
   return apiClient.post("/posts/bulk-delete", { ids });
 }
 

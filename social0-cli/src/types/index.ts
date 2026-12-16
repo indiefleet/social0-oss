@@ -372,6 +372,8 @@ export interface InboxDmThread {
   conversation_id: string;
   conversation: InboxConversation;
   messages: InboxDmMessage[];
+  next_cursor?: string | null;
+  has_more?: boolean;
   fetched_at: string;
 }
 

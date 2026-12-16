@@ -33,6 +33,7 @@ import {
   youtubeTokenExpiresAt,
 } from "../lib/youtube-token.js";
 import { mirrorProfileImageToR2, resolveProfileImageUrl } from "../lib/mirror-profile-image.js";
+import { fetchWithTimeout } from "../lib/fetch-with-timeout.js";
 import { grantedScopesForConnect } from "../lib/oauth-granted-scopes.js";
 import {
   instagramMeIdentityIds,
@@ -227,7 +228,7 @@ export async function platformCallback(
             { key: accessToken, secret: accessSecret },
           ),
         );
-        const response = await fetch(verifyUrl, {
+        const response = await fetchWithTimeout(verifyUrl, {
           headers: authHeader as unknown as Record<string, string>,
         });
         const data = await response.json().catch(() => ({}));
@@ -543,7 +544,7 @@ export async function platformCallback(
       });
 
       try {
-        tokenResponse = await fetch(tokenUrl, {
+        tokenResponse = await fetchWithTimeout(tokenUrl, {
           method: "POST",
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
@@ -625,7 +626,7 @@ export async function platformCallback(
         exchangeUrl.searchParams.set("grant_type", "th_exchange_token");
         exchangeUrl.searchParams.set("client_secret", clientSecret);
         exchangeUrl.searchParams.set("access_token", tokens.access_token);
-        const exchangeRes = await fetch(exchangeUrl.toString());
+        const exchangeRes = await fetchWithTimeout(exchangeUrl.toString());
         if (exchangeRes.ok) {
           const longLived = (await exchangeRes.json()) as {
             access_token?: string;
@@ -646,7 +647,7 @@ export async function platformCallback(
         exchangeUrl.searchParams.set("client_secret", clientSecret);
         exchangeUrl.searchParams.set("access_token", tokens.access_token);
 
-        const exchangeRes = await fetch(exchangeUrl.toString());
+        const exchangeRes = await fetchWithTimeout(exchangeUrl.toString());
         if (exchangeRes.ok) {
           const longLived = await exchangeRes.json();
           if (longLived.access_token) {
@@ -676,7 +677,7 @@ export async function platformCallback(
         code_verifier: codeVerifier, // Required for PKCE
       });
 
-      tokenResponse = await fetch(tokenUrl, {
+      tokenResponse = await fetchWithTimeout(tokenUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -713,7 +714,7 @@ export async function platformCallback(
       const basicAuth = Buffer.from(`${clientId}:${clientSecret}`).toString(
         "base64",
       );
-      tokenResponse = await fetch("https://api.pinterest.com/v5/oauth/token", {
+      tokenResponse = await fetchWithTimeout("https://api.pinterest.com/v5/oauth/token", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -734,7 +735,7 @@ export async function platformCallback(
       tokens = await tokenResponse.json();
     } else {
       // Standard OAuth 2.0 flow (LinkedIn, YouTube, etc.)
-      tokenResponse = await fetch(tokenUrl, {
+      tokenResponse = await fetchWithTimeout(tokenUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -863,7 +864,7 @@ export async function platformCallback(
 
     // Facebook: cache pages and redirect to single-page picker (do not save to DB yet)
     if (platform === "facebook") {
-      const pagesRes = await fetch(
+      const pagesRes = await fetchWithTimeout(
         "https://graph.facebook.com/v21.0/me/accounts?fields=id,name,access_token,picture.type(large){url,is_silhouette}",
         {
           headers: {
@@ -907,7 +908,7 @@ export async function platformCallback(
           profileImageUrl = fromList;
         } else {
           try {
-            const pageRes = await fetch(
+            const pageRes = await fetchWithTimeout(
               `https://graph.facebook.com/v21.0/${page.id}?fields=id,name,picture`,
               { headers: { Authorization: `Bearer ${page.access_token}` } },
             );
@@ -1052,7 +1053,7 @@ export async function platformCallback(
     // LinkedIn: if user has company pages, redirect to select modal instead of connecting immediately
     if (platform === "linkedin") {
       try {
-        const orgResponse = await fetch(
+        const orgResponse = await fetchWithTimeout(
           "https://api.linkedin.com/v2/organizationAcls?q=roleAssignee&role=ADMINISTRATOR&state=APPROVED",
           {
             headers: {
@@ -1074,7 +1075,7 @@ export async function platformCallback(
               if (!orgUrn || typeof orgUrn !== "string") return null;
               const orgId = orgUrn.split(":").pop();
               if (!orgId) return null;
-              const detailRes = await fetch(
+              const detailRes = await fetchWithTimeout(
                 `https://api.linkedin.com/v2/organizations/${orgId}?fields=id,localizedName,logoV2`,
                 {
                   headers: {
@@ -1438,7 +1439,7 @@ async function fetchPlatformUserInfo(
   switch (platform) {
     case "linkedin": {
       try {
-        const response = await fetch("https://api.linkedin.com/v2/userinfo", {
+        const response = await fetchWithTimeout("https://api.linkedin.com/v2/userinfo", {
           headers: { Authorization: `Bearer ${accessToken}` },
         });
         const data = await response.json().catch(() => ({}));
@@ -1448,7 +1449,7 @@ async function fetchPlatformUserInfo(
         }
         let profileImageUrl: string | null = null;
         try {
-          const profileRes = await fetch(
+          const profileRes = await fetchWithTimeout(
             "https://api.linkedin.com/v2/me?projection=(id,localizedFirstName,localizedLastName,profilePicture(displayImage~:playableStreams))",
             { headers: { Authorization: `Bearer ${accessToken}` } },
           );
@@ -1494,14 +1495,14 @@ async function fetchPlatformUserInfo(
     case "instagram": {
       try {
         // Prefer user_id (IG professional account id) per current Meta docs.
-        const response = await fetch(
+        const response = await fetchWithTimeout(
           `https://graph.instagram.com/me?fields=user_id,id,username,profile_picture_url&access_token=${encodeURIComponent(accessToken)}`,
         );
         if (!response.ok) {
           const errorText = await response.text();
           console.error("Instagram Graph API userinfo error:", errorText);
           // Fallback without profile_picture_url if that field is unavailable
-          const fallbackRes = await fetch(
+          const fallbackRes = await fetchWithTimeout(
             `https://graph.instagram.com/me?fields=user_id,id,username,account_type&access_token=${encodeURIComponent(accessToken)}`,
           );
           if (fallbackRes.ok) {
@@ -1545,7 +1546,7 @@ async function fetchPlatformUserInfo(
     case "youtube": {
       const headers = { Authorization: `Bearer ${accessToken}` };
       try {
-        const channelResponse = await fetch(
+        const channelResponse = await fetchWithTimeout(
           "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
           { headers },
         );
@@ -1567,7 +1568,7 @@ async function fetchPlatformUserInfo(
             };
           }
         }
-        const userResponse = await fetch(
+        const userResponse = await fetchWithTimeout(
           "https://www.googleapis.com/oauth2/v3/userinfo",
           { headers },
         );
@@ -1598,7 +1599,7 @@ async function fetchPlatformUserInfo(
 
     case "twitter_x": {
       try {
-        const response = await fetch(
+        const response = await fetchWithTimeout(
           "https://api.twitter.com/2/users/me?user.fields=username,name,profile_image_url",
           {
             headers: {
@@ -1637,7 +1638,7 @@ async function fetchPlatformUserInfo(
     }
 
     case "threads": {
-      const response = await fetch(
+      const response = await fetchWithTimeout(
         `https://graph.threads.net/me?fields=id,username,threads_profile_picture_url&access_token=${accessToken}`,
       );
       if (!response.ok) {
@@ -1663,7 +1664,7 @@ async function fetchPlatformUserInfo(
 
     case "pinterest": {
       try {
-        const response = await fetch(
+        const response = await fetchWithTimeout(
           "https://api.pinterest.com/v5/user_account",
           {
             headers: { Authorization: `Bearer ${accessToken}` },

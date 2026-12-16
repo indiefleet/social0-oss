@@ -376,6 +376,7 @@ program
   .option("-m, --media <id>", "Media upload ID to attach")
   .option("--unlike", "With `like`: remove the like instead")
   .option("--peer <id>", "DM peer id (only needed when the platform omits it)")
+  .option("--cursor <cursor>", "With `dm`: page older messages using next_cursor")
   .action(async (action, id, opts, cmd) => {
     await inboxCommand(action, id, { ...globalOpts(cmd), ...opts });
   });

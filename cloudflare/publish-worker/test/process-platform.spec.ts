@@ -99,3 +99,55 @@ describe("processPlatformJob and the publication claim", () => {
     expect(mockFinalize).toHaveBeenCalledWith(JOB.postId, JOB.userId);
   });
 });
+
+describe("processPlatformJob and a 429 requeue", () => {
+  const retryResult = {
+    success: false,
+    error: "HTTP 429 Too Many Requests",
+    results: [
+      {
+        platform: "youtube",
+        connectedAccountId: JOB.connectedAccountId,
+        status: "failed",
+        error: "HTTP 429 Too Many Requests",
+      },
+    ],
+  };
+
+  /** Records each statement; `rows` is what the row requeue's `returning` yields. */
+  function fakeSql(rows: unknown[]) {
+    const statements: string[] = [];
+    const sql = (async (strings: TemplateStringsArray) => {
+      const text = strings.join("?");
+      statements.push(text);
+      return text.includes("post_publications") ? rows : [];
+    }) as unknown as import("../src/db").Sql;
+    return { sql, statements };
+  }
+
+  it("puts the failed post back to publishing together with the row", async () => {
+    mockExecute.mockResolvedValue(retryResult);
+    const { sql, statements } = fakeSql([{ id: JOB.publicationId }]);
+
+    await expect(processPlatformJob({ ...JOB, trackingId: undefined }, ENV, 1, sql)).rejects.toMatchObject({
+      name: "PublishRetryLaterError",
+    });
+
+    expect(statements).toHaveLength(2);
+    expect(statements[0]).toContain("update post_publications set status = 'pending'");
+    expect(statements[1]).toContain("update posts set status = 'publishing'");
+    expect(statements[1]).toContain("status = 'failed'");
+    expect(mockFinalize).not.toHaveBeenCalled();
+  });
+
+  it("leaves the post alone when the row was no longer failed", async () => {
+    mockExecute.mockResolvedValue(retryResult);
+    const { sql, statements } = fakeSql([]);
+
+    await expect(processPlatformJob({ ...JOB, trackingId: undefined }, ENV, 1, sql)).rejects.toMatchObject({
+      name: "PublishRetryLaterError",
+    });
+
+    expect(statements).toHaveLength(1);
+  });
+});

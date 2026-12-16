@@ -186,8 +186,13 @@ function replay(record: IdempotencyRecord, target: IdempotencyTarget): Idempoten
  * Run `handler` at most once per (user, scope, key). A retry with the same
  * body gets the stored response, one with a different body gets 422
  * `idempotency_key_reused`, and a concurrent duplicate gets 409
- * `idempotency_conflict`. 5xx
- * results and thrown errors are not stored, so the client may retry them.
+ * `idempotency_conflict`. 4xx and 5xx results and thrown errors are not
+ * stored, so the client may retry them: every 4xx the callers return (validation,
+ * quota, not publishable, already publishing, reconnect needed, not found)
+ * changed nothing, and replaying it would keep answering the old error after the
+ * user fixed the cause. A handler whose error answer did write something must
+ * not return 4xx. Double publish is stopped by the post-status claim
+ * (`PostClaimLostError`), not by this record.
  */
 export async function runIdempotent(
   target: IdempotencyTarget,
@@ -222,7 +227,7 @@ export async function runIdempotent(
     throw err;
   }
 
-  if (result.status >= 500) {
+  if (result.status >= 400) {
     await releaseIdempotencySlot(target);
     return result;
   }

@@ -20,6 +20,13 @@ const MAX_EMAIL_LENGTH = 254;
 /** Deliberately loose: one @, no whitespace, a dot in the domain. */
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
+/** Changing the email takes over the account, so the session must be recent. */
+const FRESH_SESSION_MS = 15 * 60 * 1000;
+export const STALE_SESSION_ERROR = "Sign in again to change your email.";
+export function isFreshSession(createdAt: Date | string | number): boolean {
+  return Date.now() - new Date(createdAt).getTime() <= FRESH_SESSION_MS;
+}
+
 function isPlausibleEmail(value: string): boolean {
   return value.length <= MAX_EMAIL_LENGTH && EMAIL_SHAPE.test(value);
 }
@@ -40,6 +47,9 @@ export async function sendChangeEmailOtp(request: Request) {
   });
   if (!session) {
     return RouteResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isFreshSession(session.session.createdAt)) {
+    return RouteResponse.json({ error: STALE_SESSION_ERROR }, { status: 403 });
   }
 
   const ip = clientIp(request);

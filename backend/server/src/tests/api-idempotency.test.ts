@@ -208,6 +208,19 @@ describe("api idempotency", () => {
     expect(ok).toHaveBeenCalledTimes(1);
   });
 
+  it("does not store a 4xx that changed nothing, so the retry runs fresh", async () => {
+    const rejected = vi.fn(async () => ({ status: 400, body: { error: "quota" } }));
+    expect((await runIdempotent(target, rejected)).status).toBe(400);
+    expect([...store.keys()].some((k) => k.startsWith("api:idemp:"))).toBe(false);
+
+    const fixed = vi.fn(async () => ({ status: 202, body: { tracking_id: "t4" } }));
+    expect((await runIdempotent(target, fixed)).status).toBe(202);
+    expect(fixed).toHaveBeenCalledTimes(1);
+    // The 2xx is stored and replayed.
+    expect((await runIdempotent(target, rejected)).status).toBe(202);
+    expect(rejected).toHaveBeenCalledTimes(1);
+  });
+
   it("parses both string and object records and rejects malformed ones", () => {
     const rec = { statusCode: 202, body: "{}" };
     expect(parseIdempotencyRecord(rec)).toEqual(rec);

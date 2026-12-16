@@ -6,6 +6,7 @@ import { publishLog } from "@/lib/publish-log";
 import { splitGraphemes } from "@social0/shared";
 
 import type { Post, Pub, PublishPlatformResult, ThreadPart } from "./types";
+import { fetchCreate } from "./helpers";
 import { getThreadParts } from "./thread-parts";
 import {
   partialThreadError,
@@ -551,7 +552,7 @@ async function publishBlueskyThread(
         record.reply = { root: rootRef, parent: parentRef };
       }
 
-      const createRes = await fetch(
+      const createRes = await fetchCreate(
         "https://bsky.social/xrpc/com.atproto.repo.createRecord",
         {
           method: "POST",
@@ -668,6 +669,7 @@ export async function publishToBluesky(
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ identifier: handle, password: appPassword }),
+        signal: AbortSignal.timeout(30_000),
       },
     );
 
@@ -785,7 +787,7 @@ export async function publishToBluesky(
     }
 
     // Create post
-    const createRes = await fetch(
+    const createRes = await fetchCreate(
       "https://bsky.social/xrpc/com.atproto.repo.createRecord",
       {
         method: "POST",

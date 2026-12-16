@@ -2,6 +2,7 @@ import { getRouteSession } from "../lib/session.js";
 import { db } from "../db/index.js";
 import { connectedAccounts } from "../db/schema.js";
 import { and, eq } from "drizzle-orm";
+import { connectionScopeCondition } from "../lib/workspace/context.js";
 import { AppRequest, RouteResponse } from "../lib/http/http.js";
 import { getValidToken } from "../lib/token-refresh.js";
 import { PLATFORMS, type Platform } from "../lib/platforms.js";
@@ -36,7 +37,6 @@ export async function refreshTokens(req: AppRequest) {
   if (!ws.ok) {
     return RouteResponse.json({ error: ws.error }, { status: ws.statusCode });
   }
-  const resourceUserId = ws.ctx.resourceUserId;
 
   const rate = await enforceRateLimit(tokenRefreshLimiter, session.user.id);
   if (!rate.allowed) {
@@ -77,7 +77,7 @@ export async function refreshTokens(req: AppRequest) {
     .from(connectedAccounts)
     .where(
       and(
-        eq(connectedAccounts.userId, resourceUserId),
+        connectionScopeCondition(ws.ctx),
         eq(connectedAccounts.platform, platform as Platform),
       ),
     );

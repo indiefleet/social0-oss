@@ -1,5 +1,6 @@
 import type { Platform } from "./platforms.js";
 import { env } from "./env.js";
+import { fetchWithTimeout } from "./fetch-with-timeout.js";
 
 /**
  * Revoke the OAuth access token on the platform (best effort).
@@ -18,7 +19,7 @@ export async function revokeTokenOnPlatform(
         const clientId = env.LINKEDIN_CLIENT_ID;
         const clientSecret = env.LINKEDIN_CLIENT_SECRET;
         if (!clientId || !clientSecret) return;
-        const res = await fetch("https://www.linkedin.com/oauth/v2/revoke", {
+        const res = await fetchWithTimeout("https://www.linkedin.com/oauth/v2/revoke", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({
@@ -26,6 +27,7 @@ export async function revokeTokenOnPlatform(
             client_secret: clientSecret,
             token: accessToken,
           }).toString(),
+          timeoutMs: 10_000,
         });
         if (!res.ok) {
           console.warn("[revoke] LinkedIn revoke failed:", res.status);
@@ -33,10 +35,11 @@ export async function revokeTokenOnPlatform(
         return;
       }
       case "youtube": {
-        const res = await fetch("https://oauth2.googleapis.com/revoke", {
+        const res = await fetchWithTimeout("https://oauth2.googleapis.com/revoke", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({ token: accessToken }).toString(),
+          timeoutMs: 10_000,
         });
         if (!res.ok) {
           console.warn("[revoke] Google revoke failed:", res.status);

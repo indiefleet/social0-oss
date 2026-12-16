@@ -2,6 +2,7 @@
  * X/Twitter v2 create tweet via fetch + OAuth 1.0a.
  * CF Workers cannot use twitter-api-v2 (Node https.request / unenv).
  */
+import { fetchCreate } from "./publish-platforms/helpers.js";
 import { parseTwitterError } from "./twitter-errors.js";
 import { twitterOAuthHeader } from "./twitter-oauth1.js";
 
@@ -41,7 +42,7 @@ export async function createTwitterTweetFetch(
     accessSecret,
   });
 
-  const res = await fetch(TWEETS_URL, {
+  const res = await fetchCreate(TWEETS_URL, {
     method: "POST",
     headers: {
       ...authHeader,

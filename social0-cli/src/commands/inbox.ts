@@ -49,6 +49,7 @@ export interface InboxOptions extends GlobalOptions {
   media?: string;
   unlike?: boolean;
   peer?: string;
+  cursor?: string;
 }
 
 function parseRange(value: string | undefined): WindowRange | undefined {
@@ -251,11 +252,18 @@ export async function inboxCommand(
       if (!arg) throw new Error("Usage: social0 inbox dm <conversation-id> --account <id>");
       if (!opts.account) throw new Error("--account <id> is required.");
       const accountId = await resolveAccountRef(opts.account);
-      const data = await getInboxDmThread(arg, {
-        accountId,
-        peerId: opts.peer,
-        fresh: opts.fresh,
-      });
+      const fetchThread = (cursor?: string) =>
+        getInboxDmThread(arg, {
+          accountId,
+          peerId: opts.peer,
+          cursor,
+          fresh: opts.fresh,
+        });
+      let data = await fetchThread(opts.cursor);
+      // An empty page with older messages behind it: follow the cursor once.
+      if (data.messages.length === 0 && data.has_more && data.next_cursor) {
+        data = await fetchThread(data.next_cursor);
+      }
       if (format !== "table") {
         printOutput(data, format);
         return;
@@ -281,6 +289,10 @@ export async function inboxCommand(
           m.text.trim() || (m.attachment ? `[${m.attachment.type}]` : ""),
         );
         console.log(`${chalk.dim(when)}  ${who}: ${body}`);
+      }
+      if (data.has_more && data.next_cursor) {
+        console.log("");
+        info(`Older messages exist. Re-run with --cursor ${data.next_cursor}`);
       }
       if (!data.conversation.can_reply) {
         console.log("");

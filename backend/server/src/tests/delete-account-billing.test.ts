@@ -34,6 +34,7 @@ const { mocks, state } = vi.hoisted(() => {
       dbDelete: vi.fn(),
       dbUpdate: vi.fn(),
       revokeAccountGrant: vi.fn(),
+      deleteConnectedAccount: vi.fn(),
     },
   };
 });
@@ -85,6 +86,9 @@ vi.mock("../lib/resolve-scheduled-at.js", () => ({
 }));
 vi.mock("../lib/revoke-account-grant.js", () => ({
   revokeAccountGrant: mocks.revokeAccountGrant,
+}));
+vi.mock("@/lib/delete-connected-account", () => ({
+  deleteConnectedAccount: mocks.deleteConnectedAccount,
 }));
 vi.mock("../lib/env.js", () => ({
   env: {
@@ -226,5 +230,7 @@ describe("deleteAccount platform revokes", () => {
       expect(state.accounts).toContain(row);
       expect([...options.removingWith].sort()).toEqual(["acc_li", "acc_yt"]);
     }
+    // Deleted one by one so pending publications fail with a reason.
+    expect(mocks.deleteConnectedAccount.mock.calls).toEqual([["acc_li"], ["acc_yt"]]);
   });
 });

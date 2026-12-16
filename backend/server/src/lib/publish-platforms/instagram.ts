@@ -7,7 +7,7 @@ import { publishLog } from "@/lib/publish-log";
 import { truncate } from "@/lib/publish-validation";
 import { resolveInstagramProfileUrl } from "@/lib/platform-view-url";
 import type { PlatformPublishOptions, Post, Pub, PublishPlatformResult } from "./types";
-import { sleep } from "./helpers";
+import { fetchCreate, sleep } from "./helpers";
 import { getOrderedMediaWithUrls } from "./media";
 
 /** Up to 3 public usernames, "@" stripped (Instagram's limit for collab invites). */
@@ -173,20 +173,20 @@ export async function publishToInstagram(
         let attempts = 0;
         while (attempts < maxAttempts) {
           const statusRes = await fetch(
-            `https://graph.instagram.com/v21.0/${itemId}?fields=status_code`,
+            `https://graph.instagram.com/v21.0/${itemId}?fields=status_code,status`,
             { headers: { Authorization: `Bearer ${accessToken}` } },
           );
           if (statusRes.ok) {
             const statusData = (await statusRes.json()) as {
               status_code?: string;
+              status?: string;
               error?: { message?: string };
             };
             const statusCode = statusData.status_code;
             publishLog.info(`Instagram video item ${itemId} status: ${statusCode ?? "unknown"} (attempt ${attempts + 1}/${maxAttempts})`,);
             if (statusCode === "FINISHED") break;
             if (statusCode === "ERROR") {
-              const errMsg =
-                statusData.error?.message ?? "Video item processing failed";
+              const errMsg = instagramVideoError(statusData);
               return {
                 status: "failed",
                 lastError: errMsg,
@@ -383,7 +383,7 @@ export async function publishToInstagram(
 
     while (retries < maxRetries) {
       const statusRes = await fetch(
-        `https://graph.instagram.com/v21.0/${containerData.id}?fields=status_code`,
+        `https://graph.instagram.com/v21.0/${containerData.id}?fields=status_code,status`,
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         },
@@ -392,6 +392,7 @@ export async function publishToInstagram(
       if (statusRes.ok) {
         const statusData = (await statusRes.json()) as {
           status_code?: string;
+          status?: string;
           error?: { message?: string };
         };
 
@@ -405,8 +406,7 @@ export async function publishToInstagram(
         }
 
         if (statusCode === "ERROR") {
-          const errorMsg =
-            statusData.error?.message ?? "Video processing failed on Instagram";
+          const errorMsg = instagramVideoError(statusData);
           publishLog.error("❌ Instagram video processing error:", errorMsg);
           return {
             status: "failed",
@@ -540,7 +540,7 @@ export async function publishToInstagram(
 
   // Step 3: Publish the container
   publishLog.info("📤 Publishing Instagram container...");
-  const publishRes = await fetch(
+  const publishRes = await fetchCreate(
     `https://graph.instagram.com/v21.0/${igUserId}/media_publish`,
     {
       method: "POST",
@@ -632,7 +632,10 @@ async function fetchInstagramPermalink(
   try {
     const res = await fetch(
       `https://graph.instagram.com/v21.0/${encodeURIComponent(mediaId)}?fields=permalink`,
-      { headers: { Authorization: `Bearer ${accessToken}` } },
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        signal: AbortSignal.timeout(15_000),
+      },
     );
     if (!res.ok) return fallback;
     const data = (await res.json().catch(() => ({}))) as {
@@ -644,4 +647,21 @@ async function fetchInstagramPermalink(
     publishLog.warn("Instagram permalink fetch failed (using profile fallback):", err);
   }
   return fallback;
+}
+
+/**
+ * A video container that ends in ERROR almost always means the file format
+ * (HEVC, 10-bit/HDR iPhone video, moov atom at the end). Meta puts the reason
+ * in `status`, not `error`, so show it plus what to do about it.
+ */
+export function instagramVideoError(statusData: {
+  status?: string;
+  error?: { message?: string };
+}): string {
+  const reason = (statusData.error?.message ?? statusData.status ?? "").trim();
+  const fix =
+    "Export it as MP4 (H.264 video, AAC audio, standard 8-bit, not HDR) and try again.";
+  return reason
+    ? `Instagram couldn't process this video (${reason}). ${fix}`
+    : `Instagram couldn't process this video. ${fix}`;
 }

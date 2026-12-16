@@ -161,7 +161,7 @@ describe("tool calls over /v1", () => {
   });
 
   it("bulk-deletes with POST /posts/bulk-delete", async () => {
-    responses.push(json({ deleted: 1, failed: [] }));
+    responses.push(json({ deleted: [POST], failed: [] }));
     await callTool("delete_posts", { ids: [POST] });
     assert.equal(calls[0]!.method, "POST");
     assert.equal(calls[0]!.url.pathname, "/v1/posts/bulk-delete");

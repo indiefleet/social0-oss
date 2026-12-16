@@ -540,8 +540,11 @@
           },
           "platforms": {
             "type": "array",
+            "minItems": 1,
+            "description": "Connected account ids (UUIDs from GET /v1/accounts), not platform names. Alias of `accounts`; one of the two is required.",
             "items": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           },
           "accounts": {
@@ -549,7 +552,50 @@
             "items": {
               "type": "string",
               "format": "uuid"
+            },
+            "minItems": 1,
+            "description": "Connected account ids (UUIDs from GET /v1/accounts). Alias of `platforms`; one of the two is required."
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
             }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "platform_options": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "UpdatePostRequest": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "platforms": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Connected account ids (UUIDs). Alias of `accounts`.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "description": "Connected account ids (UUIDs). Alias of `platforms`."
           },
           "media": {
             "type": "array",
@@ -2411,7 +2457,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreatePostRequest"
+                "$ref": "#/components/schemas/UpdatePostRequest"
               }
             }
           }
@@ -2688,10 +2734,11 @@
                 "properties": {
                   "scheduledAt": {
                     "type": "string",
-                    "format": "date-time"
+                    "description": "UTC (`2026-07-20T10:00:00Z`), with an offset (`...+05:30`), `...+default` (wall time in your dashboard timezone), or a naive datetime (`2026-07-20T10:00:00`) together with `timezone`."
                   },
                   "timezone": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "`default` (dashboard timezone) or an IANA zone such as `Asia/Kolkata`. Applies to a naive scheduledAt."
                   }
                 }
               }
@@ -2840,10 +2887,11 @@
                     "properties": {
                       "scheduledAt": {
                         "type": "string",
-                        "format": "date-time"
+                        "description": "UTC (`2026-07-20T10:00:00Z`), with an offset (`...+05:30`), `...+default` (wall time in your dashboard timezone), or a naive datetime (`2026-07-20T10:00:00`) together with `timezone`."
                       },
                       "timezone": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "`default` (dashboard timezone) or an IANA zone such as `Asia/Kolkata`. Applies to a naive scheduledAt."
                       }
                     }
                   }

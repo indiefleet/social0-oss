@@ -142,13 +142,19 @@ export async function processPlatformJob(
     const retryIn =
       !success && pubResult ? retry.publishRetryDelaySeconds(pubResult.error, attempt) : null;
     if (retryIn !== null) {
-      // executePublish already wrote the row `failed`. Put it back to
-      // `pending` so another platform's finalize (and the unfinalized sweep)
-      // waits for this retry instead of sending a failure email now. The
-      // stale-publishing sweep still fails it if the retry never comes.
-      await withSql(env, sql, (db) =>
-        db`update post_publications set status = 'pending', last_error = ${failureMessage}, updated_at = now() where id = ${job.publicationId} and status = 'failed'`,
-      );
+      // executePublish already wrote the row `failed` and the post `failed`
+      // (single platform). Put the row back to `pending` so another
+      // platform's finalize (and the unfinalized sweep) waits for this retry
+      // instead of sending a failure email now, and put a `failed` post back to
+      // `publishing`: the stale-publishing sweep only looks at `publishing`
+      // posts, so a lost delayed message would otherwise strand it `failed`
+      // with a `pending` row. A `partial` post stays as it is (quota).
+      await withSql(env, sql, async (db) => {
+        const requeued = await db`update post_publications set status = 'pending', last_error = ${failureMessage}, updated_at = now() where id = ${job.publicationId} and status = 'failed' returning id`;
+        if (requeued.length > 0) {
+          await db`update posts set status = 'publishing', updated_at = now() where id = ${job.postId} and status = 'failed'`;
+        }
+      });
       if (job.trackingId) {
         await trackPlatformPhase(
           env,

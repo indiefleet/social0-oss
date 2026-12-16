@@ -2,6 +2,7 @@
 import { auth } from "@/lib/auth";
 import { db } from "@/db";
 import { forgetApiKeysForUser } from "@/lib/api-keys";
+import { deleteConnectedAccount } from "@/lib/delete-connected-account";
 import {
   userSettings,
   connectedAccounts,
@@ -454,9 +455,9 @@ export async function deleteAccount(
 
   try {
     // Access + account surface (not posts / media / publications).
-    await db
-      .delete(connectedAccounts)
-      .where(eq(connectedAccounts.userId, userId));
+    // Per account, so their pending publications fail now instead of the cron
+    // finding them after the user row is anonymized.
+    for (const row of accounts) await deleteConnectedAccount(row.id);
     await db.delete(apiKeys).where(eq(apiKeys.userId, userId));
     forgetApiKeysForUser(userId);
     await db

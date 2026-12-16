@@ -2,6 +2,7 @@ import { getRouteSession } from "../lib/session.js";
 import { db } from "../db/index.js";
 import { connectedAccounts } from "../db/schema.js";
 import { and, eq } from "drizzle-orm";
+import { connectionScopeCondition } from "../lib/workspace/context.js";
 import { RouteResponse } from "../lib/http/http.js";
 import { refreshTwitterPremiumStatus } from "../lib/twitter-premium.js";
 import { twitterPremiumRefreshLimiter, enforceRateLimit } from "../lib/ratelimit.js";
@@ -22,7 +23,6 @@ export async function refreshTwitterPremium() {
   if (!ws.ok) {
     return RouteResponse.json({ error: ws.error }, { status: ws.statusCode });
   }
-  const resourceUserId = ws.ctx.resourceUserId;
 
   const rate = await enforceRateLimit(
     twitterPremiumRefreshLimiter,
@@ -45,7 +45,7 @@ export async function refreshTwitterPremium() {
     .from(connectedAccounts)
     .where(
       and(
-        eq(connectedAccounts.userId, resourceUserId),
+        connectionScopeCondition(ws.ctx),
         eq(connectedAccounts.platform, "twitter_x"),
       ),
     );

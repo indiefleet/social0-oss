@@ -8,6 +8,7 @@ import { enforceRateLimit, slidingWindowLimiter } from "../../lib/ratelimit.js";
 import { clientIp } from "../../lib/client-ip.js";
 import { sendEmail } from "../../lib/mail.js";
 import { timingSafeEqual } from "crypto";
+import { isFreshSession, STALE_SESSION_ERROR } from "./change-email-send-otp.js";
 
 const MAX_OTP_ATTEMPTS = 5;
 
@@ -57,6 +58,9 @@ export async function changeEmail(request: Request) {
   });
   if (!session) {
     return RouteResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isFreshSession(session.session.createdAt)) {
+    return RouteResponse.json({ error: STALE_SESSION_ERROR }, { status: 403 });
   }
 
   const userRate = await enforceRateLimit(
