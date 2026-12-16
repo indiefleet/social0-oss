@@ -109,6 +109,16 @@ export function ToolDetailPage() {
           <p className="max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
             {page.intro}
           </p>
+          {page.lead ? (
+            <>
+              <h2 className="mt-12 mb-4 font-serif text-[clamp(24px,3vw,36px)] tracking-tight text-[#333C4D] dark:text-white">
+                {page.lead.heading}
+              </h2>
+              <p className="max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
+                {page.lead.answer}
+              </p>
+            </>
+          ) : null}
           <h2 className="mt-12 mb-6 font-serif text-[clamp(24px,3vw,36px)] tracking-tight text-[#333C4D] dark:text-white">
             What you get
           </h2>

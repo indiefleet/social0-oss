@@ -483,7 +483,7 @@ export default function McpPage() {
           <h1 className="mx-auto max-w-3xl font-sans text-[clamp(36px,5.5vw,56px)] font-bold leading-[1.08] tracking-tight text-[#333C4D] dark:text-white">
             The social media MCP server{" "}
             <span className="text-emerald-600 dark:text-emerald-400">
-              for Claude, ChatGPT and Cursor
+              for Claude, ChatGPT and any MCP or CLI agent
             </span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-muted-foreground sm:text-[17px]">
@@ -587,6 +587,9 @@ export default function McpPage() {
           <div className="mb-12 text-center">
             <p className={sectionEyebrow}>Get started</p>
             <h2 className={sectionTitle}>How to schedule social media posts with MCP</h2>
+            <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-muted-foreground sm:text-[17px]">
+              Connect your accounts, add <code>https://mcp.social0.app/mcp</code> to ChatGPT, Claude or Cursor and sign in, then ask for the post with a date and time. The assistant calls <code>schedule_post</code> and Social0 publishes it on time.
+            </p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {[

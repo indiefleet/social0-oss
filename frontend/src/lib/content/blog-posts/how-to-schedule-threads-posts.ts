@@ -136,5 +136,6 @@ export const howToScheduleThreadsPosts: BlogPost = {
     "bluesky-and-threads-for-brands",
     "how-to-schedule-linkedin-posts",
     "social-media-character-limits",
+    "x-algorithm-guide",
   ],
 };

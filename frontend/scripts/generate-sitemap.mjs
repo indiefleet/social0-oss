@@ -245,6 +245,53 @@ const STATIC_ROUTE_META = {
     title: "Social0 Pricing: Free, Creator $29, Agency $59",
     description:
       "Start free with 3 accounts. Creator $29/mo for 15 accounts, Agency $59/mo for 59 (+$1 per extra). Unlimited posts, API, MCP and CLI on every plan.",
+    faqs: [
+      {
+        question: "What counts as an account?",
+        answer:
+          "Each connected social profile counts once. Your Instagram and your client's Instagram are 2 accounts; one LinkedIn profile and one LinkedIn page are 2 accounts.",
+      },
+      {
+        question: "What's the difference between Creator and Agency?",
+        answer:
+          "Creator is $29/month for up to 15 accounts. Agency is $59/month with 59 accounts included, then $1/month per extra account with no cap, plus teammates, shared workspaces and higher API limits (5,000 requests/hour vs 1,000). Everything else, from all 9 networks to bulk tools, auto-repost and auto-plug, is on both.",
+      },
+      {
+        question: "Is there a free plan?",
+        answer:
+          "Yes. Free includes 3 connected accounts and 10 posts so you can try Social0 before upgrading. No credit card required.",
+      },
+      {
+        question: "How does yearly billing work?",
+        answer:
+          "Yearly is 10 times the monthly price, so you get 2 months free: Creator is $290/year and Agency is $590/year, plus $10/year per extra Agency account.",
+      },
+      {
+        question: "What happens if I go over my account limit?",
+        answer:
+          "On Agency, nothing stops you: connect as many accounts as you need. Each one over 59 adds $1/month ($10/year on yearly) to your bill automatically, charged pro rata for the rest of the billing period. Disconnect one and your next bill drops by the same amount (no mid-cycle refunds). On Creator, which holds 15 accounts, connecting a 16th offers a one-click move to Agency. Free holds 3 accounts.",
+      },
+      {
+        question: "I'm on Starter, Growth, Pro or Max. What changes?",
+        answer:
+          "Nothing, unless you want it to. You keep your plan, its limits and its price for as long as you stay subscribed. You can switch to Creator or Agency from Billing anytime.",
+      },
+      {
+        question: "Do all plans include API, MCP, and CLI?",
+        answer:
+          "Yes. Every plan, Free included, gets the REST API, remote MCP, and official CLI, on the same publish engine as the dashboard.",
+      },
+      {
+        question: "Can I cancel anytime?",
+        answer:
+          "Yes. No contracts and no cancellation fees. Cancel anytime from Billing; you keep access until the end of the current billing period.",
+      },
+      {
+        question: "Can I get a refund?",
+        answer:
+          "Subscription fees are non-refundable except where required by law. Cancel anytime to stop renewals. Questions? Email support@social0.app.",
+      },
+    ],
   },
   "/mcp": {
     title: "Social Media MCP Server for Claude, ChatGPT & Cursor | Social0",

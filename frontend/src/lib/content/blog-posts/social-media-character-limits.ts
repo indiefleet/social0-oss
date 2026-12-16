@@ -15,6 +15,8 @@ export const socialMediaCharacterLimits: BlogPost = {
     "threads character limit",
     "bluesky character limit",
     "tiktok caption limit",
+    "tiktok character limit",
+    "real time social media character limits",
   ],
   title: "Social media character limits in 2026: X, Instagram, TikTok, LinkedIn and more",
   excerpt:
@@ -25,7 +27,7 @@ export const socialMediaCharacterLimits: BlogPost = {
   body: [
     {
       type: "paragraph",
-      text: "**Quick answer:** X 280 (25,000 with Premium), Bluesky 300, Threads 500, Pinterest 500, Instagram 2,200, LinkedIn 3,000, TikTok 2,200 for video captions sent through its API (4,000 for photo descriptions), YouTube 5,000, Facebook 63,206. The full table and the counting rules are below.",
+      text: "**Quick answer:** the character limit on X is 280 (25,000 with Premium), Bluesky 300, Threads 500, Pinterest 500, Instagram 2,200, LinkedIn 3,000, TikTok 2,200 for video captions sent through its API (4,000 for photo descriptions), YouTube 5,000, Facebook 63,206. The full table and the counting rules are below.",
     },
     {
       type: "callout",

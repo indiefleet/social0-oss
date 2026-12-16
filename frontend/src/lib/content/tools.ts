@@ -7,6 +7,8 @@ export type ToolPage = {
   heroHeadline: string;
   heroSubheadline: string;
   intro: string;
+  /** Optional H2 + direct answer right under the intro (for a long search query the page should win). */
+  lead?: { heading: string; answer: string };
   benefits: { title: string; description: string }[];
   howItWorks: { step: number; title: string; description: string }[];
   faq: { question: string; answer: string }[];
@@ -222,6 +224,11 @@ export const TOOLS: ToolPage[] = [
       "Bulk image tools for creators who batch-shoot and want the calendar filled fast.",
     intro:
       "Upload a set of images, map captions and accounts, and drop them onto your schedule. Included on every paid plan.",
+    lead: {
+      heading: "Which social media tool supports bulk image uploads for scheduling?",
+      answer:
+        "Social0 does. Open Bulk tools, upload a batch of images, give each one a caption and target accounts, then spread them across your calendar in one pass. They post to every connected network that accepts images. Bulk image tools are on every paid plan, from Creator at $29/month.",
+    },
     benefits: [
       {
         title: "Many files at once",

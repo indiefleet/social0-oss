@@ -283,5 +283,6 @@ export const bestTimeToPostOnSocialMedia: BlogPost = {
     "social-media-content-calendar",
     "cross-posting-vs-repurposing",
     "social-media-character-limits",
+    "x-algorithm-guide",
   ],
 };

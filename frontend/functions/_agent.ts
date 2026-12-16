@@ -41,7 +41,7 @@ Do not use Social0 for social listening, inbox management as a primary product, 
  * `public/pricing.md` (Pages Functions build apart from the SPA, so the numbers
  * are repeated here). Update all three together.
  */
-const PRICING_UPDATED = "2026-11";
+const PRICING_UPDATED = "2026-12";
 const PRICING_ROWS = [
   { plan: "Free", monthly: "$0", yearly: "$0", accounts: "3 (10 lifetime posts)", api: "60" },
   { plan: "Creator", monthly: "$29", yearly: "$290", accounts: "15", api: "1,000" },
@@ -69,7 +69,7 @@ Full breakdown: ${SITE}/pricing.md · Page: ${SITE}/pricing
 ${PRODUCT_BLURB}
 `;
 
-export function pricingCrawlerHtml(): string {
+export function pricingCrawlerHtml(opts: CrawlerOpts = {}): string {
   const rows = PRICING_ROWS.map(
     (r) =>
       `<tr><th scope="row">${escapeHtml(r.plan)}</th><td>${escapeHtml(r.monthly)}</td><td>${escapeHtml(r.yearly)}</td><td>${escapeHtml(r.accounts)}</td><td>${escapeHtml(r.api)}</td></tr>`,
@@ -84,7 +84,7 @@ export function pricingCrawlerHtml(): string {
     </tbody>
   </table>
   <p>Agency price = $59 + $1 for each account above 59 per month (x10 yearly), with no cap. Agency never blocks a connect: each account over 59 is added to the bill automatically, and disconnecting one lowers the next bill. Creator and Agency both include bulk image and video tools, auto-repost, auto-plug, webhooks and multiple workspaces; Agency adds teammates and shared workspaces.</p>
-  <p>Start free with 3 accounts and 10 posts, no card needed. Markdown: <a href="${SITE}/pricing.md">${SITE}/pricing.md</a>.</p>
+  <p>Start free with 3 accounts and 10 posts, no card needed. Markdown: <a href="${SITE}/pricing.md">${SITE}/pricing.md</a>.</p>${faqHtml(opts.faqs)}
 </article>`;
 }
 
@@ -256,12 +256,16 @@ export function homepageCrawlerHtml(opts: CrawlerOpts = {}): string {
 }
 
 /** /mcp for crawlers: the page's facts, including the "schedule posts with MCP" steps people search for. */
+const MCP_SCHEDULE_ANSWER =
+  "Connect your social accounts in Social0, add https://mcp.social0.app/mcp to ChatGPT, Claude or Cursor and sign in, then ask for the post with a date and time, for example \"schedule this for tomorrow 9 AM on LinkedIn and X\". The assistant calls schedule_post and Social0 publishes it at that time.";
+
 export function mcpCrawlerHtml(opts: CrawlerOpts = {}): string {
   return `<article id="prerender">
-  <h1>The social media MCP server for Claude, ChatGPT and Cursor</h1>
+  <h1>The social media MCP server for Claude, ChatGPT and any MCP or CLI agent</h1>
   ${updatedLine(opts.updated)}
   <p>Social0's official Model Context Protocol server lets AI assistants schedule and publish social media posts. Add <code>https://mcp.social0.app/mcp</code> in ChatGPT, Claude or Cursor, sign in with Social0 (OAuth, no API key), and post to X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest from chat.</p>
   <h2>How to schedule social media posts with MCP</h2>
+  <p>${MCP_SCHEDULE_ANSWER}</p>
   <ol>
     <li><strong>Connect your accounts</strong> in the Social0 dashboard. MCP publishes to accounts you have already connected.</li>
     <li><strong>Add Social0 to your AI.</strong> ChatGPT or Claude: paste https://mcp.social0.app/mcp and authorize. Cursor: add an http MCP server with that URL. VS Code and other local hosts: <code>npx -y @social0/mcp</code> with SOCIAL0_API_KEY. OpenClaw: <code>openclaw skills install @abhishek-b-r/social0</code>.</li>
@@ -305,7 +309,7 @@ export function crawlerHtmlForMeta(
   opts: CrawlerOpts = {},
 ): string {
   if (path === "/" || path === "/home") return homepageCrawlerHtml(opts);
-  if (path === "/pricing") return pricingCrawlerHtml();
+  if (path === "/pricing") return pricingCrawlerHtml(opts);
   if (path === "/mcp") return mcpCrawlerHtml(opts);
   if (path === "/about") return aboutCrawlerHtml(opts);
   return `<article id="prerender">

@@ -145,6 +145,7 @@ function toolPage(t: ToolPage): CrawlerPage {
   const docs = t.docsHref ? ` · <a href="${esc(absolute(t.docsHref))}">Docs</a>` : "";
   const html = article(
     `<h1>${esc(t.heroHeadline)}</h1><p>${inline(t.heroSubheadline)}</p><p>${inline(t.intro)}</p>` +
+      (t.lead ? `<h2>${esc(t.lead.heading)}</h2><p>${inline(t.lead.answer)}</p>` : "") +
       benefits("What you get", t.benefits) +
       steps(t.howItWorks) +
       faqHtml(t.faq) +

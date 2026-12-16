@@ -7,7 +7,7 @@ import {
 
 const { creator: CREATOR, agency: AGENCY } = PLAN_NAMES;
 
-const PRICING_FAQS = [
+export const PRICING_FAQS = [
   {
     q: "What counts as an account?",
     a: "Each connected social profile counts once. Your Instagram and your client's Instagram are 2 accounts; one LinkedIn profile and one LinkedIn page are 2 accounts.",
@@ -42,7 +42,7 @@ const PRICING_FAQS = [
   },
   {
     q: "Can I get a refund?",
-    a: "Subscription fees are non-refundable except where required by law. Cancel anytime to stop renewals — see /refund. Questions? Email support@social0.app.",
+    a: "Subscription fees are non-refundable except where required by law. Cancel anytime to stop renewals. Questions? Email support@social0.app.",
   },
 ] as const;
 
