@@ -22,6 +22,9 @@ const user = (over: Partial<PackCandidate> = {}): PackCandidate => ({
   cancelledAt: null,
   cancelAtPeriodEnd: false,
   planEndedAt: null,
+  paymentFailedAt: null,
+  postsTotal: 0,
+  hasApiKey: false,
   ...over,
 });
 
@@ -57,12 +60,49 @@ describe("due", () => {
   });
 });
 
+describe("due: new emails", () => {
+  it("nudges at 7 of 10 free posts, once", () => {
+    expect(due(user({ freePostsUsed: 7 }), monday)).toBe("nearLimit");
+    expect(due(user({ freePostsUsed: 6 }), monday)).toBeNull();
+    expect(due(user({ freePostsUsed: 7, sent: { nearLimit: "x" } }), monday)).toBeNull();
+    expect(due(user({ freePostsUsed: 7, tier: "creator" }), monday)).toBeNull();
+  });
+
+  it("mentions MCP to activated users without an API key, days 5-7", () => {
+    const a = { createdAt: ago(6), postsTotal: 2, accounts: 2 };
+    expect(due(user(a), monday)).toBe("mcp");
+    expect(due(user({ ...a, hasApiKey: true }), monday)).toBeNull();
+    expect(due(user({ ...a, accounts: 1 }), monday)).toBeNull();
+    expect(due(user({ ...a, postsTotal: 0 }), monday)).toBeNull();
+    expect(due(user({ ...a, createdAt: ago(8) }), monday)).toBeNull();
+  });
+
+  it("asks for a new card after a failed payment, once per failure", () => {
+    const failedAt = new Date(monday.getTime() - 3_600_000);
+    const day = failedAt.toISOString().slice(0, 10);
+    expect(due(user({ hasPaid: true, paymentFailedAt: failedAt }), monday)).toBe(`pastDue:${day}`);
+    expect(due(user({ hasPaid: true, paymentFailedAt: failedAt, sent: { [`pastDue:${day}`]: "x" } }), monday)).toBeNull();
+    expect(due(user({ hasPaid: true, paymentFailedAt: monday }), monday)).toBeNull();
+    expect(due(user({ hasPaid: true, paymentFailedAt: failedAt, tier: "creator" }), monday)).toBeNull();
+    expect(due(user({ hasPaid: true, paymentFailedAt: failedAt, automationEmails: false }), monday)).toBeNull();
+    const { subject, html } = buildPackEmail(`pastDue:${day}`, { name: "A", freePostsUsed: 0, published7d: 0, scheduled7d: 0 });
+    expect(subject).toContain("payment");
+    expect(html).toContain("/dashboard/settings/billing");
+  });
+
+  it("sends at most one pack email per user per day (past due excepted)", () => {
+    const recent = { limit: new Date(monday.getTime() - 3_600_000).toISOString() };
+    expect(due(user({ published7d: 2, sent: recent }), monday)).toBeNull();
+    expect(due(user({ published7d: 2, sent: { limit: ago(2).toISOString() } }), monday)).toBe("weekly:2027-02-01");
+  });
+});
+
 it("quotes the price on the pricing page", () => {
   const page = readFileSync(new URL("../../../../frontend/src/lib/plan-pricing.ts", import.meta.url), "utf8");
   expect(page).toContain(`creator: ${Number(CREATOR_MONTHLY_PRICE.slice(1))}`);
   const { html } = buildPackEmail("limit", { name: "A B", freePostsUsed: 10, published7d: 0, scheduled7d: 0 });
   expect(html).toContain(CREATOR_MONTHLY_PRICE);
-  expect(html).not.toContain("Don't want these?");
+  expect(html).toContain("Don't want these?");
 });
 
 it("does nothing unless LIFECYCLE_EMAILS is on", async () => {

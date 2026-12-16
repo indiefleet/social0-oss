@@ -277,7 +277,7 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
     foldLabel: "",
     metaTitle: "Pinterest Pin Description Character Counter (Free) | Social0",
     metaDescription:
-      "Count your Pin description against the 500-character limit and preview it. Pin titles: 100 characters. Free, no signup.",
+      "Count your Pin description against the 500-character limit and preview it. Pin titles allow 100 characters. Free, no signup needed.",
     intro: "Pin descriptions allow 500 characters and titles 100. Paste your description to check it.",
     limits: ["Description: 500 characters.", "Title: 100 characters."],
     faq: [

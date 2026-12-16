@@ -13,6 +13,7 @@ import { maybeFinalizePostPublish } from "../../publish/finalize-post.js";
 import { isValidUUID } from "../../lib/validation.js";
 import { reconcileAgencyExtraAccounts } from "../../lib/extra-accounts.js";
 import { runLifecycleEmails, runLifecyclePack } from "../../lib/lifecycle-emails.js";
+import { runReconnectAlerts } from "../../lib/reconnect-alert.js";
 import { runQueueEmptyReminders } from "../../lib/queue-empty-reminder.js";
 import { getPublishHealth } from "../../lib/publish-health.js";
 import { reconcileTikTokUnconfirmed } from "../../lib/tiktok-reconcile.js";
@@ -248,6 +249,9 @@ export async function registerCronRoutes(app: FastifyInstance) {
     void runLifecyclePack()
       .then((r) => console.log("[cron/lifecycle-pack] done", r))
       .catch((e: unknown) => console.error("[cron/lifecycle-pack] failed", String(e)));
+    void runReconnectAlerts()
+      .then((r) => console.log("[cron/reconnect-alert] done", r))
+      .catch((e: unknown) => console.error("[cron/reconnect-alert] failed", String(e)));
     return reply.status(202).send({ accepted: true });
   });
 

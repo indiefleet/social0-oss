@@ -10,6 +10,7 @@ import {
 import { env } from "@/lib/env";
 import { sendEmail } from "@/lib/mail";
 import { PLATFORMS } from "@/lib/platforms";
+import { classifyPublicationError } from "@/lib/publication-error-kind";
 
 export type PostFailureEmailItem = {
   platform: string;
@@ -44,10 +45,15 @@ function accountLabel(platform: string, platformUsername?: string | null): strin
   return name;
 }
 
-function buildPostFailureEmailHtml(input: {
+export function buildPostFailureEmailHtml(input: {
   postUrl: string;
+  connectionsUrl: string;
   failures: PostFailureEmailItem[];
 }): string {
+  // A dead login is fixed on the Connections page, not by retrying the post.
+  const needsReconnect = input.failures.some(
+    (f) => classifyPublicationError({ error: f.error, platform: f.platform }) === "reconnect",
+  );
   const rows = input.failures
     .map(
       (f) => `
@@ -73,7 +79,14 @@ function buildPostFailureEmailHtml(input: {
       <ul style="margin:0 0 20px;padding:0;list-style:none">${rows}</ul>
       <a href="${escapeHtml(input.postUrl)}" style="display:inline-block;background:#10b981;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 18px;border-radius:10px">
         View post details
-      </a>
+      </a>${
+        needsReconnect
+          ? `
+      <p style="margin:16px 0 0;font-size:14px;color:#4b5563">
+        This looks like an expired login. <a href="${escapeHtml(input.connectionsUrl)}" style="color:#059669;font-weight:600">Reconnect your account</a>, then retry the post.
+      </p>`
+          : ""
+      }
       <p style="margin:20px 0 0;font-size:12px;color:#9ca3af">
         You can turn off these emails in Settings → Email preferences.
       </p>
@@ -127,6 +140,7 @@ export async function maybeSendPostFailureEmail(input: {
     }
 
     const postUrl = `${env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/dashboard/posts/${input.postId}`;
+    const connectionsUrl = `${env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/dashboard/connections`;
     const subject =
       input.failures.length === 1
         ? `Post failed on ${accountLabel(
@@ -139,7 +153,7 @@ export async function maybeSendPostFailureEmail(input: {
       const sent = await sendEmail({
         to: email,
         subject,
-        html: buildPostFailureEmailHtml({ postUrl, failures: input.failures }),
+        html: buildPostFailureEmailHtml({ postUrl, connectionsUrl, failures: input.failures }),
       });
       console.info("[post-failure-email] sent", {
         postId: input.postId,

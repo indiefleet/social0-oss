@@ -730,7 +730,7 @@ export const FEATURES: FeaturePage[] = [
     slug: "social-media-calendar",
     metaTitle: "Social Media Calendar - Plan & Schedule Posts | Social0",
     metaDescription:
-      "Social media content calendar to view scheduled and published posts across all connected platforms in Social0.",
+      "Social media content calendar to view and reschedule scheduled, queued and published posts across all your connected platforms in Social0.",
     keywords: [
       "social media calendar",
       "content calendar tool",
@@ -880,7 +880,7 @@ export const FEATURES: FeaturePage[] = [
     platformLabel: "Pinterest",
     metaTitle: "Pinterest Scheduler - Schedule Pins & Idea Pins | Social0",
     metaDescription:
-      "Pinterest scheduler with board picker, optional pin title and destination link, plus image and video pins from Social0.",
+      "Pinterest scheduler with a board picker, optional pin title and destination link, plus image and video pins, published from Social0.",
     keywords: [
       "pinterest scheduler",
       "schedule pinterest pins",
@@ -967,7 +967,7 @@ export const FEATURES: FeaturePage[] = [
     platformLabel: "Facebook",
     metaTitle: "Facebook Page Scheduler - Schedule Page Posts | Social0",
     metaDescription:
-      "Facebook Page scheduler for text, images, and video. Connect your Page via Meta OAuth and schedule posts from Social0.",
+      "Facebook Page scheduler for text, images and video. Connect your Page via Meta OAuth and schedule posts to it from Social0.",
     keywords: [
       "facebook scheduler",
       "facebook page scheduler",

@@ -328,7 +328,7 @@ const STATIC_ROUTE_META = {
   "/alternatives": {
     title: "Social0 alternatives and comparisons",
     description:
-      "Compare Social0 with Buffer, Hootsuite, Later, Postiz, PostSyncer, Blotato, and 60+ other social media schedulers.",
+      "Compare Social0 with Buffer, Hootsuite, Later, Postiz, PostSyncer, Blotato and 60+ other social media schedulers on features and price.",
   },
   "/blog": {
     title: "Blog — Social0",
@@ -338,7 +338,7 @@ const STATIC_ROUTE_META = {
   "/tools": {
     title: "Tools & Integrations | Social0",
     description:
-      "API, MCP, CLI, bulk tools, calendar, queue, teams, and agent integrations for multi-platform social publishing.",
+      "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to nine social platforms from one place.",
   },
   "/free-tools": {
     title: "Free Social Media Tools: Post Preview & Character Counters | Social0",
@@ -380,7 +380,7 @@ const STATIC_ROUTE_META = {
   "/data-deletion": {
     title: "Data Deletion | Social0",
     description:
-      "How to delete your Social0 account in Settings, or email privacy@social0.app to request deletion of your account data.",
+      "How to delete your Social0 account in Settings, or email privacy@social0.app to request deletion of your account data and connections.",
   },
   "/about": {
     title: "About Social0: who builds it and what makes it different",

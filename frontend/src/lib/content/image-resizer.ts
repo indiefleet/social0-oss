@@ -179,7 +179,7 @@ export const RESIZER_PLATFORMS: ResizerPlatform[] = [
     name: "Pinterest",
     metaTitle: "Pinterest Pin Size Resizer: 1000x1500 (Free) | Social0",
     metaDescription:
-      "Resize images to the 1000x1500 standard Pin (2:3) or a 1000x1000 square Pin. Crop or fit, free, nothing uploaded.",
+      "Resize images to the 1000x1500 standard Pin (2:3) or a 1000x1000 square Pin. Crop or fit, free, and nothing is uploaded to a server.",
     formats: [
       { label: "Standard Pin (2:3)", w: 1000, h: 1500 },
       { label: "Square Pin", w: 1000, h: 1000 },

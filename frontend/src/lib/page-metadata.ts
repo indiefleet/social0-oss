@@ -228,7 +228,7 @@ export function staticRouteSeo(pathname: string): PageSeoConfig | null {
         {
           title: "Data Deletion | Social0",
           description:
-            "How to delete your Social0 account or request deletion of your account data.",
+            "How to delete your Social0 account in Settings, or email privacy@social0.app to request deletion of your account data and connections.",
           alternates: { canonical: absoluteUrl("/data-deletion") },
         },
         "/data-deletion",
@@ -280,7 +280,7 @@ export function staticRouteSeo(pathname: string): PageSeoConfig | null {
         buildPageMetadata({
           title: "Social0 alternatives and comparisons",
           description:
-            "Compare Social0 with Buffer, Hootsuite, Later, and other social media schedulers.",
+            "Compare Social0 with Buffer, Hootsuite, Later, Postiz, PostSyncer, Blotato and 60+ other social media schedulers on features and price.",
           path: "/alternatives",
         }) as Record<string, unknown>,
         "/alternatives",
@@ -290,7 +290,7 @@ export function staticRouteSeo(pathname: string): PageSeoConfig | null {
         buildPageMetadata({
           title: "Tools & Integrations | Social0",
           description:
-            "API, MCP, CLI, bulk tools, calendar, queue, teams, and agent integrations for multi-platform social publishing.",
+            "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to nine social platforms from one place.",
           path: "/tools",
         }) as Record<string, unknown>,
         "/tools",

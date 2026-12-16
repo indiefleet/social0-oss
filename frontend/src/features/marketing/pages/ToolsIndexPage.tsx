@@ -13,7 +13,7 @@ import {
 
 const TITLE = "Tools & Integrations | Social0";
 const DESCRIPTION =
-  "API, MCP, CLI, bulk tools, calendar, queue, teams, and agent integrations for multi-platform social publishing.";
+  "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to nine social platforms from one place.";
 
 export default function ToolsIndexPage() {
   const jsonLd = [

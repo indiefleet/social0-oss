@@ -6,7 +6,7 @@ import {
 } from "@social0/shared";
 import { and, eq, gte, lte, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { connectedAccounts, postPublications, posts, user, userSettings } from "@/db/schema";
+import { apiKeys, connectedAccounts, postPublications, posts, user, userSettings } from "@/db/schema";
 import { sendEmail } from "@/lib/mail";
 import { PLATFORMS } from "@/lib/platforms";
 
@@ -192,6 +192,11 @@ export async function runLifecycleEmails(now = new Date()): Promise<{
  *   weekly    Mondays, only after a week with posts
  *   cancel    10 min after cancelling
  *   winback   30 days after the plan ended
+ *   nearLimit free plan, 7 of 10 posts used
+ *   pastDue   a renewal charge failed (Dodo on_hold): "update your card"
+ *   mcp       activated user (1+ post, 2+ accounts) 5-7 days in, no API key yet
+ * Guards: one pack email per user per 24 h (pastDue is exempt), at most
+ * MAX_SENDS_PER_RUN per cron run, and "Automation emails" off stops all.
  * The sent-log is user_settings.lifecycle_emails: one key per user and email
  * (weekly keys carry the date), claimed before sending.
  */
@@ -199,6 +204,9 @@ export async function runLifecycleEmails(now = new Date()): Promise<{
 /** Signups before the pack shipped never get the limit email (no backfill). */
 export const PACK_SINCE = new Date("2026-12-14T00:00:00Z");
 const DAY = 24 * HOUR;
+export const NEAR_LIMIT_POSTS = 7;
+/** Cron runs every 10 min; this caps a burst (e.g. a backlog after the flag flips on). */
+export const MAX_SENDS_PER_RUN = 40;
 
 export type PackCandidate = {
   createdAt: Date;
@@ -213,6 +221,9 @@ export type PackCandidate = {
   cancelledAt: Date | null;
   cancelAtPeriodEnd: boolean;
   planEndedAt: Date | null;
+  paymentFailedAt: Date | null;
+  postsTotal: number;
+  hasApiKey: boolean;
 };
 
 /** The pack email due for this user right now, as its sent-log key. */
@@ -225,6 +236,17 @@ export function due(u: PackCandidate, now: Date): string | null {
     return age >= from && age < to;
   };
   const unsent = (key: string) => (u.sent[key] ? null : key);
+
+  // Payment trouble is time-sensitive, so it skips the 24 h cooldown below.
+  if (free && u.paymentFailedAt && within(u.paymentFailedAt, 10 * MIN, 7 * DAY)) {
+    const key = unsent(`pastDue:${u.paymentFailedAt.toISOString().slice(0, 10)}`);
+    if (key) return key;
+  }
+  const recentlyMailed = Object.values(u.sent).some((at) => {
+    const t = Date.parse(at);
+    return Number.isFinite(t) && now.getTime() - t < DAY;
+  });
+  if (recentlyMailed) return null;
 
   if (u.hasPaid && (free || u.cancelAtPeriodEnd) && within(u.cancelledAt, 10 * MIN, 3 * DAY)) {
     const key = unsent("cancel");
@@ -242,6 +264,26 @@ export function due(u: PackCandidate, now: Date): string | null {
     (u.freePostsUsed >= limits.maxFreePosts || u.accounts >= limits.maxConnectedAccounts)
   ) {
     const key = unsent("limit");
+    if (key) return key;
+  }
+  if (
+    free &&
+    !u.hasPaid &&
+    u.createdAt >= PACK_SINCE &&
+    u.freePostsUsed >= NEAR_LIMIT_POSTS &&
+    u.freePostsUsed < limits.maxFreePosts
+  ) {
+    const key = unsent("nearLimit");
+    if (key) return key;
+  }
+  if (
+    u.createdAt >= PACK_SINCE &&
+    within(u.createdAt, 5 * DAY, 7 * DAY) &&
+    u.postsTotal > 0 &&
+    u.accounts >= 2 &&
+    !u.hasApiKey
+  ) {
+    const key = unsent("mcp");
     if (key) return key;
   }
   // Monday from 09:00 UTC.
@@ -263,7 +305,6 @@ export function buildPackEmail(
     const limits = getPlanLimits("free");
     const posts = u.freePostsUsed >= limits.maxFreePosts;
     const unit = posts ? "posts" : "accounts";
-    const limit = posts ? limits.maxFreePosts : limits.maxConnectedAccounts;
     return {
       subject: `You've used your free ${unit}`,
       html: wrap(
@@ -272,6 +313,45 @@ export function buildPackEmail(
           `You've used your free ${unit} on Social0. Nice.`,
           `If it's been useful, the paid plan starts at ${CREATOR_MONTHLY_PRICE}/month: ${link("social0.app/pricing")}`,
           "If it's not worth that to you yet, reply and tell me what's missing.",
+          "Abhishek",
+        ],
+      ),
+    };
+  }
+  if (key === "nearLimit") {
+    const limits = getPlanLimits("free");
+    const left = Math.max(limits.maxFreePosts - u.freePostsUsed, 0);
+    return {
+      subject: `${left} free ${left === 1 ? "post" : "posts"} left`,
+      html: wrap([
+        hi,
+        `You've used ${u.freePostsUsed} of your ${limits.maxFreePosts} free posts on Social0, so ${left} ${left === 1 ? "is" : "are"} left.`,
+        `When they run out, scheduling stops until you pick a plan (from ${CREATOR_MONTHLY_PRICE}/month): ${link("social0.app/pricing")}`,
+        "Anything missing that would make it worth paying for? Reply and tell me.",
+        "Abhishek",
+      ]),
+    };
+  }
+  if (key === "mcp") {
+    return {
+      subject: "Post from Claude or ChatGPT",
+      html: wrap([
+        hi,
+        "You've got accounts connected and posts out. One thing most people don't find on their own: you can connect Social0 to Claude, ChatGPT or Cursor and say \"schedule this for tomorrow at 9\" instead of opening the app.",
+        `It takes a minute, and the free plan includes it: ${link("social0.app/mcp")}`,
+        "Abhishek",
+      ]),
+    };
+  }
+  if (key.startsWith("pastDue")) {
+    return {
+      subject: "Your Social0 payment didn't go through",
+      html: wrap(
+        [
+          hi,
+          "The latest charge for your Social0 plan failed, so your plan is paused. Your posts and accounts are safe.",
+          `Update your card and it switches back on straight away: ${link("social0.app/dashboard/settings/billing")}`,
+          "If you meant to cancel, no action needed. Reply if something looks wrong.",
           "Abhishek",
         ],
         false,
@@ -288,7 +368,6 @@ export function buildPackEmail(
           "Was it the price, something missing, or something broken? One line is enough.",
           "Abhishek",
         ],
-        false,
       ),
     };
   }
@@ -346,6 +425,8 @@ export async function runLifecyclePack(now = new Date()): Promise<{
   const published7d = sql<number>`(select count(distinct ${postPublications.postId})::int from ${postPublications} inner join ${posts} on ${posts.id} = ${postPublications.postId} where ${posts.userId} = ${user.id} and ${postPublications.publishedAt} >= ${week}::timestamp)`;
   const scheduled7d = sql<number>`(select count(*)::int from ${posts} where ${posts.userId} = ${user.id} and ${posts.status} = 'scheduled' and ${posts.createdAt} >= ${week}::timestamp)`;
   const accounts = sql<number>`(select count(*)::int from ${connectedAccounts} where ${connectedAccounts.userId} = ${user.id} and ${connectedAccounts.isActive})`;
+  const postsTotal = sql<number>`(select count(*)::int from ${posts} where ${posts.userId} = ${user.id} and ${posts.status} <> 'draft')`;
+  const hasApiKey = sql<boolean>`exists (select 1 from ${apiKeys} where ${apiKeys.userId} = ${user.id} and ${apiKeys.revokedAt} is null)`;
   const limits = getPlanLimits("free");
 
   const rows = await db
@@ -363,7 +444,10 @@ export async function runLifecyclePack(now = new Date()): Promise<{
         cancelledAt: userSettings.cancelledAt,
         cancelAtPeriodEnd: userSettings.subscriptionCancelAtPeriodEnd,
         planEndedAt: userSettings.planEndedAt,
+        paymentFailedAt: userSettings.paymentFailedAt,
       },
+      postsTotal,
+      hasApiKey,
       accounts,
       published7d,
       scheduled7d,
@@ -377,8 +461,10 @@ export async function runLifecyclePack(now = new Date()): Promise<{
         or(
           and(
             gte(user.createdAt, PACK_SINCE),
-            or(gte(userSettings.freePostsUsed, limits.maxFreePosts), sql`${accounts} >= ${limits.maxConnectedAccounts}`),
+            or(gte(userSettings.freePostsUsed, NEAR_LIMIT_POSTS), sql`${accounts} >= ${limits.maxConnectedAccounts}`),
           ),
+          gte(userSettings.paymentFailedAt, ago(7 * DAY)),
+          and(gte(user.createdAt, ago(7 * DAY)), lte(user.createdAt, ago(5 * DAY)), gte(user.createdAt, PACK_SINCE)),
           gte(userSettings.cancelledAt, ago(3 * DAY)),
           and(gte(userSettings.planEndedAt, ago(37 * DAY)), lte(userSettings.planEndedAt, ago(30 * DAY))),
           now.getUTCDay() === 1 ? sql`${published7d} + ${scheduled7d} > 0` : undefined,
@@ -387,6 +473,7 @@ export async function runLifecyclePack(now = new Date()): Promise<{
     );
 
   for (const r of rows) {
+    if (sent >= MAX_SENDS_PER_RUN) break;
     const s = r.settings;
     const candidate: PackCandidate = {
       createdAt: r.createdAt ?? new Date(0),
@@ -401,6 +488,9 @@ export async function runLifecyclePack(now = new Date()): Promise<{
       cancelledAt: s?.cancelledAt ?? null,
       cancelAtPeriodEnd: s?.cancelAtPeriodEnd ?? false,
       planEndedAt: s?.planEndedAt ?? null,
+      paymentFailedAt: s?.paymentFailedAt ?? null,
+      postsTotal: r.postsTotal,
+      hasApiKey: r.hasApiKey,
     };
     const key = due(candidate, now);
     if (!key) continue;

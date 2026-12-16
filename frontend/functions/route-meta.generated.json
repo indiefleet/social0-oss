@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:51:04.169Z",
+  "generatedAt": "2026-12-16T05:23:53.508Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -75,7 +75,7 @@
     },
     "/alternatives": {
       "title": "Social0 alternatives and comparisons",
-      "description": "Compare Social0 with Buffer, Hootsuite, Later, Postiz, PostSyncer, Blotato, and 60+ other social media schedulers."
+      "description": "Compare Social0 with Buffer, Hootsuite, Later, Postiz, PostSyncer, Blotato and 60+ other social media schedulers on features and price."
     },
     "/blog": {
       "title": "Blog — Social0",
@@ -83,7 +83,7 @@
     },
     "/tools": {
       "title": "Tools & Integrations | Social0",
-      "description": "API, MCP, CLI, bulk tools, calendar, queue, teams, and agent integrations for multi-platform social publishing."
+      "description": "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to nine social platforms from one place."
     },
     "/free-tools": {
       "title": "Free Social Media Tools: Post Preview & Character Counters | Social0",
@@ -123,7 +123,7 @@
     },
     "/free-tools/post-preview/pinterest": {
       "title": "Pinterest Pin Description Character Counter (Free) | Social0",
-      "description": "Count your Pin description against the 500-character limit and preview it. Pin titles: 100 characters. Free, no signup."
+      "description": "Count your Pin description against the 500-character limit and preview it. Pin titles allow 100 characters. Free, no signup needed."
     },
     "/free-tools/linkedin-text-formatter": {
       "title": "LinkedIn Text Formatter: Bold, Italic, Underline (Free) | Social0",
@@ -223,7 +223,7 @@
     },
     "/free-tools/image-resizer/pinterest": {
       "title": "Pinterest Pin Size Resizer: 1000x1500 (Free) | Social0",
-      "description": "Resize images to the 1000x1500 standard Pin (2:3) or a 1000x1000 square Pin. Crop or fit, free, nothing uploaded."
+      "description": "Resize images to the 1000x1500 standard Pin (2:3) or a 1000x1000 square Pin. Crop or fit, free, and nothing is uploaded to a server."
     },
     "/free-tools/image-resizer/threads": {
       "title": "Threads Image Resizer: Post Sizes (Free) | Social0",
@@ -247,7 +247,7 @@
     },
     "/data-deletion": {
       "title": "Data Deletion | Social0",
-      "description": "How to delete your Social0 account in Settings, or email privacy@social0.app to request deletion of your account data."
+      "description": "How to delete your Social0 account in Settings, or email privacy@social0.app to request deletion of your account data and connections."
     },
     "/about": {
       "title": "About Social0: who builds it and what makes it different",
@@ -302,7 +302,7 @@
     },
     "social-media-calendar": {
       "title": "Social Media Calendar - Plan & Schedule Posts | Social0",
-      "description": "Social media content calendar to view scheduled and published posts across all connected platforms in Social0."
+      "description": "Social media content calendar to view and reschedule scheduled, queued and published posts across all your connected platforms in Social0."
     },
     "youtube-scheduler": {
       "title": "YouTube Scheduler - Schedule Shorts & Videos | Social0",
@@ -310,11 +310,11 @@
     },
     "pinterest-scheduler": {
       "title": "Pinterest Scheduler - Schedule Pins & Idea Pins | Social0",
-      "description": "Pinterest scheduler with board picker, optional pin title and destination link, plus image and video pins from Social0."
+      "description": "Pinterest scheduler with a board picker, optional pin title and destination link, plus image and video pins, published from Social0."
     },
     "facebook-scheduler": {
       "title": "Facebook Page Scheduler - Schedule Page Posts | Social0",
-      "description": "Facebook Page scheduler for text, images, and video. Connect your Page via Meta OAuth and schedule posts from Social0."
+      "description": "Facebook Page scheduler for text, images and video. Connect your Page via Meta OAuth and schedule posts to it from Social0."
     }
   },
   "alternatives": {
@@ -638,15 +638,15 @@
     },
     "webhooks": {
       "title": "Publish Webhooks | Social0",
-      "description": "Subscribe to signed Social0 webhooks for post.published and post.failed events, with delivery logs and a test button."
+      "description": "Subscribe to signed Social0 webhooks for post.published and post.failed events, with delivery logs and a test button in the dashboard."
     },
     "bulk-image": {
       "title": "Bulk Image Scheduling | Social0",
-      "description": "Upload many images at once and schedule them across days and networks. Bulk image tools are on every paid Social0 plan."
+      "description": "Upload many images at once and schedule them across days and networks with one caption. Bulk image tools are on every paid Social0 plan."
     },
     "bulk-video": {
       "title": "Bulk Video Scheduling | Social0",
-      "description": "Batch upload videos and schedule them across days and platforms in one pass. Social0 bulk video tools, on paid plans."
+      "description": "Batch upload videos and schedule them across days and platforms in one pass with one caption. Social0 bulk video tools, on paid plans."
     },
     "auto-repost": {
       "title": "Auto-Repost / Resurface Content | Social0",
@@ -654,7 +654,7 @@
     },
     "auto-plug": {
       "title": "Auto-Plug Engagement Replies | Social0",
-      "description": "Add a call-to-action reply automatically once a post hits the engagement threshold you set. Social0 auto-plug."
+      "description": "Add a call-to-action reply automatically once a post hits the likes or reposts threshold you set on X. Social0 auto-plug, on every paid plan."
     },
     "calendar": {
       "title": "Social Media Content Calendar | Social0",
@@ -670,7 +670,7 @@
     },
     "chatgpt": {
       "title": "Publish with ChatGPT via MCP | Social0",
-      "description": "Connect the Social0 MCP server to ChatGPT, then draft, schedule or publish across all your social platforms from chat."
+      "description": "Connect the Social0 MCP server to ChatGPT, then draft, schedule or publish across all your social platforms from chat, with OAuth sign-in."
     },
     "claude": {
       "title": "Publish with Claude via MCP | Social0",

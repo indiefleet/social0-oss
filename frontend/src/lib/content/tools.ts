@@ -159,7 +159,7 @@ export const TOOLS: ToolPage[] = [
     label: "Webhooks",
     metaTitle: "Publish Webhooks | Social0",
     metaDescription:
-      "Subscribe to signed Social0 webhooks for post.published and post.failed events, with delivery logs and a test button.",
+      "Subscribe to signed Social0 webhooks for post.published and post.failed events, with delivery logs and a test button in the dashboard.",
     keywords: ["social media webhooks", "publish webhooks", "social0 webhooks"],
     heroHeadline: "Signed webhooks when posts go live — or fail",
     heroSubheadline:
@@ -217,7 +217,7 @@ export const TOOLS: ToolPage[] = [
     label: "Bulk image tools",
     metaTitle: "Bulk Image Scheduling | Social0",
     metaDescription:
-      "Upload many images at once and schedule them across days and networks. Bulk image tools are on every paid Social0 plan.",
+      "Upload many images at once and schedule them across days and networks with one caption. Bulk image tools are on every paid Social0 plan.",
     keywords: ["bulk image scheduling", "batch schedule images", "social0 bulk tools"],
     heroHeadline: "Schedule a week of images in one sitting",
     heroSubheadline:
@@ -284,7 +284,7 @@ export const TOOLS: ToolPage[] = [
     label: "Bulk video tools",
     metaTitle: "Bulk Video Scheduling | Social0",
     metaDescription:
-      "Batch upload videos and schedule them across days and platforms in one pass. Social0 bulk video tools, on paid plans.",
+      "Batch upload videos and schedule them across days and platforms in one pass with one caption. Social0 bulk video tools, on paid plans.",
     keywords: ["bulk video scheduling", "batch schedule videos", "shorts scheduler"],
     heroHeadline: "Batch schedule Shorts, Reels, and TikToks",
     heroSubheadline:
@@ -399,7 +399,7 @@ export const TOOLS: ToolPage[] = [
     label: "Auto-plug",
     metaTitle: "Auto-Plug Engagement Replies | Social0",
     metaDescription:
-      "Add a call-to-action reply automatically once a post hits the engagement threshold you set. Social0 auto-plug.",
+      "Add a call-to-action reply automatically once a post hits the likes or reposts threshold you set on X. Social0 auto-plug, on every paid plan.",
     keywords: ["auto plug", "engagement reply", "social media automation"],
     heroHeadline: "Drop a CTA reply when the post starts working",
     heroSubheadline:
@@ -627,7 +627,7 @@ export const TOOLS: ToolPage[] = [
     label: "ChatGPT MCP",
     metaTitle: "Publish with ChatGPT via MCP | Social0",
     metaDescription:
-      "Connect the Social0 MCP server to ChatGPT, then draft, schedule or publish across all your social platforms from chat.",
+      "Connect the Social0 MCP server to ChatGPT, then draft, schedule or publish across all your social platforms from chat, with OAuth sign-in.",
     keywords: ["chatgpt mcp", "chatgpt social media", "mcp social publishing"],
     heroHeadline: "Let ChatGPT publish through Social0 MCP",
     heroSubheadline:
@@ -859,7 +859,7 @@ export const TOOLS: ToolPage[] = [
     label: "Self-host",
     metaTitle: "Self-Host Social0 | Social0",
     metaDescription:
-      "Run Social0 yourself. Open GitHub for the self-host repository and deploy on your infra.",
+      "Run Social0 yourself. Open the GitHub self-host repository, then deploy the app, API and workers on your own infrastructure.",
     keywords: ["self host social0", "open source social scheduler", "social0 github"],
     heroHeadline: "Self-host Social0 on your own stack",
     heroSubheadline:
