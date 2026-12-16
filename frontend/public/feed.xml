@@ -6,7 +6,14 @@
     <atom:link href="https://social0.app/feed.xml" rel="self" type="application/rss+xml" />
     <description>Platform specs, publishing strategy, and AI agent workflows for multi-platform social media publishing.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Social Media Statistics 2026: Usage, Posting Times, API Limits</title>
+      <link>https://social0.app/blog/social-media-statistics</link>
+      <guid isPermaLink="true">https://social0.app/blog/social-media-statistics</guid>
+      <description>Sourced social media statistics for 2026: global users, US platform use, best posting times, API posting limits, character limits, and AI adoption, plus the Social0 Index.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Can You Schedule Instagram Stories? Yes, Here's How (2026)</title>
       <link>https://social0.app/blog/can-you-schedule-instagram-stories</link>

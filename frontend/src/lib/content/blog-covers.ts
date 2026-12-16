@@ -41,6 +41,7 @@ export const COVER_CHIPS: Record<string, string[]> = {
   "social-media-engagement-rate": ["Engagement rate", "Formulas", "Benchmarks"],
   "social-media-image-sizes": ["1080 × 1350", "1200 × 630", "1080 × 1920"],
   "social-media-posting-api-guide": ["REST API", "POST /v1/posts", "9 networks"],
+  "social-media-statistics": ["5.66B users", "Posting times", "API limits"],
   "social-media-video-specs": ["9:16", "MP4", "Length limits"],
   "tiktok-algorithm-guide": ["TikTok", "For You", "2026"],
   "why-scheduled-posts-fail": ["Retries", "Tokens", "Queues"],

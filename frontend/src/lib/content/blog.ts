@@ -17,6 +17,7 @@ import { postToSocialMediaWithAiAgents } from "./blog-posts/post-to-social-media
 import { socialMediaAutomationForDevelopers } from "./blog-posts/social-media-automation-for-developers";
 import { socialMediaCharacterLimits } from "./blog-posts/social-media-character-limits";
 import { socialMediaContentCalendar } from "./blog-posts/social-media-content-calendar";
+import { socialMediaStatistics } from "./blog-posts/social-media-statistics";
 import { socialMediaImageSizes } from "./blog-posts/social-media-image-sizes";
 import { socialMediaPostingApiGuide } from "./blog-posts/social-media-posting-api-guide";
 import { socialMediaVideoSpecs } from "./blog-posts/social-media-video-specs";
@@ -83,6 +84,7 @@ export const BLOG_POSTS: BlogPost[] = [
   socialMediaImageSizes,
   socialMediaVideoSpecs,
   socialMediaCharacterLimits,
+  socialMediaStatistics,
 ].sort((a, b) => b.datePublished.localeCompare(a.datePublished));
 
 export function getBlogPost(slug: string): BlogPost | undefined {

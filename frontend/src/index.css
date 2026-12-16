@@ -1211,3 +1211,30 @@ h3.font-serif {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
+/* Save confirmation: the check draws itself, then the chip pulses once. */
+@keyframes s0CheckDraw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes s0SavedPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.s0-saved-pulse {
+  animation: s0SavedPulse 320ms ease-out 260ms 1;
+}
+.s0-check-draw path {
+  stroke-dasharray: 24;
+  animation: s0CheckDraw 260ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s0-saved-pulse,
+  .s0-check-draw path {
+    animation: none;
+  }
+  .s0-check-draw path {
+    stroke-dasharray: none;
+  }
+}

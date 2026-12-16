@@ -211,6 +211,7 @@ const TOP_BLOG_LINKS: FooterLink[] = [
     href: "/blog/best-time-to-post-on-social-media",
     label: "Best time to post",
   },
+  { href: "/blog/social-media-statistics", label: "Statistics 2026" },
 ];
 
 export function LandingFooter() {
@@ -373,6 +374,14 @@ export function LandingFooter() {
           >
             @abhitwt
           </a>
+          {" · "}More from us:{" "}
+          <a
+            href="https://meetspotter.com"
+            className="transition-colors hover:text-foreground"
+          >
+            Spotter
+          </a>
+          , finds people asking for what you sell
         </p>
       </div>
     </footer>

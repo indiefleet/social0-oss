@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:11:34.155Z",
+  "generatedAt": "2026-12-16T13:57:28.180Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -702,6 +702,12 @@
     }
   },
   "blog": {
+    "social-media-statistics": {
+      "title": "Social Media Statistics 2026: Usage, Posting Times, API Limits",
+      "description": "Sourced social media statistics for 2026: global users, US platform use, best posting times, API posting limits, character limits, and AI adoption, plus the Social0 Index.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16"
+    },
     "can-you-schedule-instagram-stories": {
       "title": "Can You Schedule Instagram Stories? Yes, Here's How (2026)",
       "description": "The Instagram app can't schedule Stories, but Meta Business Suite can, on desktop, with links, stickers and up to 10 photos or videos. Steps, limits and the API route.",

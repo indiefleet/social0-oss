@@ -61,7 +61,7 @@ export function SaveIndicator({ className }: { className?: string }) {
       className={cn(
         "inline-flex h-7 min-w-[5.5rem] items-center justify-end gap-1.5 text-xs font-medium",
         status === "saving" && "text-text-muted",
-        status === "saved" && "text-ok",
+        status === "saved" && "s0-saved-pulse text-ok",
         status === "error" && "text-danger",
         className,
       )}
@@ -73,7 +73,7 @@ export function SaveIndicator({ className }: { className?: string }) {
         </>
       ) : status === "saved" ? (
         <>
-          <Check className="size-3.5" aria-hidden />
+          <Check className="s0-check-draw size-3.5" aria-hidden />
           Saved
         </>
       ) : status === "error" ? (
