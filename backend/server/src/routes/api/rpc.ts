@@ -21,6 +21,7 @@ import * as snippets from "../../services/snippets.js";
 import * as analytics from "../../services/analytics.js";
 import * as inbox from "../../services/inbox.js";
 import * as agency from "../../services/agency.js";
+import * as referrals from "../../services/referrals.js";
 
 type RpcHandler = (...args: never[]) => Promise<unknown>;
 
@@ -30,6 +31,8 @@ const RPC_MUTATION_HANDLERS = new Set([
   "agency.saveAgencyBrand",
   "agency.getReportShareLink",
   "agency.revokeReportShareLink",
+  "agency.createCalendarShareLink",
+  "agency.revokeCalendarShareLink",
   "posts.deletePost",
   "posts.deletePosts",
   "posts.duplicatePosts",
@@ -47,6 +50,7 @@ const RPC_MUTATION_HANDLERS = new Set([
   "resurface.updateAutoPlug",
   "resurface.cancelAutoPlug",
   "resurface.updateResurfaceSchedule",
+  "referrals.becomeAffiliate",
   "settings.updateDisplayName",
   "settings.updateUserImage",
   "settings.updateConnectionAvatar",
@@ -137,6 +141,8 @@ const RPC_HANDLERS: Record<string, RpcHandler> = Object.assign(
     "inbox.listAccounts": inbox.listInboxAccounts,
     "inbox.getDmThread": inbox.getInboxDmThread,
     "inbox.replyToDm": inbox.replyToInboxDm,
+    "referrals.getAffiliateDashboard": referrals.getAffiliateDashboard,
+    "referrals.becomeAffiliate": referrals.becomeAffiliate,
     "settings.loadSettingsPageData": settings.loadSettingsPageData,
     "settings.getUserSettingsSnapshot": settings.getUserSettingsSnapshot,
     "settings.updateDisplayName": settings.updateDisplayName,
@@ -155,6 +161,9 @@ const RPC_HANDLERS: Record<string, RpcHandler> = Object.assign(
     "agency.getMonthlyReport": agency.getMonthlyReport,
     "agency.getReportShareLink": agency.getReportShareLink,
     "agency.revokeReportShareLink": agency.revokeReportShareLink,
+    "agency.getCalendarShareLink": agency.getCalendarShareLink,
+    "agency.createCalendarShareLink": agency.createCalendarShareLink,
+    "agency.revokeCalendarShareLink": agency.revokeCalendarShareLink,
     "snippets.listSnippets": snippets.listSnippets,
     "snippets.createSnippet": snippets.createSnippet,
     "snippets.updateSnippet": snippets.updateSnippet,

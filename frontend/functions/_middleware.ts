@@ -124,9 +124,11 @@ function isKnownPublicPath(path: string): boolean {
     path.startsWith("/dashboard") ||
     path.startsWith("/onboarding") ||
     path.startsWith("/oauth") ||
+    path === "/feedback" ||
     path.startsWith("/invite") ||
     path.startsWith("/approve/") ||
     path.startsWith("/report/") ||
+    path.startsWith("/calendar/share/") ||
     path.startsWith("/api") ||
     path.startsWith("/v1") ||
     path === "/about" ||

@@ -43,6 +43,8 @@ const NETWORK_NOTES: Record<string, string> = {
   linkedin: "Profile or company page",
   facebook: "Pages only",
   bluesky: "Handle + app password",
+  mastodon: "Any instance",
+  google_business: "Your locations",
   youtube: "Channel (Shorts)",
   pinterest: "Personal or business",
   instagram: "Business or Creator",

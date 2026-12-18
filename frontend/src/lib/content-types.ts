@@ -8,7 +8,7 @@ export const CONTENT_TYPES = [
     name: "Text Post",
     description: "Plain text post",
     slug: "text",
-    platforms: ["facebook", "bluesky", "twitter_x", "linkedin", "threads"],
+    platforms: ["facebook", "bluesky", "mastodon", "google_business", "twitter_x", "linkedin", "threads"],
   },
   {
     id: "image",
@@ -17,7 +17,7 @@ export const CONTENT_TYPES = [
     slug: "image",
     platforms: [
       "facebook",
-      "bluesky",
+      "bluesky", "mastodon", "google_business",
       "twitter_x",
       "linkedin",
       "threads",
@@ -33,7 +33,7 @@ export const CONTENT_TYPES = [
     slug: "video",
     platforms: [
       "facebook",
-      "bluesky",
+      "bluesky", "mastodon",
       "twitter_x",
       "linkedin",
       "threads",

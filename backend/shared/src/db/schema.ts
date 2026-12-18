@@ -27,6 +27,8 @@ export const platformEnum = pgEnum("platform", [
   "threads",
   "bluesky",
   "facebook",
+  "mastodon",
+  "google_business",
 ]);
 
 export const postStatusEnum = pgEnum("post_status", [
@@ -63,6 +65,11 @@ export const user = pgTable("user", {
   image: text("image"),
   createdAt: timestamp("created_at"),
   updatedAt: timestamp("updated_at"),
+  /**
+   * The affiliate (user id) whose ?ref link this account signed up through.
+   * Set once, at creation (lib/referrals.ts); FK ON DELETE SET NULL in 0055.
+   */
+  referredBy: text("referred_by"),
 });
 
 // Session table (Better Auth)
@@ -674,6 +681,25 @@ export const clientReportLinks = pgTable("client_report_links", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+/** Read-only share link for one workspace's calendar (null = Main) (0056). */
+export const calendarShareLinks = pgTable("calendar_share_links", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: text("user_id")
+    .references(() => user.id, { onDelete: "cascade" })
+    .notNull(),
+  workspaceId: uuid("workspace_id").references(() => workspaces.id, {
+    onDelete: "cascade",
+  }),
+  createdByUserId: text("created_by_user_id").references(() => user.id, {
+    onDelete: "set null",
+  }),
+  token: text("token").notNull().unique(),
+  includeDrafts: boolean("include_drafts").default(false).notNull(),
+  expiresAt: timestamp("expires_at"),
+  revokedAt: timestamp("revoked_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // ===== RESURFACE (X / Twitter) =====
 export const resurfaceSchedules = pgTable("resurface_schedules", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -731,6 +757,52 @@ export const captionSnippets = pgTable(
     userWorkspaceIdx: index("caption_snippets_user_workspace_idx").on(
       table.userId,
       table.workspaceId,
+    ),
+  }),
+);
+
+// ===== REFERRALS (affiliate program) =====
+/** A user who joined the affiliate program: their ?ref code and click count. */
+export const affiliates = pgTable("affiliates", {
+  userId: text("user_id")
+    .references(() => user.id, { onDelete: "cascade" })
+    .primaryKey(),
+  code: text("code").notNull().unique(),
+  clicks: integer("clicks").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+/**
+ * 30% of one Dodo payment by a referred user. One row per payment.
+ * status: pending -> paid (set by hand after the payout) -> reversed on a
+ * refund or lost chargeback; a reversed row keeps paid_at so a clawback of
+ * an already paid row comes off the next payout.
+ */
+export const affiliateCommissions = pgTable(
+  "affiliate_commissions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    affiliateUserId: text("affiliate_user_id")
+      .references(() => user.id, { onDelete: "cascade" })
+      .notNull(),
+    referredUserId: text("referred_user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    paymentId: text("payment_id").notNull().unique(),
+    netAmountCents: integer("net_amount_cents").notNull(),
+    commissionCents: integer("commission_cents").notNull(),
+    currency: text("currency").notNull(),
+    status: text("status").default("pending").notNull(),
+    /** Soft abuse flag for manual review, e.g. "same_email_domain". */
+    flag: text("flag"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    paidAt: timestamp("paid_at"),
+    reversedAt: timestamp("reversed_at"),
+  },
+  (table) => ({
+    affiliateIdx: index("affiliate_commissions_affiliate_idx").on(
+      table.affiliateUserId,
+      table.createdAt,
     ),
   }),
 );

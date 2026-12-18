@@ -9,6 +9,8 @@ import {
   runIdempotent,
   type IdempotentResult,
 } from "../../lib/api-idempotency.js";
+import { resolveJobSnapshot } from "../../lib/resolve-job-snapshot.js";
+import { resolveV1JobStatus } from "../../lib/v1-job-format.js";
 import { requireV1ApiKey, v1UserId } from "../../middleware/api-auth.js";
 import { v1Scope } from "../../lib/v1-workspace.js";
 import {
@@ -121,7 +123,34 @@ async function withIdempotency(
   if (result.location) {
     reply.header("Location", result.location);
   }
-  reply.status(result.status).send(result.body);
+  const answer = result.replayed ? await noteFailedJob(request, result) : result.body;
+  reply.status(result.status).send(answer);
+}
+
+/**
+ * A replayed 202 whose job has since failed says so. It is never re-run: the
+ * accounts that did succeed would be posted to twice.
+ */
+async function noteFailedJob(request: FastifyRequest, result: IdempotentResult): Promise<unknown> {
+  const body = result.body as { tracking_id?: unknown } | null;
+  if (result.status !== 202 || typeof body?.tracking_id !== "string") return result.body;
+  try {
+    const snapshot = await resolveJobSnapshot(request.server, body.tracking_id);
+    if (!snapshot || snapshot.userId !== v1Scope(request).userId) return result.body;
+    const status = resolveV1JobStatus(snapshot);
+    if (status !== "failed" && status !== "partial") return result.body;
+    return {
+      ...body,
+      job_status: status,
+      message:
+        `This is the stored response for this Idempotency-Key: nothing was sent again. The publish job has since ${status === "partial" ? "partly " : ""}failed. ` +
+        `Check GET /v1/jobs/${body.tracking_id} (MCP: get_publish_status) to see which accounts already succeeded. ` +
+        "To retry, send only the accounts that failed, with a new Idempotency-Key (MCP: idempotency_key); re-sending to one that succeeded posts twice.",
+    };
+  } catch (err) {
+    console.error("[idempotency] job status lookup failed on replay", err);
+    return result.body;
+  }
 }
 
 /**

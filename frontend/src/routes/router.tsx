@@ -74,6 +74,9 @@ const FeedbackPageRoute = lazy(() =>
     default: m.FeedbackPage,
   })),
 );
+const SendFeedbackPage = lazy(
+  () => import("@/features/feedback/FeedbackPage"),
+);
 const CreateHubPage = lazy(() =>
   import("@/pages/CreateHubPage").then((m) => ({ default: m.CreateHubPage })),
 );
@@ -93,6 +96,7 @@ const ReportsPage = lazy(() =>
 );
 const ApprovePage = lazy(() => import("@/features/agency-public/ApprovePage"));
 const ClientReportPage = lazy(() => import("@/features/agency-public/ReportPage"));
+const CalendarSharePage = lazy(() => import("@/features/agency-public/CalendarSharePage"));
 const NewPostPage = lazy(() =>
   import("@/features/dashboard/create/NewPostPage").then((m) => ({
     default: m.NewPostPage,
@@ -771,6 +775,14 @@ function AppRoutes() {
           }
         />
         <Route
+          path="feedback"
+          element={
+            <Lazy>
+              <SendFeedbackPage />
+            </Lazy>
+          }
+        />
+        <Route
           path="oauth/mcp/connect"
           element={
             <Lazy>
@@ -791,6 +803,14 @@ function AppRoutes() {
           element={
             <Lazy>
               <ClientReportPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="calendar/share/:token"
+          element={
+            <Lazy>
+              <CalendarSharePage />
             </Lazy>
           }
         />

@@ -118,6 +118,16 @@ async function callTool(name: string, args: Record<string, unknown>) {
 }
 
 describe("tool calls over /v1", () => {
+  it("shows the model that a replayed publish job had failed", async () => {
+    responses.push(
+      json({ post_id: POST, tracking_id: "t1", status: "queued", job_status: "failed", message: "nothing was sent again" }, 202),
+    );
+    const result = await callTool("post_again", { post_id: POST, idempotency_key: "k1" });
+    assert.equal(calls[0]!.headers["Idempotency-Key"], "k1");
+    assert.match(result.content[0]!.text, /nothing was sent again/);
+    assert.doesNotMatch(result.content[0]!.text, /Published as a new post/);
+  });
+
   it("sends workspace_id from any scoped tool", async () => {
     responses.push(json({ data: [], pagination: { total: 0 } }));
     const result = await callTool("list_posts", { workspace_id: WS, limit: 5 });

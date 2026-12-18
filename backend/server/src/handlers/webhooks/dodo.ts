@@ -30,6 +30,11 @@ import {
 } from "../../lib/billing-guards.js";
 import { refundLatestSubscriptionCharge } from "../../lib/billing-refunds.js";
 import { clearPendingCheckout } from "../../lib/pending-checkout.js";
+import {
+  recordReferralCommission,
+  reverseReferralCommission,
+  type DodoPaymentData,
+} from "../../lib/referrals.js";
 import { SUBSCRIPTION_ID_UNIQUE } from "../../lib/billing-ownership.js";
 import { isUniqueViolation } from "../../lib/pg-errors.js";
 import {
@@ -990,6 +995,13 @@ export async function reconcileLapsedSubscriptions(): Promise<{
   return { checked: rows.length, changed, failed };
 }
 
+/** Money back to the customer: a refund, or a chargeback the merchant lost. */
+const REFERRAL_REVERSAL_EVENTS = new Set([
+  "refund.succeeded",
+  "dispute.lost",
+  "dispute.accepted",
+]);
+
 export async function handleDodoWebhook(request: Request) {
   if (!webhookSecret) {
     console.error("[dodo webhook] DODO_PAYMENTS_WEBHOOK_SECRET is not set");
@@ -1048,6 +1060,11 @@ export async function handleDodoWebhook(request: Request) {
   try {
     if (eventType === "payment.succeeded" && data) {
       await handlePaymentSucceeded({ data });
+      await recordReferralCommission(data as DodoPaymentData);
+    } else if (REFERRAL_REVERSAL_EVENTS.has(eventType) && data) {
+      await reverseReferralCommission(
+        (data as { payment_id?: string | null }).payment_id,
+      );
     } else if (eventType === "payment.failed" && data) {
       await handlePaymentFailed({ data });
     } else if (SUBSCRIPTION_EVENTS.has(eventType) && data) {

@@ -3,6 +3,8 @@ import { FaLinkedin } from "react-icons/fa";
 import {
   SiFacebook,
   SiBluesky,
+  SiMastodon,
+  SiGoogle,
   SiYoutube,
   SiPinterest,
   SiInstagram,
@@ -17,6 +19,8 @@ const PLATFORM_ICON_MAP: Record<string, IconComponent> = {
   linkedin: FaLinkedin,
   facebook: SiFacebook,
   bluesky: SiBluesky,
+  mastodon: SiMastodon,
+  google_business: SiGoogle,
   youtube: SiYoutube,
   pinterest: SiPinterest,
   instagram: SiInstagram,

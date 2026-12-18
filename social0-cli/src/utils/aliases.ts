@@ -64,6 +64,8 @@ function normalizePlatformRef(platform: string): string {
     .replace(/^yt$/, "youtube")
     .replace(/^li$/, "linkedin")
     .replace(/^bsky$/, "bluesky")
+    .replace(/^masto$/, "mastodon")
+    .replace(/^(gbp|gmb)$/, "google_business")
     .replace(/^pin$/, "pinterest");
 }
 

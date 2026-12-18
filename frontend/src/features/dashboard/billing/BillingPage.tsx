@@ -10,6 +10,7 @@ import { fetchApi } from "@/lib/fetch-api";
 import type { SubscriptionState } from "@/lib/subscription";
 import { toSubscriptionTier } from "@/components/billing/plan-catalog";
 import { BillingPanel } from "./BillingPanel";
+import { AffiliateSection } from "./AffiliateSection";
 
 type BillingData = Extract<
   Awaited<ReturnType<typeof loadBillingPageData>>,
@@ -171,15 +172,18 @@ export function BillingPage({ embedded = false }: { embedded?: boolean } = {}) {
     );
   } else {
     body = (
-      <BillingPanel
-        subscription={subscription}
-        accountLimit={raw.accountLimit}
-        freePosts={subscription.tier === "free" ? (layout?.freePostsBanner ?? null) : null}
-        justSubscribed={justSubscribed}
-        dateFormat={raw.dateFormat}
-        timezone={raw.timezone}
-        onBillingUpdated={reloadBilling}
-      />
+      <div className="space-y-10">
+        <BillingPanel
+          subscription={subscription}
+          accountLimit={raw.accountLimit}
+          freePosts={subscription.tier === "free" ? (layout?.freePostsBanner ?? null) : null}
+          justSubscribed={justSubscribed}
+          dateFormat={raw.dateFormat}
+          timezone={raw.timezone}
+          onBillingUpdated={reloadBilling}
+        />
+        <AffiliateSection />
+      </div>
     );
   }
 

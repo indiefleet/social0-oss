@@ -400,6 +400,8 @@ export async function getPostsListData({
       originalFilename: string | null;
       url: string | null;
       thumbnailUrl: string | null;
+      /** File deleted by media retention (lib/media-cleanup.ts). */
+      removed: boolean;
     }
   >();
   if (firstIds.length > 0) {
@@ -410,6 +412,7 @@ export async function getPostsListData({
         originalFilename: mediaUploads.originalFilename,
         url: mediaUploads.url,
         thumbnailUrl: mediaUploads.thumbnailUrl,
+        status: mediaUploads.status,
       })
       .from(mediaUploads)
       .where(
@@ -428,6 +431,7 @@ export async function getPostsListData({
             originalFilename: media.originalFilename ?? null,
             url: media.url ?? null,
             thumbnailUrl: media.thumbnailUrl ?? null,
+            removed: media.status === "deleted",
           });
         }
       }
@@ -753,6 +757,8 @@ export type PostMediaRow = {
   mimeType: string;
   url: string | null;
   thumbnailUrl: string | null;
+  /** File deleted by media retention (lib/media-cleanup.ts). */
+  removed: boolean;
 };
 
 export async function getPostMedia(
@@ -767,6 +773,7 @@ export async function getPostMedia(
       mimeType: mediaUploads.mimeType,
       url: mediaUploads.url,
       thumbnailUrl: mediaUploads.thumbnailUrl,
+      status: mediaUploads.status,
     })
     .from(mediaUploads)
     .where(
@@ -781,6 +788,7 @@ export async function getPostMedia(
         mimeType: r.mimeType,
         url: r.url,
         thumbnailUrl: r.thumbnailUrl,
+        removed: r.status === "deleted",
       } satisfies PostMediaRow,
     ]),
   );

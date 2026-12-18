@@ -73,11 +73,14 @@ export const PLATFORM_CHAR_LIMITS: Record<string, number> = {
   linkedin: 3000,
   facebook: 63206,
   youtube: 5000,
+  google_business: 1500,
 };
 
 export const PLATFORM_DISPLAY_NAMES: Record<string, string> = {
   twitter_x: "X(Twitter)",
   bluesky: "Bluesky",
+  mastodon: "Mastodon",
+  google_business: "Google Business",
   threads: "Threads",
   instagram: "Instagram",
   pinterest: "Pinterest",
@@ -247,7 +250,10 @@ export function xWeightedLength(text: string): number {
 
 /** Characters as the platform counts them (X weighted, others by grapheme). */
 export function postCharCount(text: string, platform: string): number {
-  return platform === "twitter_x" ? xWeightedLength(text) : splitGraphemes(text).length;
+  if (platform === "twitter_x") return xWeightedLength(text);
+  // Mastodon counts every link as 23.
+  if (platform === "mastodon") return splitGraphemes(text.replace(/https?:\/\/[^\s]+/g, "x".repeat(23))).length;
+  return splitGraphemes(text).length;
 }
 
 export function truncateCaptionForPlatform(
@@ -255,6 +261,8 @@ export function truncateCaptionForPlatform(
   platform: string,
   isTwitterPremium = false,
 ): string {
+  // The limit is per instance; the publisher checks it and fails instead of cutting.
+  if (platform === "mastodon") return caption;
   const limit = getLimitForAccount({
     platform,
     isTwitterPremium: isTwitterPremium ?? false,

@@ -13,6 +13,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - [Homepage](https://social0.app)
 - [About](https://social0.app/about)
 - [Contact](https://social0.app/contact)
+- [Affiliate program (30% recurring)](https://social0.app/affiliates)
 - [Developers (API, MCP, CLI, OpenAPI)](https://social0.app/developers)
 - [Developers (markdown)](https://social0.app/developers.md)
 - [Auth docs](https://social0.app/auth.md)

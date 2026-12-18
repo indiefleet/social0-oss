@@ -292,6 +292,11 @@ export async function handleGetPost(input: GetPostInput): Promise<CallToolResult
   }
 }
 
+/** Overrides the "publishing started" note when the API says the replayed job failed. */
+function replayedFailure({ job_status, message }: postsApi.ReplayedFailure) {
+  return job_status ? { job_status, message } : {};
+}
+
 export async function handlePublishPost(input: PublishPostInput): Promise<CallToolResult> {
   try {
     const updateError = await updateExistingPostTargets({
@@ -315,6 +320,7 @@ export async function handlePublishPost(input: PublishPostInput): Promise<CallTo
       status: result.status,
       stream_url: result.stream_url,
       message: `Publishing started. Use get_publish_status with tracking_id=${result.tracking_id} to monitor.`,
+      ...replayedFailure(result),
     });
   } catch (error) {
     return handleApiError("publish post", error);
@@ -401,6 +407,7 @@ export async function handlePublishNow(input: PublishNowInput): Promise<CallTool
       status: result.status,
       stream_url: result.stream_url,
       message: "Post created and publishing started.",
+      ...replayedFailure(result),
     });
   } catch (error) {
     return handleApiError("publish now", error);
@@ -565,10 +572,11 @@ export const handlePostAgain = (input: PostActionInput) =>
   jsonCall(
     "post again",
     () => postsApi.postAgain(input.post_id, input.idempotency_key),
-    (d: { tracking_id: string | null }) =>
-      d.tracking_id
+    (d: { tracking_id: string | null } & postsApi.ReplayedFailure) =>
+      replayedFailure(d).message ??
+      (d.tracking_id
         ? `Published as a new post. Use get_publish_status with tracking_id=${d.tracking_id} to monitor.`
-        : "New post created.",
+        : "New post created."),
   );
 
 export const handleSetAutoPlug = ({ post_id, ...body }: SetAutoPlugInput) =>

@@ -137,7 +137,7 @@
         "schema": {
           "type": "string"
         },
-        "description": "Client-supplied key so retries do not double-publish. A retry with the same key and the same body replays the first response for 24 hours; the same key with a different body returns 422 `idempotency_key_reused`; a retry while the first request is still running returns 409 `idempotency_conflict`."
+        "description": "Client-supplied key so retries do not double-publish. A retry with the same key and the same body replays the first response for 24 hours (if that was a 202 whose job has since failed, the replay adds `job_status` and `message`; nothing is re-sent); the same key with a different body returns 422 `idempotency_key_reused`; a retry while the first request is still running returns 409 `idempotency_conflict`."
       },
       "WindowRange": {
         "name": "range",
@@ -569,7 +569,8 @@
           },
           "platform_options": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "Per-platform settings keyed by platform id, e.g. google_business (not yet enabled): {topic_type: STANDARD|EVENT|OFFER, action_type, url, title, start_date, end_date, coupon_code, redeem_url, terms}; mastodon: {visibility: public|unlisted|private|direct, content_warning, alt_texts[]}."
           }
         }
       },
@@ -610,7 +611,8 @@
           },
           "platform_options": {
             "type": "object",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "Per-platform settings keyed by platform id, e.g. google_business (not yet enabled): {topic_type: STANDARD|EVENT|OFFER, action_type, url, title, start_date, end_date, coupon_code, redeem_url, terms}; mastodon: {visibility: public|unlisted|private|direct, content_warning, alt_texts[]}."
           }
         }
       },
@@ -659,6 +661,18 @@
           "warning": {
             "type": "string",
             "description": "Present when only part of the fan-out was queued. The accounts that were not are marked failed on the post; follow this job instead of resubmitting."
+          },
+          "job_status": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "partial"
+            ],
+            "description": "Only on a response replayed for an Idempotency-Key whose publish job has since failed. Nothing was sent again."
+          },
+          "message": {
+            "type": "string",
+            "description": "Sent with `job_status`: how to retry without posting twice."
           }
         }
       },
@@ -4899,6 +4913,13 @@
                       ]
                     },
                     "warning": {
+                      "type": "string"
+                    },
+                    "job_status": {
+                      "type": "string",
+                      "description": "See `JobQueued.job_status`."
+                    },
+                    "message": {
                       "type": "string"
                     }
                   }

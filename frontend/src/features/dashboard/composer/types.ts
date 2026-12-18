@@ -56,6 +56,27 @@ export type InstagramReelConfig = {
   isStory?: boolean;
 };
 
+export type MastodonSettings = {
+  /** Unset = the account's own default on its instance. */
+  visibility?: "public" | "unlisted" | "private" | "direct";
+  contentWarning?: string;
+  /** Alt text by local media id. */
+  altTexts?: Record<string, string>;
+};
+
+export type GoogleBusinessSettings = {
+  topicType?: "STANDARD" | "EVENT" | "OFFER";
+  actionType?: "BOOK" | "ORDER" | "SHOP" | "LEARN_MORE" | "SIGN_UP" | "CALL";
+  url?: string;
+  title?: string;
+  /** YYYY-MM-DD; events and offers run all day on these dates. */
+  startDate?: string;
+  endDate?: string;
+  couponCode?: string;
+  redeemUrl?: string;
+  terms?: string;
+};
+
 export type YouTubeVisibility = "public" | "unlisted" | "private";
 
 export type YouTubeSettings = {
@@ -90,6 +111,9 @@ export type ComposerDraft = {
   /** Optional: older local autosaves don't have it. */
   youtube?: YouTubeSettings;
   instagram: InstagramReelConfig;
+  /** Optional: older local autosaves don't have it. */
+  mastodon?: MastodonSettings;
+  googleBusiness?: GoogleBusinessSettings;
   autoRepost: AutoResurfaceConfig | null;
   autoPlug: AutoPlugConfig | null;
   /** Explicit time picked in the schedule popover (null = queue / now). */
@@ -161,6 +185,8 @@ export type SettingKey =
   | "pinterest"
   | "youtube"
   | "instagram"
+  | "google_business"
+  | "mastodon"
   | "autoplug"
   | "autorepost";
 

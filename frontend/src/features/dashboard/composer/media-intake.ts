@@ -118,7 +118,7 @@ export function mediaFromRows(
   meta?: { durationSeconds?: number; isVertical?: boolean } | null,
 ): ComposerMedia[] {
   return rows
-    .filter((r) => r.mimeType.startsWith("image/") || r.mimeType.startsWith("video/"))
+    .filter((r) => !r.removed && (r.mimeType.startsWith("image/") || r.mimeType.startsWith("video/")))
     .map((r) => {
       const isVideo = r.mimeType.startsWith("video/");
       return {

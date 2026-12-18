@@ -45,6 +45,7 @@ export type LoadPostsPageDataResult =
             originalFilename: string | null;
             url: string | null;
             thumbnailUrl: string | null;
+            removed?: boolean;
           }
         >;
         resurfaceByPostId: Record<
@@ -251,6 +252,7 @@ export type LoadPostDetailMediaDataResult =
           mimeType: string;
           url: string | null;
           thumbnailUrl: string | null;
+          removed?: boolean;
         }>;
       };
     }

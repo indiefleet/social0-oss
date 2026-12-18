@@ -20,7 +20,7 @@ export interface Env {
 const CRON_JOBS: Record<string, readonly string[]> = {
   "*/5 * * * *": ["publish-scheduled", "autoplug"],
   "*/10 * * * *": ["repost", "lifecycle-emails", "tiktok-reconcile"],
-  "0 6 * * *": ["token-health", "billing-zombie-cleanup", "agency-extra-accounts"],
+  "0 6 * * *": ["token-health", "billing-zombie-cleanup", "agency-extra-accounts", "media-cleanup"],
 };
 
 // Worker entry modules may only export handlers: a plain exported const/function breaks workerd/Miniflare.

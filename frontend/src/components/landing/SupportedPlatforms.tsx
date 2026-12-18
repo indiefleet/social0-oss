@@ -46,6 +46,11 @@ const platforms = [
     src: "/icons/bluesky.svg",
   },
   {
+    name: "Mastodon",
+    type: "Text · Images · Videos",
+    src: "/icons/mastodon.svg",
+  },
+  {
     name: "Pinterest",
     type: "Pins · Videos",
     src: "/icons/pinterest.png",
@@ -65,7 +70,7 @@ export function SupportedPlatforms() {
             Supported platforms
           </div>
           <h2 className="font-sans text-[clamp(28px,4vw,44px)] font-bold leading-tight tracking-tight text-[#333C4D] dark:text-white">
-            9 platforms.
+            10 platforms.
             <br />
             More coming.
           </h2>

@@ -12,6 +12,8 @@ export const PLATFORM_PUBLISH_CONCURRENCY: Record<string, number> = {
   tiktok: 2,
   pinterest: 2,
   bluesky: 3,
+  mastodon: 3,
+  google_business: 2,
 };
 
 export function maxConcurrentPublishesForPlatform(platform: string): number {

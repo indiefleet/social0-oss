@@ -1,6 +1,7 @@
 
 import { db } from "@/db";
 import { coerceDate } from "@/lib/coerce-date.js";
+import { checkVideoSizeForAccounts } from "@/lib/platform-video-limits.js";
 import { getXLinkUsage as getXLinkUsageFor, xLinkCapError } from "@/lib/x-link-cap.js";
 import {
   posts,
@@ -47,6 +48,7 @@ import {
 import {
   carryAccountMedia,
   checkPostMediaOwnership,
+  postMediaCheckError,
   collectPostMediaIds,
   validatePostMediaCounts,
 } from "@/lib/post-media-refs";
@@ -328,12 +330,16 @@ export async function createPost(
   if (!mediaCheck.ok) {
     return {
       success: false,
-      error:
-        mediaCheck.reason === "invalid_format"
-          ? "Invalid ID format"
-          : "One or more media files are invalid or do not belong to you",
+      error: postMediaCheckError(
+        mediaCheck.reason,
+        "One or more media files are invalid or do not belong to you",
+        "Invalid ID format",
+      ),
     };
   }
+
+  const videoSizeError = await checkVideoSizeForAccounts(userId, validSelectedIds, mediaIds);
+  if (videoSizeError) return { success: false, error: videoSizeError };
 
   // RPC input is unvalidated: anything but a non-empty string means "no slot".
   const slotId =
@@ -748,6 +754,14 @@ export async function postAgainForScope(
   }
 
   const mediaIds = post.mediaIds ?? [];
+  // Retention may have removed the files since the post went out.
+  const mediaCheck = await checkPostMediaOwnership(userId, mediaIds, post.metadata);
+  if (!mediaCheck.ok) {
+    return {
+      success: false,
+      error: postMediaCheckError(mediaCheck.reason, "Couldn't use this post's media."),
+    };
+  }
 
   const linkCap = await xLinkCapError({
     userId,
@@ -1048,12 +1062,14 @@ async function updatePostInScope(
     if (!mediaCheck.ok) {
       return {
         success: false,
-        error:
-          mediaCheck.reason === "invalid_format"
-            ? "Invalid media ID format"
-            : "One or more media files are invalid",
+        error: postMediaCheckError(
+          mediaCheck.reason,
+          "One or more media files are invalid",
+        ),
       };
     }
+    const videoSizeError = await checkVideoSizeForAccounts(userId, validIds, finalMediaIds);
+    if (videoSizeError) return { success: false, error: videoSizeError };
 
     if (slotId && (!isValidUUID(slotId) || !(await userOwnsQueueSlot(userId, slotId)))) {
       return { success: false, error: "Invalid queue slot" };

@@ -7,7 +7,11 @@
 import { TwitterApi } from "twitter-api-v2";
 import { formatTwitterMediaError } from "@/lib/twitter-errors";
 import { fetchAllowedMedia } from "@/lib/media-fetch";
-import { prepareImageForPlatform } from "@/lib/publish-platforms/media";
+import {
+  bufferedMediaTooLargeError,
+  getMediaByteSize,
+  prepareImageForPlatform,
+} from "@/lib/publish-platforms/media";
 import {
   isPublishWorkerRuntime,
   uploadTwitterImageFetch,
@@ -107,6 +111,11 @@ export async function uploadTwitterVideo(
   accessToken: string,
   accessSecret: string,
 ): Promise<string> {
+  // Buffered whole below: refuse what cannot fit the 128 MB worker isolate
+  // (an OOM there kills the job and the post ends "interrupted").
+  const tooLarge = bufferedMediaTooLargeError(await getMediaByteSize(videoUrl), "X");
+  if (tooLarge) throw new Error(tooLarge);
+
   let videoRes: Response;
   try {
     videoRes = await fetchAllowedMedia(videoUrl);

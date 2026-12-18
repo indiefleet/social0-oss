@@ -51,10 +51,13 @@ export async function revokeTokenOnPlatform(
       case "threads":
         // Meta: no standard revoke for app-scoped tokens; deleting locally is sufficient.
         return;
+      // google_business: a Google revoke ends every grant in the Cloud project (YouTube too).
       case "pinterest":
       case "tiktok":
       case "twitter_x":
       case "bluesky":
+      case "mastodon":
+      case "google_business":
         // No revoke endpoint or BYOK; deleting locally is sufficient.
         return;
       default:

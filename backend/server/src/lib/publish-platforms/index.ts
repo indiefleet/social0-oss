@@ -14,6 +14,8 @@ import type {
 } from "./types";
 import { publishToFacebook } from "./facebook";
 import { publishToBluesky } from "./bluesky";
+import { publishToGoogleBusiness } from "./google-business";
+import { publishToMastodon } from "./mastodon";
 import { publishToYouTube } from "./youtube";
 import { publishToPinterest } from "./pinterest";
 import { publishToInstagram } from "./instagram";
@@ -61,6 +63,12 @@ export async function publishToPlatform(
       break;
     case "bluesky":
       result = await publishToBluesky(pub, post, accessToken, accessSecret);
+      break;
+    case "google_business":
+      result = await publishToGoogleBusiness(pub, post, accessToken, platformOptions?.google_business);
+      break;
+    case "mastodon":
+      result = await publishToMastodon(pub, post, accessToken, platformOptions?.mastodon);
       break;
     case "youtube":
       result = await publishToYouTube(pub, post, accessToken);

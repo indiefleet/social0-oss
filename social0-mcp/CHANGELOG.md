@@ -7,6 +7,7 @@ All notable changes to the Social0 MCP server are documented here.
 ### Fixed
 
 - `publish_post` called again with different `platforms`, `media` or `platform_options` within 10 minutes no longer gets the first call's stored answer (an error included) replayed. The derived idempotency key now covers what the call changes
+- `publish_now`, `publish_post` and `post_again` no longer report "publishing started" when a repeated call gets a stored response whose publish job has since failed: the result carries `job_status` and says nothing was sent again
 
 ## [0.6.0] - 2026-11-23
 

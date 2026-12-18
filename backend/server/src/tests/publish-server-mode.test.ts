@@ -132,8 +132,8 @@ describe("without PUBLISH_DISPATCH or Cloudflare credentials", () => {
 });
 
 describe("PUBLISH_DISPATCH=cloudflare", () => {
-  it("keeps only X, TikTok and Bluesky on the API", () => {
+  it("keeps only X, TikTok, Bluesky and Mastodon on the API", () => {
     process.env.PUBLISH_DISPATCH = "cloudflare";
-    expect([...getServerSidePublishPlatforms()].sort()).toEqual(["bluesky", "tiktok", "twitter_x"]);
+    expect([...getServerSidePublishPlatforms()].sort()).toEqual(["bluesky", "mastodon", "tiktok", "twitter_x"]);
   });
 });

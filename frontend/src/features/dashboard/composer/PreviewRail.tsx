@@ -20,6 +20,8 @@ import type {
 const MEDIA_SHOWN: Record<string, number> = {
   twitter_x: 4,
   bluesky: 4,
+  mastodon: 4,
+  google_business: 1,
   threads: 4,
   pinterest: 1,
   tiktok: 1,

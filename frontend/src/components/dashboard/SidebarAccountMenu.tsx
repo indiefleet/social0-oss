@@ -255,6 +255,12 @@ function AccountMenuPanel({
         />
         <MenuRow
           icon={ChatCircle}
+          label="Send feedback"
+          href="/feedback"
+          onClick={onClose}
+        />
+        <MenuRow
+          icon={ChatCircle}
           label="Get support"
           href={`mailto:${LEGAL_ENTITY.supportEmail}`}
           onClick={onClose}

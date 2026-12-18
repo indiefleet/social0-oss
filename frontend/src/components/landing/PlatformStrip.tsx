@@ -20,6 +20,7 @@ const PLATFORMS = [
     darkSrc: "/icons/threads-white.png",
   },
   { name: "Bluesky", src: "/icons/bluesky.svg" },
+  { name: "Mastodon", src: "/icons/mastodon.svg" },
   {
     name: "Pinterest",
     // ponytail: red disc sits inset in the PNG — scale up to match peer icon weight

@@ -7,10 +7,12 @@ import { VemetricAnalytics } from "@/components/VemetricAnalytics";
 import { syncAppBuild, registerStaleAssetRecovery } from "@/lib/app-build-sync";
 import { installMobileViewportListener } from "@/lib/mobile-viewport";
 import { captureFirstTouch } from "@/lib/first-touch";
+import { captureReferral } from "@/lib/referral";
 import "@/index.css";
 
 registerStaleAssetRecovery();
 captureFirstTouch();
+captureReferral();
 
 // Publishes --vv-height / --kb-inset before first paint so fixed bottom
 // affordances are never laid out behind the mobile keyboard. DOM-level and

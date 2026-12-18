@@ -8,9 +8,11 @@ export const SUPPORTED_PLATFORMS = [
   "twitter_x",
   "threads",
   "bluesky",
+  "mastodon",
+  "google_business",
 ] as const;
 
 export type SupportedPlatform = (typeof SUPPORTED_PLATFORMS)[number];
 
 /** Platforms whose OAuth tokens do not expire (BYOK or non-expiring credentials). */
-export const NEVER_EXPIRES_PLATFORMS = new Set<string>(["bluesky", "twitter_x"]);
+export const NEVER_EXPIRES_PLATFORMS = new Set<string>(["bluesky", "twitter_x", "mastodon"]);

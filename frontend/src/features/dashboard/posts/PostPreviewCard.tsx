@@ -1,6 +1,8 @@
+import { ImageOff } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import AppImage from "@/components/AppImage";
 import { InlineError, NetworkIcon, Skeleton, Tabs, networkLabel } from "@/components/app";
+import { MEDIA_REMOVED_LABEL } from "@/lib/media-retention";
 import { cn } from "@/lib/utils";
 import type { ListPublication, ThreadPart } from "./posts-model";
 
@@ -10,6 +12,7 @@ export type PreviewMedia = {
   mimeType: string;
   url: string | null;
   thumbnailUrl: string | null;
+  removed?: boolean;
 };
 
 function MediaTile({ m, large }: { m: PreviewMedia; large?: boolean }) {
@@ -21,7 +24,12 @@ function MediaTile({ m, large }: { m: PreviewMedia; large?: boolean }) {
         large ? "aspect-[4/5] max-h-80 w-full" : "aspect-square",
       )}
     >
-      {isVideo ? (
+      {m.removed ? (
+        <div className="flex h-full min-h-24 w-full flex-col items-center justify-center gap-1 px-2 text-center text-xs text-text-muted">
+          <ImageOff className="size-5" aria-hidden />
+          <span>{MEDIA_REMOVED_LABEL}</span>
+        </div>
+      ) : isVideo ? (
         <video
           src={m.url ?? undefined}
           poster={m.thumbnailUrl ?? undefined}

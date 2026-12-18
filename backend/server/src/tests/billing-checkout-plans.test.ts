@@ -19,6 +19,7 @@ const { mocks } = vi.hoisted(() => {
       createSession: vi.fn(),
       resolveCheckoutSession: vi.fn(),
       agencyExtras: vi.fn(async () => 0),
+      referralCode: vi.fn(async (): Promise<string | null> => null),
     },
   };
 });
@@ -64,6 +65,9 @@ vi.mock("../lib/pending-checkout.js", () => ({
 }));
 vi.mock("../lib/extra-accounts.js", () => ({
   agencyExtraAccountsForUser: mocks.agencyExtras,
+}));
+vi.mock("../lib/referrals.js", () => ({
+  referralCodeForUser: mocks.referralCode,
 }));
 vi.mock("dodopayments", () => ({
   default: class {
@@ -111,6 +115,21 @@ describe("POST /api/billing/checkout", () => {
       expect(mocks.createSession).not.toHaveBeenCalled();
     },
   );
+
+  it("passes the account's referral code into checkout metadata", async () => {
+    mocks.referralCode.mockResolvedValueOnce("jane");
+    await post({ plan: "creator" });
+    expect(mocks.referralCode).toHaveBeenCalledWith("user_1");
+    expect(mocks.createSession.mock.calls[0][0].metadata).toMatchObject({
+      userId: "user_1",
+      referral_code: "jane",
+    });
+  });
+
+  it("adds no referral key for an account nobody referred", async () => {
+    await post({ plan: "creator" });
+    expect(mocks.createSession.mock.calls[0][0].metadata).not.toHaveProperty("referral_code");
+  });
 
   it("rejects an unknown plan", async () => {
     const res = await post({ plan: "enterprise" });

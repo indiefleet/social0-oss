@@ -30,6 +30,7 @@ export const REFRESHABLE_PLATFORMS = new Set([
   "linkedin",
   "tiktok",
   "youtube",
+  "google_business",
   "instagram",
   "threads",
   "facebook",
@@ -218,6 +219,30 @@ async function refreshTokenUnlocked(
     await persistTokens(account.id, newAccessToken, expiresIn);
     console.log(`✅ Refreshed Facebook token for account ${accountId}`);
     return newAccessToken;
+  }
+
+  if (platform === "google_business") {
+    const { GOOGLE_BUSINESS_CLIENT_ID: clientId, GOOGLE_BUSINESS_CLIENT_SECRET: clientSecret } = process.env;
+    if (!account.encryptedRefreshToken || !clientId || !clientSecret) {
+      throw new Error("Reconnect your Google Business Profile from Connections.");
+    }
+    const response = await refreshFetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: clientSecret,
+        grant_type: "refresh_token",
+        refresh_token: decryptToken(account.encryptedRefreshToken, account.id),
+      }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.access_token) {
+      console.error("Google Business token refresh failed:", { status: response.status, error: data.error });
+      throw new Error("Failed to refresh Google Business token. Please reconnect your account.");
+    }
+    await persistTokens(account.id, data.access_token, data.expires_in || 3600, data.refresh_token);
+    return data.access_token as string;
   }
 
   if (platform === "tiktok") {

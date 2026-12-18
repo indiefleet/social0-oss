@@ -1,3 +1,6 @@
+import { MEDIA_REMOVED_ERROR } from "../lib/media-retention.js";
+import { localPostFields, parseGoogleBusinessOptions } from "../lib/google-business/options.js";
+import { isMastodonVisibility, parseMastodonAccountOptions } from "../lib/mastodon/options.js";
 import { and, desc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 import { coerceDate } from "@/lib/coerce-date.js";
 import { xLinkCapError } from "@/lib/x-link-cap.js";
@@ -38,8 +41,10 @@ import {
   checkSelectedAccounts,
   SELECTED_ACCOUNT_OVER_PLAN_LIMIT_ERROR,
 } from "../lib/post-account-refs.js";
+import { videoSizeLimitError } from "../lib/platform-video-limits.js";
 import {
   checkPostMediaOwnership,
+  postMediaCheckError,
   validatePostMediaCounts,
 } from "../lib/post-media-refs.js";
 import {
@@ -140,9 +145,10 @@ async function validateMetadataMedia(
 ): Promise<string | null> {
   const check = await checkPostMediaOwnership(userId, [], metadata);
   if (check.ok) return null;
-  return check.reason === "invalid_format"
-    ? "Invalid media ID format"
-    : "One or more media files are invalid or do not belong to you";
+  return postMediaCheckError(
+    check.reason,
+    "One or more media files are invalid or do not belong to you",
+  );
 }
 
 async function validateOwnedMedia(
@@ -155,7 +161,7 @@ async function validateOwnedMedia(
   }
   const normalizedIds = normalizeUuidList(mediaIds);
   const owned = await db
-    .select({ id: mediaUploads.id })
+    .select({ id: mediaUploads.id, status: mediaUploads.status })
     .from(mediaUploads)
     .where(
       and(
@@ -163,6 +169,7 @@ async function validateOwnedMedia(
         inArray(mediaUploads.id, normalizedIds),
       ),
     );
+  if (owned.some((m) => m.status === "deleted")) return MEDIA_REMOVED_ERROR;
   const ownedSet = new Set(owned.map((m) => m.id));
   if (!normalizedIds.every((id) => ownedSet.has(id))) {
     return "One or more media files are invalid or do not belong to you";
@@ -173,10 +180,10 @@ async function validateOwnedMedia(
 type V1PostForm = "text" | "image" | "video" | "collection";
 
 const FORM_PLATFORMS: Record<V1PostForm, string[]> = {
-  text: ["facebook", "bluesky", "twitter_x", "linkedin", "threads"],
+  text: ["facebook", "bluesky", "mastodon", "google_business", "twitter_x", "linkedin", "threads"],
   image: [
     "facebook",
-    "bluesky",
+    "bluesky", "mastodon", "google_business",
     "twitter_x",
     "linkedin",
     "threads",
@@ -186,7 +193,7 @@ const FORM_PLATFORMS: Record<V1PostForm, string[]> = {
   ],
   video: [
     "facebook",
-    "bluesky",
+    "bluesky", "mastodon",
     "twitter_x",
     "linkedin",
     "threads",
@@ -227,7 +234,7 @@ async function validateTargetsForMedia(
       ),
     mediaIds.length
       ? db
-          .select({ id: mediaUploads.id, mimeType: mediaUploads.mimeType })
+          .select({ id: mediaUploads.id, mimeType: mediaUploads.mimeType, sizeBytes: mediaUploads.sizeBytes })
           .from(mediaUploads)
           .where(
             and(
@@ -237,6 +244,12 @@ async function validateTargetsForMedia(
           )
       : Promise.resolve([]),
   ]);
+
+  const sizeErr = videoSizeLimitError(
+    accounts.map((x) => x.platform),
+    media.filter((m) => m.mimeType?.startsWith("video/")).map((m) => m.sizeBytes ?? 0),
+  );
+  if (sizeErr) return sizeErr;
 
   const form = inferPostFormFromMimeTypes(media.map((m) => m.mimeType ?? ""));
   const allowed = new Set(FORM_PLATFORMS[form]);
@@ -445,6 +458,8 @@ async function compilePlatformOptions(input: {
     twitter_x: ["twitter_x", "twitter", "x"],
     threads: ["threads"],
     bluesky: ["bluesky"],
+    mastodon: ["mastodon"],
+    google_business: ["google_business"],
   })) {
     const platformConfig = platformOption(options, ...aliases);
     if (!platformConfig) continue;
@@ -567,6 +582,37 @@ async function compilePlatformOptions(input: {
       }
     }
     if (Object.keys(instagramMeta).length > 0) metadata.instagram = instagramMeta;
+  }
+
+  const googleBusiness = platformOption(options, "google_business");
+  if (googleBusiness) {
+    const gbpMeta = asRecord(metadata.google_business) ?? {};
+    for (const account of accountsForPlatform(targetAccounts, "google_business")) {
+      const parsed = parseGoogleBusinessOptions(optionForAccount(googleBusiness, account.id));
+      if (!parsed) continue;
+      try {
+        localPostFields(parsed);
+      } catch (err) {
+        return { ok: false, error: (err as Error).message };
+      }
+      gbpMeta[account.id] = { ...(asRecord(gbpMeta[account.id]) ?? {}), ...parsed };
+    }
+    if (Object.keys(gbpMeta).length > 0) metadata.google_business = gbpMeta;
+  }
+
+  const mastodon = platformOption(options, "mastodon");
+  if (mastodon) {
+    const mastodonMeta = asRecord(metadata.mastodon) ?? {};
+    for (const account of accountsForPlatform(targetAccounts, "mastodon")) {
+      const accountConfig = optionForAccount(mastodon, account.id);
+      const rawVisibility = readString(accountConfig, ["visibility"]);
+      if (rawVisibility && !isMastodonVisibility(rawVisibility.toLowerCase())) {
+        return { ok: false, error: "mastodon.visibility must be public, unlisted, private or direct" };
+      }
+      const parsed = parseMastodonAccountOptions(accountConfig);
+      if (parsed) mastodonMeta[account.id] = { ...(asRecord(mastodonMeta[account.id]) ?? {}), ...parsed };
+    }
+    if (Object.keys(mastodonMeta).length > 0) metadata.mastodon = mastodonMeta;
   }
 
   const tiktok = platformOption(options, "tiktok");

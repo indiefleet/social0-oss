@@ -1,3 +1,5 @@
+import { parseGoogleBusinessOptions } from "@/lib/google-business/options";
+import { parseMastodonAccountOptions } from "@/lib/mastodon/options";
 import { db } from "../db/index.js";
 import {
   posts,
@@ -1531,6 +1533,8 @@ export async function executePublish(
     } else if (
       pub.platform === "facebook" ||
       pub.platform === "bluesky" ||
+      pub.platform === "mastodon" ||
+      pub.platform === "google_business" ||
       pub.platform === "youtube" ||
       pub.platform === "pinterest" ||
       pub.platform === "instagram" ||
@@ -1561,6 +1565,7 @@ export async function executePublish(
       let tokenForPublish = accessToken;
       if (
         pub.platform === "youtube" ||
+        pub.platform === "google_business" ||
         pub.platform === "tiktok" ||
         pub.platform === "instagram" ||
         pub.platform === "threads" ||
@@ -1627,6 +1632,16 @@ export async function executePublish(
           if (autoAddMusic !== undefined) {
             platformOptions = { tiktok: { autoAddMusic } };
           }
+        }
+        if (pub.platform === "google_business") {
+          const saved = (post.metadata as { google_business?: Record<string, unknown> } | null)
+            ?.google_business?.[pub.connectedAccountId];
+          platformOptions = { google_business: parseGoogleBusinessOptions(saved) };
+        }
+        if (pub.platform === "mastodon") {
+          const saved = (post.metadata as { mastodon?: Record<string, unknown> } | null)
+            ?.mastodon?.[pub.connectedAccountId];
+          platformOptions = { mastodon: parseMastodonAccountOptions(saved) };
         }
         if (pub.platform === "instagram") {
           const instagramMeta = (() => {

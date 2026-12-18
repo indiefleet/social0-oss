@@ -5,6 +5,8 @@ export type PostMediaRow = {
   mimeType: string;
   url: string | null;
   thumbnailUrl: string | null;
+  /** The file was deleted by media retention; url is null. */
+  removed?: boolean;
 };
 
 export type ResurfaceDetail = {

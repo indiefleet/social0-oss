@@ -2,6 +2,7 @@
  * Media fetch/prepare helpers for platform publishers (SSRF-safe allowlisted URLs).
  */
 
+import { WORKER_BUFFERED_VIDEO_LIMIT_BYTES } from "../platform-video-limits.js";
 import { db } from "@/db";
 import { mediaUploads } from "@/db/schema";
 import { inArray } from "drizzle-orm";
@@ -133,6 +134,7 @@ const PLATFORM_IMAGE_LIMITS: Record<string, number> = {
   tiktok: 8 * 1024 * 1024,
   pinterest: 20 * 1024 * 1024,
   bluesky: 1_000_000, // Bluesky API limit per image
+  mastodon: 8 * 1024 * 1024, // older instances cap images at 8 MB
   threads: 8 * 1024 * 1024,
   youtube: 2 * 1024 * 1024,
 };
@@ -275,7 +277,7 @@ export async function fetchMediaBytes(
  * `publishing` until the stale sweeper fails it. Uploads that read the file in
  * ranges (YouTube) have no such limit.
  */
-export const PUBLISH_WORKER_MAX_BUFFERED_MEDIA_BYTES = 40 * 1024 * 1024;
+export const PUBLISH_WORKER_MAX_BUFFERED_MEDIA_BYTES = WORKER_BUFFERED_VIDEO_LIMIT_BYTES;
 
 function formatMb(bytes: number): string {
   return (bytes / 1024 / 1024).toFixed(1);
@@ -294,7 +296,7 @@ export function bufferedMediaTooLargeError(
   if (sizeBytes == null || sizeBytes <= PUBLISH_WORKER_MAX_BUFFERED_MEDIA_BYTES) {
     return null;
   }
-  return `This video is ${formatMb(sizeBytes)} MB. ${platformName} uploads from the publish worker are limited to ${PUBLISH_WORKER_MAX_BUFFERED_MEDIA_BYTES / 1024 / 1024} MB. Compress the video and try again.`;
+  return `This video is ${formatMb(sizeBytes)} MB, too large for ${platformName} (max ${PUBLISH_WORKER_MAX_BUFFERED_MEDIA_BYTES / 1024 / 1024} MB). Compress the video and try again.`;
 }
 
 /**

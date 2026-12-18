@@ -4,6 +4,7 @@ import {
   HeadObjectCommand,
   GetObjectCommand,
   DeleteObjectCommand,
+  ListObjectsV2Command,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
@@ -200,4 +201,29 @@ export async function deleteR2Object(key: string): Promise<void> {
   const client = getR2Client();
   const bucket = getR2BucketName();
   await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
+}
+
+/** One page of objects under `prefix` (1000 max); pass `token` from the previous page. */
+export async function listR2ObjectsPage(
+  prefix: string,
+  token?: string,
+): Promise<{
+  objects: { key: string; size: number; lastModified: Date }[];
+  next: string | undefined;
+}> {
+  const res = await getR2Client().send(
+    new ListObjectsV2Command({
+      Bucket: getR2BucketName(),
+      Prefix: prefix,
+      ContinuationToken: token,
+    }),
+  );
+  return {
+    objects: (res.Contents ?? []).flatMap((o) =>
+      o.Key && o.LastModified
+        ? [{ key: o.Key, size: o.Size ?? 0, lastModified: o.LastModified }]
+        : [],
+    ),
+    next: res.IsTruncated ? res.NextContinuationToken : undefined,
+  };
 }

@@ -27,10 +27,12 @@ export function publishesEverythingOnServer(
  *   re-encoded with sharp before upload. sharp is native and the worker aliases
  *   it to a stub that throws, so on CF those images were dropped or failed the
  *   post. Set BLUESKY_PUBLISH_ON_CF=1 only once the worker can compress images.
+ * - mastodon: always on the API. The instance is user-supplied, and only Node
+ *   can refuse hosts that resolve to private addresses (publicAddressFetch).
  */
 export function getServerSidePublishPlatforms(): Set<string> {
   if (publishesEverythingOnServer()) return new Set<string>(SUPPORTED_PLATFORMS);
-  const platforms = new Set<string>();
+  const platforms = new Set<string>(["mastodon"]);
   if (process.env.TWITTER_PUBLISH_ON_CF !== "1") {
     platforms.add("twitter_x");
   }

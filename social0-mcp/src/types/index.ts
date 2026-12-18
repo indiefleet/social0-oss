@@ -8,6 +8,8 @@ export const SUPPORTED_PLATFORMS = [
   "twitter_x",
   "threads",
   "bluesky",
+  "mastodon",
+  "google_business",
 ] as const;
 
 export type Platform = (typeof SUPPORTED_PLATFORMS)[number];

@@ -23,7 +23,7 @@ export function CalendarPostChip({
   style?: CSSProperties;
   showSnippet?: boolean;
 }) {
-  const { use24, postHref, linkState, pending, dragging } = useCalendar();
+  const { use24, postHref, linkState, pending, dragging, readOnly } = useCalendar();
   const drag = useEventDrag(event);
   const first = event.networks[0]?.network ?? event.fallbackPlatform;
   const extra = Math.max(0, event.networks.length - 1);
@@ -34,25 +34,24 @@ export function CalendarPostChip({
     event.pill === "partly_published" ||
     event.brokenAccountIds.length > 0;
 
-  return (
-    <Link
-      href={postHref(event.id)}
-      state={linkState}
-      draggable={drag.draggable}
-      onDragStart={drag.onDragStart}
-      onDragEnd={drag.onDragEnd}
-      aria-label={label}
-      title={drag.draggable ? `${label}. Drag to move.` : label}
-      style={style}
-      className={cn(
-        "group/chip flex min-w-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs leading-4 transition-[opacity,filter] hover:brightness-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 dark:hover:brightness-110",
-        CHIP_TONE[event.pill],
-        drag.draggable && "cursor-grab active:cursor-grabbing",
-        dragging?.id === event.id && "opacity-40",
-        isPending && "opacity-70",
-        className,
-      )}
-    >
+  const chipClass = cn(
+    "group/chip flex min-w-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs leading-4 transition-[opacity,filter] hover:brightness-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 dark:hover:brightness-110",
+    CHIP_TONE[event.pill],
+    drag.draggable && "cursor-grab active:cursor-grabbing",
+    dragging?.id === event.id && "opacity-40",
+    isPending && "opacity-70",
+    className,
+  );
+  const body = (
+    <>
+      {event.thumbnailUrl ? (
+        <img
+          src={event.thumbnailUrl}
+          alt=""
+          loading="lazy"
+          className="size-4 shrink-0 rounded-sm object-cover"
+        />
+      ) : null}
       {event.isDraft ? (
         <PenLine className="size-3 shrink-0 text-text-muted" aria-hidden />
       ) : first ? (
@@ -85,6 +84,29 @@ export function CalendarPostChip({
           aria-hidden
         />
       ) : null}
+    </>
+  );
+
+  if (readOnly) {
+    return (
+      <div aria-label={label} title={label} style={style} className={chipClass}>
+        {body}
+      </div>
+    );
+  }
+  return (
+    <Link
+      href={postHref(event.id)}
+      state={linkState}
+      draggable={drag.draggable}
+      onDragStart={drag.onDragStart}
+      onDragEnd={drag.onDragEnd}
+      aria-label={label}
+      title={drag.draggable ? `${label}. Drag to move.` : label}
+      style={style}
+      className={chipClass}
+    >
+      {body}
     </Link>
   );
 }

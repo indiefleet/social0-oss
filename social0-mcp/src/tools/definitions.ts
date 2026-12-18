@@ -11,6 +11,8 @@ const platformEnum = [
   "twitter_x",
   "threads",
   "bluesky",
+  "mastodon",
+  "google_business",
 ] as const;
 
 const postStatusEnum = [
@@ -33,7 +35,7 @@ const idempotencyKeyProperty = {
 const platformOptionsProperty = {
   type: "object",
   description:
-    "Advanced per-platform settings. Supports content/caption and media per platform, plus pinterest board_id/title/link/create_board, tiktok title/privacy/draft/comment/duet/stitch/commercial/AI flags, instagram cover_image_url/trial_reel/first_comment/collaborators (up to 3 usernames)/story (true posts one image or video as a story, no caption), youtube title/privacy (public, unlisted, private)/made_for_kids/tags, and x/twitter_x madeWithAi/paidPartnership/reply_settings (everyone, following, mentionedUsers).",
+    "Advanced per-platform settings. Supports content/caption and media per platform, plus pinterest board_id/title/link/create_board, tiktok title/privacy/draft/comment/duet/stitch/commercial/AI flags, instagram cover_image_url/trial_reel/first_comment/collaborators (up to 3 usernames)/story (true posts one image or video as a story, no caption), youtube title/privacy (public, unlisted, private)/made_for_kids/tags, x/twitter_x madeWithAi/paidPartnership/reply_settings (everyone, following, mentionedUsers), and mastodon visibility (public, unlisted, private, direct)/content_warning/alt_texts (one per media item, in order).",
   additionalProperties: true,
 } as const;
 

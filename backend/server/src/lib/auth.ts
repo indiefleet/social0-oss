@@ -6,6 +6,7 @@ import { getCorsOrigins } from "./app-url.js";
 import { env, getAuthApiBaseUrl } from "./env.js";
 import { sendEmail } from "./mail.js";
 import { user, session, account, verification } from "../db/schema.js";
+import { attributeNewUser } from "./referrals.js";
 
 const subjects: Record<string, string> = {
   "sign-in": "Your Social0 sign-in code",
@@ -77,6 +78,24 @@ export const auth = betterAuth({
       expiresIn: 600,
     }),
   ],
+  databaseHooks: {
+    user: {
+      create: {
+        // Referral attribution happens here and nowhere else: once, when the
+        // account is created, from the ?ref cookie on that request.
+        after: async (created, ctx) => {
+          try {
+            await attributeNewUser(
+              created,
+              ctx?.request?.headers.get("cookie") ?? ctx?.headers?.get("cookie"),
+            );
+          } catch (e) {
+            console.error("[referrals] attribution failed:", e instanceof Error ? e.message : e);
+          }
+        },
+      },
+    },
+  },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,

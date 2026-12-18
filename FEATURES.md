@@ -15,7 +15,7 @@ Plan gates reflect `frontend/src/lib/plans.ts` and the pricing page.
 
 ---
 
-## Supported platforms (9)
+## Supported platforms (10)
 
 | Platform | Connect method | Notes |
 | -------- | -------------- | ----- |
@@ -28,6 +28,9 @@ Plan gates reflect `frontend/src/lib/plans.ts` and the pricing page.
 | **YouTube** | Google OAuth | Videos and Shorts |
 | **Pinterest** | Pinterest OAuth | Board picker per pin |
 | **Bluesky** | BYOK (handle + app password) | AT Protocol |
+| **Mastodon** | OAuth on any instance (app registered per connect) | Instance character limit, alt text, content warning, visibility; no threads, analytics or inbox |
+
+**Built but off:** Google Business Profile local posts (update, offer, event; one photo and a button). Needs Google's API approval, then `GOOGLE_BUSINESS_ENABLED` and `VITE_GOOGLE_BUSINESS_ENABLED`.
 
 ---
 
@@ -35,9 +38,9 @@ Plan gates reflect `frontend/src/lib/plans.ts` and the pricing page.
 
 | Type | Description | Platforms |
 | ---- | ----------- | --------- |
-| **Text** | Plain text post | Facebook, Bluesky, X, LinkedIn, Threads |
-| **Image** | Image + optional caption | Facebook, Bluesky, X, LinkedIn, Threads, Pinterest, TikTok, Instagram |
-| **Video** | Video + optional caption | Facebook, Bluesky, X, LinkedIn, Threads, YouTube, Pinterest, TikTok, Instagram |
+| **Text** | Plain text post | Facebook, Bluesky, Mastodon, X, LinkedIn, Threads |
+| **Image** | Image + optional caption | Facebook, Bluesky, Mastodon, X, LinkedIn, Threads, Pinterest, TikTok, Instagram |
+| **Video** | Video + optional caption | Facebook, Bluesky, Mastodon, X, LinkedIn, Threads, YouTube, Pinterest, TikTok, Instagram |
 | **Threads** | Multi-post thread | X, Threads, Bluesky |
 | **Collection** | Mixed images & videos in one post | X, Threads, Instagram |
 
@@ -49,6 +52,7 @@ Plan gates reflect `frontend/src/lib/plans.ts` and the pricing page.
 - **Carousel / multi-image**: image collections and Instagram-style carousels (every plan)
 - **Aspect-ratio guidance**: video dimension hints before upload
 - **Drag-and-drop media**: images and videos in composer and create forms
+- **Media retention**: files are deleted 60 days after a post is published on every network (and unattached uploads after 7 days); drafts, scheduled, queued and failed posts keep theirs. Text, links and analytics stay; the post shows "Media removed after 60 days" and Duplicate / Post again ask you to upload the media again. Daily job: `POST /api/cron/media-cleanup` (`lib/media-cleanup.ts`; `MEDIA_CLEANUP_DRY_RUN=1`, `MEDIA_CLEANUP_DISABLED=1`)
 - **Instagram Stories**: Instagram settings → **Post as a story** (image or video posts, one media item). Stories carry no caption, first comment or collaborators; the caption stays on the post for other networks. `/v1` and MCP: `platform_options.instagram.story: true`
 - **Saved captions & hashtag sets**: **Saved** in the composer toolbar inserts a saved snippet at the cursor or saves the current caption. Shared per workspace (Main or team workspace); up to 200 per workspace (`snippets.*` RPC, `caption_snippets` table)
 - **Drafts**: save work in progress; edit later from Posts → Drafts
@@ -221,7 +225,7 @@ FIXME: the analytics card still renders for any published/partial post; non-live
 | Connected accounts | 3 | 15 (16th offers a one-click move to Agency) | 59 included, then $1/mo ($10/yr) each, billed automatically as they connect; never blocks (backstop 10,000 extras, `lib/extra-accounts.ts`) |
 | Lifetime free posts | 10 | — | — |
 | Unlimited posts | After free cap | ✓ | ✓ |
-| All 9 platforms | ✓ | ✓ | ✓ |
+| All 10 platforms | ✓ | ✓ | ✓ |
 | Schedule, calendar, drafts, queue | ✓ | ✓ | ✓ |
 | Multiple accounts per platform, workspaces | — | ✓ | ✓ |
 | Bulk tools (image/video) | — | ✓ | ✓ |

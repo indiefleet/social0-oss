@@ -20,6 +20,10 @@ const PLATFORM_ALIASES: Record<string, Platform> = {
   threads: "threads",
   bluesky: "bluesky",
   bsky: "bluesky",
+  mastodon: "mastodon",
+  masto: "mastodon",
+  google_business: "google_business",
+  gbp: "google_business",
 };
 
 export function normalizePlatform(value: string): Platform | null {

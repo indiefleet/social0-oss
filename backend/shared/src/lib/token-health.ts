@@ -33,6 +33,7 @@ const PLATFORMS_WITH_EXPIRING_TOKENS = new Set([
   "facebook",
   "threads",
   "youtube",
+  "google_business",
   "tiktok",
   "pinterest",
 ]);
@@ -191,6 +192,14 @@ async function verifyToken(
     }
     case "youtube":
       return verifyYouTubeToken(accessToken);
+    case "google_business": {
+      // tokeninfo, not the Business API: its quota is small and approval-gated.
+      const r = await verifyFetch(
+        `https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(accessToken.trim())}`,
+      );
+      if (r.status >= 500 || r.status === 429) return r.status;
+      return r.ok ? 200 : 401;
+    }
     case "tiktok": {
       const r = await verifyFetch(
         "https://open.tiktokapis.com/v2/user/info/?fields=open_id",
@@ -237,6 +246,7 @@ function proactiveRefreshHorizonMs(platform: string): number {
 
 const REFRESH_ON_HEALTH = new Set([
   "youtube",
+  "google_business",
   "tiktok",
   "linkedin",
   "instagram",

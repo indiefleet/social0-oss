@@ -17,7 +17,7 @@ export async function onRequestGet({ params }: Pick<Context, "params">): Promise
   const r = await fetch(`${UP}/js/script.js`, {
     cf: { cacheTtl: 86400, cacheEverything: true },
   } as RequestInit).catch(() => null);
-  if (!r?.ok) return new Response("", { status: 204 });
+  if (!r?.ok) return new Response(null, { status: 204 });
   return new Response(r.body, {
     headers: {
       "content-type": "application/javascript; charset=utf-8",

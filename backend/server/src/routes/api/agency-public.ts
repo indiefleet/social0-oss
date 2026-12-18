@@ -6,6 +6,7 @@ import { enforceRateLimit, publicClientLinkLimiter } from "../../lib/ratelimit.j
 import { loadPublicApproval, recordDecision } from "../../lib/agency/approvals.js";
 import { ownerHasAgencyTools } from "../../lib/agency/gate.js";
 import { buildMonthlyReport, monthKey } from "../../lib/agency/report.js";
+import { buildSharedCalendar, resolveCalendarShareLink } from "../../lib/agency/calendar-share.js";
 
 /** No-login pages an agency shares with its client. Token in the URL is the credential. */
 async function limited(request: FastifyRequest, reply: FastifyReply): Promise<boolean> {
@@ -65,5 +66,17 @@ export async function registerAgencyPublicRoutes(app: FastifyInstance) {
     });
     if (!report) return reply.status(400).send({ error: "Invalid month" });
     return report;
+  });
+
+  app.get("/calendars/public/:token", async (request, reply) => {
+    if (await limited(request, reply)) return;
+    const { token } = request.params as { token: string };
+    const { from, to } = request.query as { from?: string; to?: string };
+    reply.header("Cache-Control", "no-store");
+    const link = await resolveCalendarShareLink(token);
+    if (!link) return reply.status(404).send({ error: "Not found" });
+    const calendar = await buildSharedCalendar(link, { from, to });
+    if (!calendar) return reply.status(400).send({ error: "Invalid range" });
+    return calendar;
   });
 }

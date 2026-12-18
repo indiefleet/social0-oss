@@ -45,6 +45,7 @@ const RESOURCE_LINKS: MoreLink[] = [
     label: "Feedback & feature requests",
     icon: Megaphone,
   },
+  { href: "/feedback", label: "Send feedback", icon: ChatCircle },
   {
     href: `mailto:${LEGAL_ENTITY.supportEmail}`,
     label: "Get support",

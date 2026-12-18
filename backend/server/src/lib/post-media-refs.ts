@@ -10,9 +10,10 @@
  * the publish-time `media_uploads` lookup throw.
  */
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { mediaUploads } from "../db/schema.js";
+import { MEDIA_REMOVED_ERROR } from "./media-retention.js";
 import { isValidUUID } from "./validation.js";
 import {
   MAX_MEDIA_IDS_PER_POST,
@@ -96,7 +97,8 @@ export function carryAccountMedia(
 
 /**
  * Of `ids`, the ones that are well-formed UUIDs naming an upload `userId`
- * owns. Returned lower-cased (Postgres' uuid text form); compare with
+ * owns and that still has its file (retention marks the rest `deleted`).
+ * Returned lower-cased (Postgres' uuid text form); compare with
  * `id.toLowerCase()`.
  */
 export async function ownedMediaIdSet(
@@ -111,7 +113,11 @@ export async function ownedMediaIdSet(
     .select({ id: mediaUploads.id })
     .from(mediaUploads)
     .where(
-      and(eq(mediaUploads.userId, userId), inArray(mediaUploads.id, candidates)),
+      and(
+        eq(mediaUploads.userId, userId),
+        ne(mediaUploads.status, "deleted"),
+        inArray(mediaUploads.id, candidates),
+      ),
     );
   return new Set(rows.map((r) => r.id.toLowerCase()));
 }
@@ -156,9 +162,22 @@ export function validatePostMediaCounts(
   return null;
 }
 
+/** The message for a failed `checkPostMediaOwnership`; `fallback` covers "not_owned". */
+export function postMediaCheckError(
+  reason: "invalid_format" | "not_owned" | "removed",
+  fallback: string,
+  invalidFormat = "Invalid media ID format",
+): string {
+  return reason === "invalid_format"
+    ? invalidFormat
+    : reason === "removed"
+      ? MEDIA_REMOVED_ERROR
+      : fallback;
+}
+
 export type PostMediaCheck =
   | { ok: true }
-  | { ok: false; reason: "invalid_format" | "not_owned" };
+  | { ok: false; reason: "invalid_format" | "not_owned" | "removed" };
 
 /**
  * Write-time check: every media reference on the post (top level and
@@ -174,10 +193,30 @@ export async function checkPostMediaOwnership(
   if (!ids.every((id) => isValidUUID(id))) {
     return { ok: false, reason: "invalid_format" };
   }
-  const owned = await ownedMediaIdSet(userId, ids);
-  return ids.every((id) => owned.has(id.toLowerCase()))
-    ? { ok: true }
-    : { ok: false, reason: "not_owned" };
+  // One query: a row can be owned and live, owned and removed by retention,
+  // or not the user's at all.
+  const rows = await db
+    .select({ id: mediaUploads.id, status: mediaUploads.status })
+    .from(mediaUploads)
+    .where(
+      and(
+        eq(mediaUploads.userId, userId),
+        inArray(mediaUploads.id, [...new Set(ids.map((id) => id.toLowerCase()))]),
+      ),
+    );
+  const live = new Set<string>();
+  const removed = new Set<string>();
+  for (const r of rows) {
+    (r.status === "deleted" ? removed : live).add(r.id.toLowerCase());
+  }
+  const missing = ids.filter((id) => !live.has(id.toLowerCase()));
+  if (missing.length === 0) return { ok: true };
+  return {
+    ok: false,
+    reason: missing.every((id) => removed.has(id.toLowerCase()))
+      ? "removed"
+      : "not_owned",
+  };
 }
 
 /**

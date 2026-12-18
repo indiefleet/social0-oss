@@ -6,6 +6,7 @@ Allow: /auth.md
 Allow: /api-versioning.md
 Disallow: /dashboard
 Disallow: /dashboard/
+Disallow: /feedback
 Disallow: /auth/
 Disallow: /onboarding
 Disallow: /onboarding/
@@ -15,6 +16,7 @@ Disallow: /invite
 Disallow: /invite/
 Disallow: /approve/
 Disallow: /report/
+Disallow: /calendar/share/
 Disallow: /api/
 Disallow: /v1
 Disallow: /v1/
@@ -26,12 +28,14 @@ Allow: /
 Allow: /auth.md
 Allow: /api-versioning.md
 Disallow: /dashboard
+Disallow: /feedback
 Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
 Disallow: /approve/
 Disallow: /report/
+Disallow: /calendar/share/
 Disallow: /api/
 Disallow: /v1
 
@@ -43,12 +47,14 @@ Allow: /
 Allow: /auth.md
 Allow: /api-versioning.md
 Disallow: /dashboard
+Disallow: /feedback
 Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
 Disallow: /approve/
 Disallow: /report/
+Disallow: /calendar/share/
 Disallow: /api/
 Disallow: /v1
 
@@ -57,12 +63,14 @@ Allow: /
 Allow: /auth.md
 Allow: /api-versioning.md
 Disallow: /dashboard
+Disallow: /feedback
 Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
 Disallow: /approve/
 Disallow: /report/
+Disallow: /calendar/share/
 Disallow: /api/
 Disallow: /v1
 
@@ -71,12 +79,14 @@ Allow: /
 Allow: /auth.md
 Allow: /api-versioning.md
 Disallow: /dashboard
+Disallow: /feedback
 Disallow: /auth/
 Disallow: /onboarding
 Disallow: /oauth
 Disallow: /invite
 Disallow: /approve/
 Disallow: /report/
+Disallow: /calendar/share/
 Disallow: /api/
 Disallow: /v1
 

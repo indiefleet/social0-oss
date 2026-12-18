@@ -391,6 +391,11 @@ const STATIC_ROUTE_META = {
     description:
       "Social0 is a social media scheduler with an API, MCP server and CLI, built by Abhishek BR. Priced per account, unlimited posts, on 9 networks.",
   },
+  "/affiliates": {
+    title: "Social0 Affiliate Program: 30% Recurring Commission",
+    description:
+      "Earn 30% of every payment from customers you refer to Social0, for as long as they pay. 60-day cookie, monthly payouts by PayPal or Wise over $50.",
+  },
   "/contact": {
     title: "Contact Social0 - support, legal, and privacy",
     description:
@@ -655,6 +660,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - Homepage: ${base}
 - About: ${base}/about
 - Contact: ${base}/contact
+- Affiliate program (30% recurring): ${base}/affiliates
 - Developers (API, MCP, CLI, OpenAPI): ${base}/developers
 - Developers (markdown): ${base}/developers.md
 - Auth docs: ${base}/auth.md
@@ -752,6 +758,7 @@ const entries = [
   })),
   { loc: `${base}/about`, changefreq: "monthly", priority: "0.6" },
   { loc: `${base}/contact`, changefreq: "monthly", priority: "0.6" },
+  { loc: `${base}/affiliates`, changefreq: "monthly", priority: "0.5" },
   { loc: `${base}/developers`, changefreq: "weekly", priority: "0.8" },
   { loc: `${base}/privacy`, changefreq: "monthly", priority: "0.3" },
   { loc: `${base}/terms`, changefreq: "monthly", priority: "0.3" },

@@ -28,6 +28,8 @@ export const THREAD_MAX_MEDIA_PER_POST = 4;
 const MEDIA_CAP: Record<string, number> = {
   twitter_x: 4,
   bluesky: 4,
+  mastodon: 4,
+  google_business: 1,
   threads: 4,
   pinterest: 1,
   instagram: 10,
@@ -321,6 +323,30 @@ export function validateComposer(input: {
     }
   }
 
+  // Mastodon fails (no trimming) past the instance's limit; the warning text counts too.
+  for (const a of of("mastodon")) {
+    const max = getLimitForAccount(a);
+    const length =
+      postCharCount(captionForAccount(draft, a).trim(), "mastodon") +
+      postCharCount(draft.mastodon?.contentWarning?.trim() ?? "", "mastodon");
+    if (length > max) {
+      issues.push({
+        id: `mastodon-length-${a.id}`,
+        message: `Mastodon @${a.platformUsername ?? "account"} allows ${max} characters and this post is ${length}.`,
+        accountIds: [a.id],
+        network: "mastodon",
+      });
+    }
+  }
+  if (!isThread && has("mastodon") && videos.length > 0 && mainMedia.length > 1) {
+    issues.push({
+      id: "mastodon-video-alone",
+      message: "Mastodon takes one video on its own, not mixed with other media.",
+      accountIds: of("mastodon").map((a) => a.id),
+      network: "mastodon",
+    });
+  }
+
   // X thread media rules (per tweet: ≤4 images, or one video, not both).
   if (isThread && has("twitter_x")) {
     draft.parts.forEach((part, i) => {
@@ -345,10 +371,33 @@ export function validateComposer(input: {
     });
   }
 
+  if (has("google_business")) {
+    const g = draft.googleBusiness ?? {};
+    const kind = g.topicType === "EVENT" ? "event" : g.topicType === "OFFER" ? "offer" : null;
+    const message =
+      kind && !g.title?.trim()
+        ? `Add a title for the Google Business ${kind}.`
+        : kind && (!g.startDate || !g.endDate)
+          ? `Add a start and end date for the Google Business ${kind}.`
+          : kind && g.endDate! < g.startDate!
+            ? `The Google Business ${kind} ends before it starts.`
+            : g.topicType !== "OFFER" && g.actionType && g.actionType !== "CALL" && !g.url?.trim()
+              ? "Add the link for the Google Business button."
+              : null;
+    if (message) {
+      issues.push({
+        id: "google-business-options",
+        message,
+        accountIds: of("google_business").map((a) => a.id),
+        network: "google_business",
+      });
+    }
+  }
+
   // ---- non-blocking warnings -------------------------------------------
   if (!isThread && mainMedia.length > 0) {
     const n = mainMedia.length;
-    const four = ["twitter_x", "bluesky", "threads"].filter(
+    const four = ["twitter_x", "bluesky", "mastodon", "threads"].filter(
       (p) => has(p) && n > MEDIA_CAP[p]!,
     );
     if (four.length > 0) {
@@ -356,6 +405,9 @@ export function validateComposer(input: {
         id: "cap-4",
         message: `${names(four)} take up to 4 attachments per post. Only the first 4 will go there.`,
       });
+    }
+    if (has("google_business") && n > 1) {
+      warnings.push({ id: "cap-google-business", message: "Google Business posts take one photo. Only the first will go there." });
     }
     if (has("pinterest") && n > 1) {
       warnings.push({

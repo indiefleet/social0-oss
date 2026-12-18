@@ -122,6 +122,32 @@ export function buildMetadata(input: {
     };
   }
 
+  const gbp = of("google_business");
+  if (gbp.length > 0 && draft.googleBusiness) {
+    const settings = Object.fromEntries(
+      Object.entries(draft.googleBusiness)
+        .map(([k, v]) => [k, v?.trim()])
+        .filter(([, v]) => v),
+    );
+    if (Object.keys(settings).length > 0) {
+      metadata.google_business = Object.fromEntries(gbp.map((a) => [a.id, settings]));
+    }
+  }
+
+  const mastodon = of("mastodon");
+  const m = draft.mastodon;
+  if (mastodon.length > 0 && m) {
+    const altTexts = (draft.parts[0]?.media ?? []).map((x) => m.altTexts?.[x.id]?.trim() ?? "");
+    const settings = {
+      ...(m.visibility ? { visibility: m.visibility } : {}),
+      ...(m.contentWarning?.trim() ? { contentWarning: m.contentWarning.trim() } : {}),
+      ...(altTexts.some(Boolean) ? { altTexts } : {}),
+    };
+    if (Object.keys(settings).length > 0) {
+      metadata.mastodon = Object.fromEntries(mastodon.map((a) => [a.id, settings]));
+    }
+  }
+
   if (type !== "threads") {
     // An emptied caption box means "use the main caption" (its placeholder
     // shows the main text), same as captionForAccount in rules.ts.
@@ -284,7 +310,7 @@ export function draftFromPost(
         : [];
       const rows = ids
         .map((id) => byId.get(id))
-        .filter((m): m is PostMediaRow => !!m && !!(m.url || m.thumbnailUrl));
+        .filter((m): m is PostMediaRow => !!m && !m.removed && !!(m.url || m.thumbnailUrl));
       return {
         id: localId("p"),
         text: typeof r.text === "string" ? r.text : "",
@@ -380,6 +406,26 @@ export function draftFromPost(
         }
       : null;
 
+  const mastodonMeta = asRecord(meta.mastodon) ?? {};
+  const mastodonSaved = accountIds.map((id) => asRecord(mastodonMeta[id])).find((r) => r != null);
+  const savedAlts = Array.isArray(mastodonSaved?.altTexts) ? (mastodonSaved.altTexts as unknown[]) : [];
+  const mastodonSettings = mastodonSaved
+    ? {
+        ...(typeof mastodonSaved.visibility === "string"
+          ? { visibility: mastodonSaved.visibility as "public" | "unlisted" | "private" | "direct" }
+          : {}),
+        ...(typeof mastodonSaved.contentWarning === "string"
+          ? { contentWarning: mastodonSaved.contentWarning }
+          : {}),
+        altTexts: Object.fromEntries(
+          (parts[0]?.media ?? []).map((x, i) => [x.id, typeof savedAlts[i] === "string" ? (savedAlts[i] as string) : ""]),
+        ),
+      }
+    : undefined;
+
+  const gbpMeta = asRecord(meta.google_business) ?? {};
+  const gbpSaved = accountIds.map((id) => asRecord(gbpMeta[id])).find((r) => r != null);
+
   const youtube = asRecord(meta.youtube);
   // One reel config in the composer: take the first selected account's.
   const igMeta = asRecord(meta.instagram) ?? {};
@@ -416,6 +462,8 @@ export function draftFromPost(
         ? (youtube.tags as unknown[]).filter((t): t is string => typeof t === "string")
         : [],
     },
+    ...(mastodonSettings ? { mastodon: mastodonSettings } : {}),
+    ...(gbpSaved ? { googleBusiness: gbpSaved as ComposerDraft["googleBusiness"] } : {}),
     instagram: {
       ...(coverImageUrl ? { coverImageUrl } : {}),
       isTrialReel: igSaved?.isTrialReel === true,

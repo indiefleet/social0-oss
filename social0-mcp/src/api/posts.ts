@@ -76,6 +76,9 @@ export async function getPost(postId: string): Promise<PostDetail> {
   return apiClient.get<PostDetail>(`/posts/${postId}`);
 }
 
+/** Present when the API replayed a stored 202 whose publish job has since failed. */
+export type ReplayedFailure = { job_status?: "failed" | "partial"; message?: string };
+
 /**
  * What a `publish_post` call changed on the post before publishing it
  * (`handlePublishPost` PATCHes these first).
@@ -90,11 +93,13 @@ export async function publishPost(
   postId: string,
   idempotencyKey?: string,
   changes: PublishPostChanges = {},
-): Promise<{
-  tracking_id: string;
-  status: string;
-  stream_url: string;
-}> {
+): Promise<
+  {
+    tracking_id: string;
+    status: string;
+    stream_url: string;
+  } & ReplayedFailure
+> {
   // The publish request body is empty, so the API's body check cannot tell two
   // calls apart. Without the changes in the derived key, a retry that fixed
   // the post (other media, other accounts) inside the window got the first
@@ -118,12 +123,14 @@ export async function schedulePost(
 export async function publishNow(
   payload: CreatePostPayload,
   idempotencyKey?: string,
-): Promise<{
-  post_id: string;
-  tracking_id: string;
-  status: string;
-  stream_url: string;
-}> {
+): Promise<
+  {
+    post_id: string;
+    tracking_id: string;
+    status: string;
+    stream_url: string;
+  } & ReplayedFailure
+> {
   return apiClient.post("/posts/publish", payload, {
     idempotencyKey: idempotencyKeyFor("publish_now", payload, idempotencyKey),
   });

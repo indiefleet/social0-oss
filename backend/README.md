@@ -52,3 +52,4 @@ Server enqueues `202`; **background-worker** executes:
 | `POST /api/cron/token-health`           | Token validation sweep        |
 | `POST /api/cron/billing-zombie-cleanup` | Cancel stale unpaid Dodo subs |
 | `POST /api/cron/agency-extra-accounts` | Re-sync Agency extra-account add-ons with connected accounts (in-process) |
+| `POST /api/cron/media-cleanup` | Delete media nothing needs any more (60 days after full publish, 7 days if never used); `MEDIA_CLEANUP_DRY_RUN=1` counts only, `MEDIA_CLEANUP_DISABLED=1` stops it (in-process) |

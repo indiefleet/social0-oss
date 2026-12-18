@@ -29,6 +29,7 @@ export const FRONTEND_API_ROUTES: ApiRouteDef[] = [
   { method: "GET", path: "/api/approvals/public/:token", note: "sync - rate limited" },
   { method: "POST", path: "/api/approvals/public/:token", note: "sync - rate limited" },
   { method: "GET", path: "/api/reports/public/:token", note: "sync - rate limited" },
+  { method: "GET", path: "/api/calendars/public/:token", note: "sync - rate limited" },
 
   // Accounts
   { method: "GET", path: "/api/accounts", note: "sync" },

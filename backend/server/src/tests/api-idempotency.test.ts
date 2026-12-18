@@ -83,11 +83,12 @@ describe("api idempotency", () => {
     const retry = await runIdempotent(target, handler);
 
     expect(handler).toHaveBeenCalledTimes(1);
-    expect(retry).toEqual(first);
+    expect(retry).toEqual({ ...first, replayed: true });
     expect(retry).toEqual({
       status: 202,
       body: { post_id: "p1", tracking_id: "t1" },
       location: "/v1/jobs/t1",
+      replayed: true,
     });
     // Lock is released once the response is stored.
     expect([...store.keys()].some((k) => k.startsWith("api:idemp:lock:"))).toBe(false);
@@ -130,7 +131,7 @@ describe("api idempotency", () => {
     const res = await runIdempotent(target, handler);
 
     expect(handler).not.toHaveBeenCalled();
-    expect(res).toEqual({ status: 202, body: { tracking_id: "old" } });
+    expect(res).toEqual({ status: 202, body: { tracking_id: "old" }, replayed: true });
   });
 
   it("still replays after the in-flight lock would have expired", async () => {
@@ -181,7 +182,7 @@ describe("api idempotency", () => {
     const res = await runIdempotent(target, handler);
     get.mockRestore();
     expect(handler).not.toHaveBeenCalled();
-    expect(res).toEqual({ status: 202, body: { tracking_id: "t1" } });
+    expect(res).toEqual({ status: 202, body: { tracking_id: "t1" }, replayed: true });
   });
 
   it("scopes keys per endpoint so one key cannot replay another endpoint", async () => {

@@ -7,7 +7,9 @@ export type SupportedPlatform =
   | "tiktok"
   | "youtube"
   | "pinterest"
-  | "bluesky";
+  | "bluesky"
+  | "mastodon"
+  | "google_business";
 
 /** One platform publish job - API enqueues directly (no orchestrator). */
 export type PublishPlatformJob = {

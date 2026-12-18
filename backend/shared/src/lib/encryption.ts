@@ -66,6 +66,7 @@ export function encrypt(data: {
   codeVerifier?: string;
   stateId?: string;
   oauth_token_secret?: string;
+  expiresAt?: number;
   returnTo?: string;
   reauth?: boolean;
   reauthAccountId?: string;
@@ -89,6 +90,7 @@ export function decrypt(encrypted: string): {
   codeVerifier?: string;
   stateId?: string;
   oauth_token_secret?: string;
+  expiresAt?: number;
   returnTo?: string;
   reauth?: boolean;
   reauthAccountId?: string;

@@ -83,7 +83,7 @@ async function uploadPinterestVideo(
   // Poll until Pinterest finishes processing the video
   const mediaId = registerData.media_id;
   let lastStatus: string | undefined;
-  for (let i = 0; i < 48; i++) {
+  for (let i = 0; i < 96; i++) {
     await new Promise((r) => setTimeout(r, 5000));
     let statusRes: Response;
     try {
@@ -111,7 +111,7 @@ async function uploadPinterestVideo(
 
   // Creating the pin on unprocessed media fails or posts a broken pin.
   throw new Error(
-    `Pinterest was still processing the video after 4 minutes (status: ${lastStatus ?? "unknown"}). Try again in a few minutes.`,
+    `Pinterest was still processing the video after 8 minutes (status: ${lastStatus ?? "unknown"}). Try again in a few minutes.`,
   );
 }
 

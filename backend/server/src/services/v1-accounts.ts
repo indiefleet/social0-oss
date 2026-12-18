@@ -22,6 +22,8 @@ const VALID_PLATFORMS: Platform[] = [
   "twitter_x",
   "threads",
   "bluesky",
+  "mastodon",
+  "google_business",
   "facebook",
 ];
 
@@ -110,6 +112,13 @@ export async function v1BuildConnectUrl(
     return {
       ok: false,
       error: "Bluesky uses BYOK credentials. Connect via the dashboard.",
+    };
+  }
+
+  if (platform === "mastodon") {
+    return {
+      ok: false,
+      error: "Mastodon needs your instance URL. Connect via the dashboard at /dashboard/connections.",
     };
   }
 

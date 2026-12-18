@@ -1,5 +1,6 @@
-import { Play } from "lucide-react";
+import { ImageOff, Play } from "lucide-react";
 import AppImage from "@/components/AppImage";
+import { MEDIA_REMOVED_LABEL } from "@/lib/media-retention";
 import { cn } from "@/lib/utils";
 import type { FirstMediaMeta } from "./posts-model";
 
@@ -27,6 +28,23 @@ export function PostThumb({
   if (!media) {
     return (
       <span className={cn("inline-block shrink-0", className)} style={{ width: size, height: size }} aria-hidden />
+    );
+  }
+
+  if (media.removed) {
+    return (
+      <span
+        role="img"
+        aria-label={MEDIA_REMOVED_LABEL}
+        title={MEDIA_REMOVED_LABEL}
+        className={cn(
+          "relative inline-flex shrink-0 items-center justify-center rounded-lg bg-bg-muted text-text-muted ring-1 ring-border",
+          className,
+        )}
+        style={{ width: size, height: size }}
+      >
+        <ImageOff className="size-4" aria-hidden />
+      </span>
     );
   }
 

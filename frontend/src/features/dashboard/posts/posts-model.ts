@@ -40,6 +40,8 @@ export type FirstMediaMeta = {
   originalFilename: string | null;
   url: string | null;
   thumbnailUrl: string | null;
+  /** The file was deleted by media retention; url is null. */
+  removed?: boolean;
 };
 
 export type ListPublication = Omit<RawPublication, "publishedAt"> & {

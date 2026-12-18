@@ -756,7 +756,7 @@ export type LoadCalendarPageDataInput = {
   to?: string | Date | null;
 } | null;
 
-type CalendarWindow = { from: Date; to: Date };
+export type CalendarWindow = { from: Date; to: Date };
 
 function parseInstant(value: unknown): Date | null | undefined {
   if (value === undefined || value === null || value === "") return undefined;
@@ -799,7 +799,7 @@ const calendarPostAnchorSql = sql`coalesce(${posts.scheduledAt}, ${posts.created
  * Posts the calendar could place inside `w`: planned / created in it, or
  * delivered in it (a failed or late post lands on its publish time).
  */
-function calendarWindowCondition(w: CalendarWindow): SQL {
+export function calendarWindowCondition(w: CalendarWindow): SQL {
   return or(
     and(
       isNotNull(posts.scheduledAt),

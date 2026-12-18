@@ -13,6 +13,7 @@ import {
 import { agencyExtraAccountsForUser } from "../../lib/extra-accounts.js";
 import { resolveAppUrlFromRequest } from "../../lib/app-url.js";
 import { env } from "../../lib/env.js";
+import { referralCodeForUser } from "../../lib/referrals.js";
 import { checkoutLimiter, enforceRateLimit } from "../../lib/ratelimit.js";
 import {
   createCustomerPortalUrl,
@@ -155,6 +156,9 @@ export async function createCheckout(request: Request) {
     ? `${appUrl}${safeSuccessPath}`
     : `${appUrl}/dashboard/billing?success=1`;
 
+  // Best effort: a referral lookup failure never blocks a checkout.
+  const referralCode = await referralCodeForUser(session.user.id).catch(() => null);
+
   try {
     if (forceNewSession) {
       await clearPendingCheckout(session.user.id);
@@ -185,6 +189,7 @@ export async function createCheckout(request: Request) {
           metadata: {
             userId: session.user.id,
             ...databullMetadata(body, request),
+            ...(referralCode ? { referral_code: referralCode } : {}),
           },
           subscription_data: {
             trial_period_days: eligibility.trialPeriodDays,

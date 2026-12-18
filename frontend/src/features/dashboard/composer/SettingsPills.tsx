@@ -29,6 +29,9 @@ import type {
   ComposerAccount,
   ComposerContentType,
   ComposerDraft,
+  ComposerMedia,
+  GoogleBusinessSettings,
+  MastodonSettings,
   SettingKey,
   YouTubeSettings,
 } from "./types";
@@ -75,6 +78,19 @@ export function SettingsPills(props: Props) {
   const showYouTube = type === "video" && of("youtube").length > 0;
   const showInstagram = type !== "text" && type !== "threads" && of("instagram").length > 0;
 
+  const mastodon = of("mastodon");
+  const masto = draft.mastodon ?? {};
+  const mastodonLabel =
+    [
+      masto.visibility ? MASTODON_VISIBILITY[masto.visibility] : null,
+      masto.contentWarning?.trim() ? "Content warning" : null,
+    ]
+      .filter(Boolean)
+      .join(" · ") || "Mastodon settings";
+
+  const gbp = of("google_business");
+  const gbpValue = draft.googleBusiness ?? {};
+
   const ig = draft.instagram;
   const igCollabs = ig.collaborators?.length ?? 0;
   const instagramLabel =
@@ -95,6 +111,8 @@ export function SettingsPills(props: Props) {
   const pinterestRef = useRef<HTMLButtonElement>(null);
   const youtubeRef = useRef<HTMLButtonElement>(null);
   const instagramRef = useRef<HTMLButtonElement>(null);
+  const mastodonRef = useRef<HTMLButtonElement>(null);
+  const gbpRef = useRef<HTMLButtonElement>(null);
   const close = () => onOpenChange(null);
   const toggle = (k: SettingKey) => onOpenChange(open === k ? null : k);
 
@@ -108,6 +126,8 @@ export function SettingsPills(props: Props) {
     tiktok.length === 0 &&
     pins.length === 0 &&
     xs.length === 0 &&
+    mastodon.length === 0 &&
+    gbp.length === 0 &&
     !showYouTube &&
     !showInstagram
   ) {
@@ -175,6 +195,24 @@ export function SettingsPills(props: Props) {
           onClick={() => toggle("instagram")}
         />
       ) : null}
+      {gbp.length > 0 ? (
+        <Pill
+          refEl={gbpRef}
+          icon={<NetworkIcon network="google_business" size={12} label="" />}
+          label={GBP_TOPIC[gbpValue.topicType ?? "STANDARD"] === "Update" ? "Google Business settings" : `Google Business: ${GBP_TOPIC[gbpValue.topicType!]}`}
+          active={open === "google_business"}
+          onClick={() => toggle("google_business")}
+        />
+      ) : null}
+      {mastodon.length > 0 ? (
+        <Pill
+          refEl={mastodonRef}
+          icon={<NetworkIcon network="mastodon" size={12} label="" />}
+          label={mastodonLabel}
+          active={open === "mastodon"}
+          onClick={() => toggle("mastodon")}
+        />
+      ) : null}
       {xs.length > 0 ? (
         <>
           <Pill
@@ -233,6 +271,16 @@ export function SettingsPills(props: Props) {
       ) : null}
 
       {/* ---- popovers ---- */}
+      <Popover open={open === "google_business" && gbp.length > 0} onClose={close} anchorRef={gbpRef} title="Google Business" width={380}>
+        <GoogleBusinessPanel value={gbpValue} onChange={(next) => update({ googleBusiness: next })} />
+      </Popover>
+      <Popover open={open === "mastodon" && mastodon.length > 0} onClose={close} anchorRef={mastodonRef} title="Mastodon" width={380}>
+        <MastodonPanel
+          value={masto}
+          media={draft.parts[0]?.media ?? []}
+          onChange={(next) => update({ mastodon: next })}
+        />
+      </Popover>
       <Popover open={open === "tiktok" && tiktok.length > 0} onClose={close} anchorRef={tiktokRef} title="TikTok settings" width={400}>
         <TikTokPanel
           accounts={tiktok}
@@ -318,6 +366,150 @@ const VISIBILITY_LABEL: Record<YouTubeSettings["privacy"], string> = {
   unlisted: "Unlisted",
   private: "Private",
 };
+
+const GBP_TOPIC = { STANDARD: "Update", OFFER: "Offer", EVENT: "Event" } as const;
+
+function GoogleBusinessPanel({
+  value,
+  onChange,
+}: {
+  value: GoogleBusinessSettings;
+  onChange: (v: GoogleBusinessSettings) => void;
+}) {
+  const topic = value.topicType ?? "STANDARD";
+  const field = (key: keyof GoogleBusinessSettings, label: string, type = "text", placeholder = "") => (
+    <div className="space-y-1.5">
+      <label htmlFor={`composer-gbp-${key}`} className="text-sm font-medium text-text">
+        {label}
+      </label>
+      <input
+        id={`composer-gbp-${key}`}
+        type={type}
+        value={value[key] ?? ""}
+        onChange={(e) => onChange({ ...value, [key]: e.target.value })}
+        placeholder={placeholder}
+        className={inputClass}
+      />
+    </div>
+  );
+  return (
+    <div className="space-y-4">
+      <Segmented
+        label="Post type"
+        value={topic}
+        onChange={(v) => onChange({ ...value, topicType: v })}
+        options={(["STANDARD", "OFFER", "EVENT"] as const).map((v) => ({ value: v, label: GBP_TOPIC[v] }))}
+      />
+      {topic !== "STANDARD" ? (
+        <>
+          {field("title", "Title")}
+          <div className="grid grid-cols-2 gap-2">
+            {field("startDate", "Starts", "date")}
+            {field("endDate", "Ends", "date")}
+          </div>
+        </>
+      ) : null}
+      {topic === "OFFER" ? (
+        <>
+          {field("couponCode", "Coupon code", "text", "Optional")}
+          {field("redeemUrl", "Redeem link", "url", "Optional")}
+          {field("terms", "Terms", "text", "Optional")}
+        </>
+      ) : (
+        <>
+          <div className="space-y-1.5">
+            <label htmlFor="composer-gbp-button" className="text-sm font-medium text-text">
+              Button
+            </label>
+            <select
+              id="composer-gbp-button"
+              value={value.actionType ?? ""}
+              onChange={(e) =>
+                onChange({ ...value, actionType: (e.target.value || undefined) as GoogleBusinessSettings["actionType"] })
+              }
+              className={inputClass}
+            >
+              <option value="">None</option>
+              <option value="BOOK">Book</option>
+              <option value="ORDER">Order online</option>
+              <option value="SHOP">Shop</option>
+              <option value="LEARN_MORE">Learn more</option>
+              <option value="SIGN_UP">Sign up</option>
+              <option value="CALL">Call now</option>
+            </select>
+          </div>
+          {value.actionType && value.actionType !== "CALL" ? field("url", "Button link", "url", "https://") : null}
+        </>
+      )}
+    </div>
+  );
+}
+
+const MASTODON_VISIBILITY = {
+  public: "Public",
+  unlisted: "Unlisted",
+  private: "Followers",
+  direct: "Mentioned only",
+} as const;
+
+function MastodonPanel({
+  value,
+  media,
+  onChange,
+}: {
+  value: MastodonSettings;
+  media: ComposerMedia[];
+  onChange: (v: MastodonSettings) => void;
+}) {
+  const field =
+    "w-full rounded-lg border border-input bg-bg px-3 py-2 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+  return (
+    <div className="space-y-4">
+      <div className="space-y-1.5">
+        <p className="text-sm font-medium text-text">Visibility</p>
+        <Segmented
+          label="Visibility"
+          value={value.visibility ?? "default"}
+          onChange={(v) => onChange({ ...value, visibility: v === "default" ? undefined : v })}
+          options={[
+            { value: "default", label: "Default" },
+            { value: "public", label: "Public" },
+            { value: "unlisted", label: "Unlisted" },
+            { value: "private", label: "Followers" },
+          ]}
+        />
+      </div>
+      <div className="space-y-1.5">
+        <label htmlFor="composer-mastodon-cw" className="text-sm font-medium text-text">
+          Content warning
+        </label>
+        <input
+          id="composer-mastodon-cw"
+          value={value.contentWarning ?? ""}
+          onChange={(e) => onChange({ ...value, contentWarning: e.target.value })}
+          placeholder="Optional, shown before the post"
+          className={field}
+        />
+      </div>
+      {media.map((m, i) => (
+        <div key={m.id} className="space-y-1.5">
+          <label htmlFor={`composer-mastodon-alt-${m.id}`} className="text-sm font-medium text-text">
+            Alt text{media.length > 1 ? `, ${m.kind} ${i + 1}` : ""}
+          </label>
+          <textarea
+            id={`composer-mastodon-alt-${m.id}`}
+            rows={2}
+            maxLength={1500}
+            value={value.altTexts?.[m.id] ?? ""}
+            onChange={(e) => onChange({ ...value, altTexts: { ...value.altTexts, [m.id]: e.target.value } })}
+            placeholder="Describe it for people who can't see it"
+            className={field}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function youtubeLabel(draft: ComposerDraft) {
   const yt = draft.youtube ?? DEFAULT_YOUTUBE;

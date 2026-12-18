@@ -66,6 +66,8 @@ export const VIDEO_LIMITS: Record<
 export const PLATFORM_CHAR_LIMITS: Record<string, number> = {
   twitter_x: 280,
   bluesky: 300,
+  mastodon: 500,
+  google_business: 1500,
   threads: 500,
   instagram: 2200,
   pinterest: 500,
@@ -78,6 +80,8 @@ export const PLATFORM_CHAR_LIMITS: Record<string, number> = {
 export const PLATFORM_DISPLAY_NAMES: Record<string, string> = {
   twitter_x: "X(Twitter)",
   bluesky: "Bluesky",
+  mastodon: "Mastodon",
+  google_business: "Google Business",
   threads: "Threads",
   instagram: "Instagram",
   pinterest: "Pinterest",
@@ -199,7 +203,11 @@ export function getAccountsOverVideoLimit(
 export function getLimitForAccount(account: {
   platform: string;
   isTwitterPremium?: boolean | null;
+  platformMetadata?: Record<string, unknown> | null;
 }): number {
+  // Every Mastodon instance sets its own; saved when the account connects.
+  const instanceMax = account.platformMetadata?.maxCharacters;
+  if (account.platform === "mastodon" && typeof instanceMax === "number") return instanceMax;
   if (account.platform === "twitter_x") {
     return account.isTwitterPremium ? 25000 : 280;
   }
@@ -249,5 +257,8 @@ export function xWeightedLength(text: string): number {
 
 /** Characters as the platform counts them (X weighted, others by visible character). */
 export function postCharCount(text: string, platform: string): number {
-  return platform === "twitter_x" ? xWeightedLength(text) : splitGraphemes(text).length;
+  if (platform === "twitter_x") return xWeightedLength(text);
+  // Mastodon counts every link as 23.
+  if (platform === "mastodon") return splitGraphemes(text.replace(/https?:\/\/[^\s]+/g, "x".repeat(23))).length;
+  return splitGraphemes(text).length;
 }

@@ -272,7 +272,7 @@ describe("LinkedIn video on the publish worker", () => {
 
     await expect(
       uploadLinkedInVideo(VIDEO_URL, "li-token", "urn:li:person:1"),
-    ).rejects.toThrow(/LinkedIn uploads from the publish worker/);
+    ).rejects.toThrow(/too large for LinkedIn/);
     expect(h.fetchAllowedMedia).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
   });

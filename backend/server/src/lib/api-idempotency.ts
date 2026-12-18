@@ -22,6 +22,8 @@ export type IdempotentResult = {
   status: number;
   body: unknown;
   location?: string;
+  /** Set when this is a stored response, so the handler did not run. */
+  replayed?: true;
 };
 
 /**
@@ -179,6 +181,7 @@ function replay(record: IdempotencyRecord, target: IdempotencyTarget): Idempoten
     status: record.statusCode,
     body,
     ...(record.location ? { location: record.location } : {}),
+    replayed: true,
   };
 }
 

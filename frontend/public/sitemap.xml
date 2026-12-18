@@ -46,6 +46,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://social0.app/affiliates</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://social0.app/developers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

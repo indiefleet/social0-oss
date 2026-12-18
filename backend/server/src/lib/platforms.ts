@@ -5,6 +5,8 @@ export const PLATFORMS = [
   { id: "linkedin", name: "LinkedIn", icon: null },
   { id: "facebook", name: "Facebook", icon: null },
   { id: "bluesky", name: "Bluesky", icon: null },
+  { id: "mastodon", name: "Mastodon", icon: null },
+  { id: "google_business", name: "Google Business", icon: null },
   { id: "youtube", name: "YouTube", icon: null },
   { id: "pinterest", name: "Pinterest", icon: null },
   { id: "instagram", name: "Instagram", icon: null },
@@ -63,6 +65,8 @@ export const PLATFORM_OAUTH_CONFIG: Record<
       "threads_basic,threads_content_publish,threads_read_replies,threads_manage_replies,threads_manage_insights",
   },
   bluesky: null, // Bluesky uses BYOK (Bring Your Own Keys) - handle + app password
+  mastodon: null, // Per-instance app registration: connect/mastodon.ts
+  google_business: null, // Feature-flagged: connect/google-business.ts
   pinterest: {
     clientIdEnv: "PINTEREST_CLIENT_ID",
     clientSecretEnv: "PINTEREST_CLIENT_SECRET",

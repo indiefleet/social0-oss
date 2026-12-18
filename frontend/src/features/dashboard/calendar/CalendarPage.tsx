@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { startOfDay } from "date-fns";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Share2 } from "lucide-react";
 import Link from "@/components/AppLink";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,6 +47,7 @@ import {
   type CalendarView,
 } from "./calendar-model";
 import { ApprovalStatesProvider } from "../agency/approvals";
+import { ShareCalendarDialog } from "../agency/ShareCalendarDialog";
 import { CalendarMonthView } from "./CalendarMonthView";
 import { CalendarWeekView } from "./CalendarWeekView";
 import { CalendarAgenda } from "./CalendarListView";
@@ -161,6 +162,7 @@ function CalendarBody({ data, teamId }: { data: CalendarData; teamId: string | n
 
   // ---- Actions ---------------------------------------------------------
   const [dragging, setDraggingState] = useState<CalendarEvent | null>(null);
+  const [shareOpen, setShareOpen] = useState(false);
   const setDragging = useCallback((e: CalendarEvent | null) => setDraggingState(e), []);
 
   // A chip can unmount mid-drag (optimistic move re-renders the grid), which
@@ -282,13 +284,19 @@ function CalendarBody({ data, teamId }: { data: CalendarData; teamId: string | n
           title={periodLabel(view, anchor)}
           actions={
             canCreate ? (
-              <Button
-                onClick={() => openComposer({ accounts: account ? [account] : undefined })}
-                title={`New post (${shortcutLabel("c")})`}
-              >
-                <Plus aria-hidden />
-                New post
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button variant="outline" onClick={() => setShareOpen(true)}>
+                  <Share2 aria-hidden />
+                  Share calendar
+                </Button>
+                <Button
+                  onClick={() => openComposer({ accounts: account ? [account] : undefined })}
+                  title={`New post (${shortcutLabel("c")})`}
+                >
+                  <Plus aria-hidden />
+                  New post
+                </Button>
+              </div>
             ) : null
           }
         >
@@ -400,6 +408,7 @@ function CalendarBody({ data, teamId }: { data: CalendarData; teamId: string | n
         onRetrySlots={() => void slotsQuery.refetch()}
         onClose={() => setDayParam(null)}
       />
+      <ShareCalendarDialog open={shareOpen} onOpenChange={setShareOpen} />
       </ApprovalStatesProvider>
     </CalendarContext.Provider>
   );

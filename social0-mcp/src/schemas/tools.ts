@@ -5,7 +5,7 @@ export const platformSchema = z.enum(SUPPORTED_PLATFORMS);
 const mediaIdSchema = z.string().uuid().transform((id) => id.toLowerCase());
 const platformOptionsSchema = z
   .record(z.unknown())
-  .describe("Advanced per-platform settings, e.g. tiktok, instagram, pinterest, youtube, x/twitter_x, linkedin");
+  .describe("Advanced per-platform settings, e.g. tiktok, instagram, pinterest, youtube, x/twitter_x, linkedin, mastodon (visibility, content_warning, alt_texts)");
 
 export const listAccountsInputSchema = z.object({}).strict();
 

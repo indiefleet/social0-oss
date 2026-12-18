@@ -16,6 +16,8 @@ const VALID_PLATFORMS = [
   "twitter_x",
   "threads",
   "facebook",
+  "mastodon",
+  "google_business",
 ] as const;
 
 export async function platformReauth(

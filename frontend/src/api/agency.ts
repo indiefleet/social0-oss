@@ -102,3 +102,46 @@ export async function fetchPublicReport(token: string, month: string): Promise<M
   if (!res.ok) throw new Error("notfound");
   return res.json();
 }
+
+// ---- Shareable read-only calendar --------------------------------------
+
+export type CalendarShareLink = {
+  token: string;
+  includeDrafts: boolean;
+  expiresAt: string | null;
+};
+
+export type SharedCalendar = {
+  brand: { name: string | null; logoUrl: string | null };
+  timezone: string;
+  use24HourTimeFormat: boolean;
+  posts: Array<{
+    snippet: string;
+    status: string;
+    at: string;
+    platforms: string[];
+    thumbnailUrl: string | null;
+  }>;
+};
+
+export const getCalendarShareLink = () =>
+  rpc<{ ok: true; link: CalendarShareLink | null } | Fail>("agency.getCalendarShareLink");
+
+export const createCalendarShareLink = (input: {
+  includeDrafts: boolean;
+  expiresInDays: number | null;
+}) => rpc<{ ok: true; link: CalendarShareLink } | Fail>("agency.createCalendarShareLink", input);
+
+export const revokeCalendarShareLink = () =>
+  rpc<{ ok: true } | Fail>("agency.revokeCalendarShareLink");
+
+export async function fetchPublicCalendar(
+  token: string,
+  from: Date,
+  to: Date,
+): Promise<SharedCalendar> {
+  const q = `from=${encodeURIComponent(from.toISOString())}&to=${encodeURIComponent(to.toISOString())}`;
+  const res = await fetchApi(`/api/calendars/public/${encodeURIComponent(token)}?${q}`);
+  if (!res.ok) throw new Error("notfound");
+  return res.json();
+}

@@ -10,6 +10,8 @@ const PLATFORM_DISPLAY_NAMES: Record<string, string> = {
   twitter_x: "X",
   threads: "Threads",
   bluesky: "Bluesky",
+  mastodon: "Mastodon",
+  google_business: "Google Business",
   linkedin: "LinkedIn",
   facebook: "Facebook",
 };

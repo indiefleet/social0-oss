@@ -6,6 +6,7 @@
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { db } from "../db/index.js";
 import {
+  calendarShareLinks,
   clientReportLinks,
   postApprovals,
   posts,
@@ -203,4 +204,91 @@ export async function getApprovalStates(
     .where(and(inArray(posts.id, ids), postScopeCondition(ws.ctx)));
   const states = await latestApprovals(visible.map((p) => p.id));
   return { ok: true, states: Object.fromEntries(states) };
+}
+
+// ---- Shareable read-only calendar ---------------------------------------
+
+export type CalendarShareLink = {
+  token: string;
+  includeDrafts: boolean;
+  expiresAt: string | null;
+};
+
+const SHARE_EXPIRY_DAYS = new Set([7, 30, 90]);
+
+function calendarShareScope(ctx: { resourceUserId: string; workspaceId: string | null }) {
+  return and(
+    eq(calendarShareLinks.userId, ctx.resourceUserId),
+    ctx.workspaceId
+      ? eq(calendarShareLinks.workspaceId, ctx.workspaceId)
+      : isNull(calendarShareLinks.workspaceId),
+    isNull(calendarShareLinks.revokedAt),
+  );
+}
+
+/** The workspace's current calendar link, or null when there is none (or it expired). */
+export async function getCalendarShareLink(): Promise<
+  { ok: true; link: CalendarShareLink | null } | Fail
+> {
+  const ws = await agencySession("manage_workspace_settings");
+  if (!ws.ok) return ws;
+  const [row] = await db
+    .select()
+    .from(calendarShareLinks)
+    .where(calendarShareScope(ws.ctx))
+    .orderBy(desc(calendarShareLinks.createdAt))
+    .limit(1);
+  if (!row || (row.expiresAt && row.expiresAt.getTime() <= Date.now())) {
+    return { ok: true, link: null };
+  }
+  return {
+    ok: true,
+    link: {
+      token: row.token,
+      includeDrafts: row.includeDrafts,
+      expiresAt: row.expiresAt ? row.expiresAt.toISOString() : null,
+    },
+  };
+}
+
+/** Create (or regenerate) the link: the old token stops working at once. */
+export async function createCalendarShareLink(input?: {
+  includeDrafts?: boolean;
+  expiresInDays?: number | null;
+}): Promise<{ ok: true; link: CalendarShareLink } | Fail> {
+  const ws = await agencySession("manage_workspace_settings");
+  if (!ws.ok) return ws;
+  const days = input?.expiresInDays ?? null;
+  if (days !== null && !SHARE_EXPIRY_DAYS.has(days)) {
+    return { ok: false, error: "Pick an expiry of 7, 30 or 90 days, or none." };
+  }
+  const includeDrafts = input?.includeDrafts === true;
+  const expiresAt = days ? new Date(Date.now() + days * 86_400_000) : null;
+  const token = newToken();
+  await db
+    .update(calendarShareLinks)
+    .set({ revokedAt: new Date() })
+    .where(calendarShareScope(ws.ctx));
+  await db.insert(calendarShareLinks).values({
+    userId: ws.ctx.resourceUserId,
+    workspaceId: ws.ctx.workspaceId,
+    createdByUserId: ws.ctx.actorUserId,
+    token,
+    includeDrafts,
+    expiresAt,
+  });
+  return {
+    ok: true,
+    link: { token, includeDrafts, expiresAt: expiresAt ? expiresAt.toISOString() : null },
+  };
+}
+
+export async function revokeCalendarShareLink(): Promise<{ ok: true } | Fail> {
+  const ws = await agencySession("manage_workspace_settings");
+  if (!ws.ok) return ws;
+  await db
+    .update(calendarShareLinks)
+    .set({ revokedAt: new Date() })
+    .where(calendarShareScope(ws.ctx));
+  return { ok: true };
 }

@@ -290,6 +290,22 @@ function NetworkStep({
     );
   }
 
+  if (network === "mastodon") {
+    return (
+      <>
+        {header}
+        <MastodonForm
+          redirecting={redirecting}
+          onCancel={onClose}
+          onSubmit={(instance) => {
+            const url = connectUrl("mastodon", returnTo);
+            go(`${url}${url.includes("?") ? "&" : "?"}instance=${encodeURIComponent(instance)}`);
+          }}
+        />
+      </>
+    );
+  }
+
   if (network === "instagram") {
     return (
       <>
@@ -374,6 +390,58 @@ function StepActions({
 
 const inputCls =
   "h-10 w-full rounded-xl border border-border bg-bg px-3 text-sm text-text placeholder:text-text-subtle focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 touch:h-11";
+
+function MastodonForm({
+  redirecting,
+  onCancel,
+  onSubmit,
+}: {
+  redirecting: boolean;
+  onCancel: () => void;
+  onSubmit: (instance: string) => void;
+}) {
+  const [instance, setInstance] = useState("");
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(instance.trim());
+      }}
+      className="space-y-4"
+    >
+      <p className="text-sm text-text-muted">
+        Enter the server your account is on. You sign in there and approve Social0.
+      </p>
+      <div className="space-y-1.5">
+        <label htmlFor="mastodon-instance" className="text-sm font-medium text-text">
+          Server
+        </label>
+        <input
+          id="mastodon-instance"
+          className={inputCls}
+          value={instance}
+          onChange={(e) => setInstance(e.target.value)}
+          placeholder="mastodon.social"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+        />
+      </div>
+      <WhatWeDo />
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <Button type="button" variant="outline" onClick={onCancel} disabled={redirecting}>
+          Cancel
+        </Button>
+        <Button type="submit" disabled={redirecting || !instance.trim()}>
+          {redirecting ? (
+            <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden />
+          ) : null}
+          {redirecting ? "Opening sign-in…" : "Continue to Mastodon"}
+        </Button>
+      </div>
+    </form>
+  );
+}
 
 function BlueskyForm({
   initialHandle,

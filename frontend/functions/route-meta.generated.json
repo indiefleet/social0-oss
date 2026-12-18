@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T13:57:28.180Z",
+  "generatedAt": "2026-12-16T19:41:20.142Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -268,6 +268,10 @@
     "/about": {
       "title": "About Social0: who builds it and what makes it different",
       "description": "Social0 is a social media scheduler with an API, MCP server and CLI, built by Abhishek BR. Priced per account, unlimited posts, on 9 networks."
+    },
+    "/affiliates": {
+      "title": "Social0 Affiliate Program: 30% Recurring Commission",
+      "description": "Earn 30% of every payment from customers you refer to Social0, for as long as they pay. 60-day cookie, monthly payouts by PayPal or Wise over $50."
     },
     "/contact": {
       "title": "Contact Social0 - support, legal, and privacy",

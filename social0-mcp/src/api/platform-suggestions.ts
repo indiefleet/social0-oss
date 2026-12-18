@@ -17,6 +17,8 @@ const PLATFORM_LABELS: Record<Platform, string> = {
   twitter_x: "X (Twitter)",
   threads: "Threads",
   bluesky: "Bluesky",
+  mastodon: "Mastodon",
+  google_business: "Google Business",
 };
 
 const FORM_PRIORITY: Record<PostForm, Platform[]> = {
@@ -29,6 +31,7 @@ const FORM_PRIORITY: Record<PostForm, Platform[]> = {
     "twitter_x",
     "threads",
     "bluesky",
+    "mastodon",
     "pinterest",
   ],
   image: [
@@ -39,6 +42,7 @@ const FORM_PRIORITY: Record<PostForm, Platform[]> = {
     "twitter_x",
     "threads",
     "bluesky",
+    "mastodon",
     "tiktok",
     "youtube",
   ],
@@ -49,6 +53,7 @@ const FORM_PRIORITY: Record<PostForm, Platform[]> = {
     "linkedin",
     "facebook",
     "bluesky",
+    "mastodon",
     "pinterest",
     "tiktok",
     "youtube",
@@ -58,6 +63,7 @@ const FORM_PRIORITY: Record<PostForm, Platform[]> = {
     "twitter_x",
     "threads",
     "bluesky",
+    "mastodon",
     "facebook",
     "instagram",
     "youtube",
@@ -114,7 +120,7 @@ function scorePlatform(
             : "Works for audience updates with native video",
       };
     }
-    if (platform === "twitter_x" || platform === "threads" || platform === "bluesky") {
+    if (platform === "twitter_x" || platform === "threads" || platform === "bluesky" || platform === "mastodon") {
       return {
         recommended: words <= 80,
         reason:

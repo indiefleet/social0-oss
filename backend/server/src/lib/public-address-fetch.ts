@@ -89,15 +89,17 @@ function toResponseHeaders(res: IncomingMessage): Headers {
 /**
  * Minimal `fetch` stand-in that connects only to public addresses.
  *
- * Deliberately narrow: string bodies only, redirects are never followed (the
- * caller sees the 3xx and decides, re-validating the next hop), a fresh agent
- * per request so no pooled socket that skipped this lookup is reused, and the
- * connection is closed as soon as the headers arrive — the returned `Response`
- * has a status and headers but no body (and no status text).
+ * Deliberately narrow: string or byte bodies only, redirects are never
+ * followed (the caller sees the 3xx and decides, re-validating the next hop),
+ * a fresh agent per request so no pooled socket that skipped this lookup is
+ * reused. By default the connection is closed as soon as the headers arrive —
+ * the returned `Response` has a status and headers but no body (and no status
+ * text). `maxBodyBytes` reads the body too, failing past that size.
  */
 export function publicAddressFetch(
   url: string,
   init: RequestInit = {},
+  options: { maxBodyBytes?: number } = {},
 ): Promise<Response> {
   return new Promise<Response>((resolve, reject) => {
     let target: URL;
@@ -120,8 +122,8 @@ export function publicAddressFetch(
     }
 
     const body = init.body;
-    if (body != null && typeof body !== "string") {
-      reject(new TypeError("publicAddressFetch only sends string bodies."));
+    if (body != null && typeof body !== "string" && !(body instanceof Uint8Array)) {
+      reject(new TypeError("publicAddressFetch only sends string or byte bodies."));
       return;
     }
 
@@ -147,6 +149,28 @@ export function publicAddressFetch(
         try {
           const status = res.statusCode ?? 0;
           const responseHeaders = toResponseHeaders(res);
+          if (options.maxBodyBytes) {
+            const max = options.maxBodyBytes;
+            const chunks: Buffer[] = [];
+            let size = 0;
+            res.on("data", (chunk: Buffer) => {
+              size += chunk.length;
+              if (size > max) {
+                res.destroy();
+                reject(new Error("Response from the server is too large."));
+              } else chunks.push(chunk);
+            });
+            res.on("aborted", () => reject(new Error("Connection closed mid-response.")));
+            res.on("end", () => {
+              try {
+                const empty = status === 204 || status === 205 || status === 304;
+                resolve(new Response(empty ? null : Buffer.concat(chunks), { status, headers: responseHeaders }));
+              } catch (err) {
+                reject(err);
+              }
+            });
+            return;
+          }
           // Nothing reads the body. Close the connection now rather than
           // draining it: an endpoint that streams forever (or sends gigabytes)
           // would otherwise hold this socket open long after the caller's

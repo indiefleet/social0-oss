@@ -85,6 +85,8 @@ export type CalendarEvent = {
   movable: boolean;
   /** First-account fallback when the API returned no publications (old rows). */
   fallbackPlatform: string | null;
+  /** First media thumbnail (shared calendar only). */
+  thumbnailUrl?: string | null;
 };
 
 // ---------------------------------------------------------------------------

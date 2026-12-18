@@ -9,12 +9,12 @@ export const CLIENT_MAX_VIDEO_UPLOAD_BYTES = 500 * 1024 * 1024; // 500MB
 export const CLIENT_MAX_VIDEO_UPLOAD_LABEL = "500MB";
 
 export const VIDEO_LIMITS: Record<string, number> = {
-  twitter_x: 512 * 1024 * 1024, // 512MB (free tier)
+  twitter_x: 40 * 1024 * 1024, // X allows 512MB, but our upload buffers the file in a 128MB worker
   instagram: 1 * 1024 * 1024 * 1024, // 1GB API
   facebook: 10 * 1024 * 1024 * 1024,
-  linkedin: 4 * 1024 * 1024 * 1024,
+  linkedin: 40 * 1024 * 1024, // LinkedIn allows 4GB; same worker buffer limit as X
   tiktok: 72 * 1024 * 1024, // 72MB (Android worst case)
-  pinterest: 2 * 1024 * 1024 * 1024,
+  pinterest: 40 * 1024 * 1024, // Pinterest allows 2GB; same worker buffer limit as X
   bluesky: 50 * 1024 * 1024,
   threads: 1 * 1024 * 1024 * 1024,
   youtube: 128 * 1024 * 1024 * 1024,
@@ -28,6 +28,8 @@ const PLATFORM_DISPLAY_NAMES: Record<string, string> = {
   tiktok: "TikTok",
   pinterest: "Pinterest",
   bluesky: "Bluesky",
+  mastodon: "Mastodon",
+  google_business: "Google Business",
   threads: "Threads",
   youtube: "YouTube",
 };

@@ -18,6 +18,7 @@ import { runReconnectAlerts } from "../../lib/reconnect-alert.js";
 import { runQueueEmptyReminders } from "../../lib/queue-empty-reminder.js";
 import { getPublishHealth } from "../../lib/publish-health.js";
 import { reconcileTikTokUnconfirmed } from "../../lib/tiktok-reconcile.js";
+import { runMediaCleanup } from "../../lib/media-cleanup.js";
 import { reconcileLapsedSubscriptions } from "../../handlers/webhooks/dodo.js";
 
 async function enqueueSchedulerCron(
@@ -124,6 +125,17 @@ export async function registerCronRoutes(app: FastifyInstance) {
       return reply.status(401).send({ error: "Unauthorized" });
     }
     return reply.send(await reconcileLapsedSubscriptions());
+  });
+
+  /** Daily media retention (lib/media-cleanup.ts). Runs in-process, answers 202 at once. */
+  app.post("/cron/media-cleanup", async (request, reply) => {
+    if (!verifyCronSecretFromAuthorizationHeader(request.headers.authorization)) {
+      return reply.status(401).send({ error: "Unauthorized" });
+    }
+    void runMediaCleanup().catch((e: unknown) =>
+      console.error("[cron/media-cleanup] failed", String(e)),
+    );
+    return reply.status(202).send({ accepted: true });
   });
 
   /**

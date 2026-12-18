@@ -28,6 +28,8 @@ export type CalendarContextValue = {
   linkState: { from: string };
   /** Open queue slots per day key. */
   slotsByDay: Map<string, OpenQueueSlot[]>;
+  /** Public shared calendar: chips are plain text, never links. */
+  readOnly?: boolean;
 };
 
 export const CalendarContext = createContext<CalendarContextValue | null>(null);
