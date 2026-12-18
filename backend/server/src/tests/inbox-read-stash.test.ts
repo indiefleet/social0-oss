@@ -18,6 +18,12 @@ const { store, limiter } = vi.hoisted(() => ({
 }));
 
 // In-memory stand-in for Upstash: the stash only lives in Redis.
+vi.mock("@social0/shared/lib/x-spend", () => ({
+  chargeXSpend: async () => ({ ok: true, microUsd: 0 }),
+  refundXSpend: async () => undefined,
+}));
+vi.mock("../db/index.js", () => ({ db: { select: () => ({ from: () => ({ where: () => ({ limit: async () => [{ userId: "owner" }] }) }) }) } }));
+vi.mock("../lib/subscription.js", () => ({ getSubscriptionForUser: async () => ({ tier: "creator" }) }));
 vi.mock("../lib/redis.js", () => ({
   redis: {
     get: async (key: string) => store.get(key) ?? null,

@@ -1,7 +1,7 @@
 import { escapeHtml } from "@social0/shared";
 import { db } from "@/db";
 import { user, userSettings } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import {
   claimPostMetadataKey,
   FAILURE_EMAIL_SENT_KEY,
@@ -94,6 +94,47 @@ export function buildPostFailureEmailHtml(input: {
   `;
 }
 
+/** Failure emails one user gets per UTC day; after that, one digest, then silence. */
+export const FAILURE_EMAILS_PER_DAY = (() => {
+  const n = Number(process.env.POST_FAILURE_EMAILS_PER_DAY);
+  return Number.isInteger(n) && n > 0 ? n : 5;
+})();
+
+/**
+ * Count one more failure email for this user today and return the new count
+ * (one `pfail` key, "<UTC day>:<n>", in user_settings.lifecycle_emails, so it
+ * never grows). A user with no settings row is never capped.
+ */
+export async function countFailureEmailToday(userId: string, now = new Date()): Promise<number> {
+  const day = now.toISOString().slice(0, 10);
+  const res = await db.execute(sql`
+    UPDATE user_settings SET lifecycle_emails = coalesce(lifecycle_emails, '{}'::jsonb) || jsonb_build_object('pfail',
+      ${day}::text || ':' || (CASE WHEN split_part(coalesce(lifecycle_emails ->> 'pfail', ''), ':', 1) = ${day}::text
+        THEN split_part(lifecycle_emails ->> 'pfail', ':', 2)::int + 1 ELSE 1 END)::text)
+    WHERE user_id = ${userId}
+    RETURNING split_part(lifecycle_emails ->> 'pfail', ':', 2)::int AS n`);
+  const row = (res as unknown as { rows: Array<{ n: number }> }).rows[0];
+  return row?.n ?? 0;
+}
+
+export function buildPostFailureDigestHtml(input: { postsUrl: string; connectionsUrl: string }): string {
+  return `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:520px;margin:0 auto;color:#111827">
+      <h2 style="font-size:20px;font-weight:600;margin:0 0 8px">Several of your posts did not publish today</h2>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#4b5563">
+        To keep your inbox quiet, this is the only failure email you will get for the rest of today. Open your posts to see what failed.
+        If it is an expired login, <a href="${escapeHtml(input.connectionsUrl)}" style="color:#059669;font-weight:600">reconnect your account</a> and retry.
+      </p>
+      <a href="${escapeHtml(input.postsUrl)}" style="display:inline-block;background:#10b981;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 18px;border-radius:10px">
+        View your posts
+      </a>
+      <p style="margin:20px 0 0;font-size:12px;color:#9ca3af">
+        You can turn off these emails in Settings → Email preferences.
+      </p>
+    </div>
+  `;
+}
+
 /** Send a post-failure email when automation + this preference are enabled. Never throws. */
 export async function maybeSendPostFailureEmail(input: {
   userId: string;
@@ -141,6 +182,26 @@ export async function maybeSendPostFailureEmail(input: {
 
     const postUrl = `${env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/dashboard/posts/${input.postId}`;
     const connectionsUrl = `${env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/dashboard/connections`;
+
+    // Over the daily limit (a dead token with hundreds of scheduled posts):
+    // one digest, then nothing until tomorrow. The claim above stays, so a
+    // retry of the same post does not count twice.
+    const nToday = await countFailureEmailToday(input.userId);
+    if (nToday > FAILURE_EMAILS_PER_DAY + 1) {
+      console.info("[post-failure-email] skipped: daily limit", input.postId);
+      return;
+    }
+    if (nToday === FAILURE_EMAILS_PER_DAY + 1) {
+      await sendEmail({
+        to: email,
+        subject: "Several of your posts did not publish today",
+        html: buildPostFailureDigestHtml({
+          postsUrl: `${env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/dashboard/posts`,
+          connectionsUrl,
+        }),
+      });
+      return;
+    }
     const subject =
       input.failures.length === 1
         ? `Post failed on ${accountLabel(

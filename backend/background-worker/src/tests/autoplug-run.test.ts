@@ -2,8 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Write = { table: unknown; values: Record<string, unknown> };
 
-const { mockDb, x, fixture, writes, claim, release, hold, workerEnv } = vi.hoisted(() => ({
+const { mockDb, x, fixture, writes, claim, release, hold, workerEnv, charge } = vi.hoisted(() => ({
   hold: vi.fn(),
+  charge: vi.fn(),
   mockDb: { select: vi.fn(), update: vi.fn() },
   x: { singleTweet: vi.fn(), reply: vi.fn() },
   fixture: {
@@ -42,6 +43,10 @@ vi.mock("@social0/shared", () => ({
   isActiveTier: (tier: string | null | undefined) =>
     tier === "creator" || tier === "agency" || tier === "starter" || tier === "growth" || tier === "pro" || tier === "max",
   getPlanLimits: (tier: string) => ({ allowAutoPlug: tier !== "free" }),
+}));
+vi.mock("@social0/shared/lib/x-spend", () => ({
+  chargeXSpend: (...a: unknown[]) => charge(...a),
+  refundXSpend: async () => undefined,
 }));
 vi.mock("twitter-api-v2", () => ({
   TwitterApi: class {
@@ -145,6 +150,7 @@ beforeEach(() => {
   workerEnv.TWITTER_CONSUMER_KEY = "app-key";
   workerEnv.TWITTER_CONSUMER_SECRET = "app-secret";
   claim.mockResolvedValue(true);
+  charge.mockResolvedValue({ ok: true, microUsd: 0 });
   release.mockResolvedValue(undefined);
   x.singleTweet.mockResolvedValue({ data: { public_metrics: { like_count: 0 } } });
   x.reply.mockResolvedValue({ data: { id: "reply-1" } });
@@ -279,6 +285,25 @@ describe("runAutoplugCron", () => {
 
     expect(statusWrites().map((w) => w.values.status)).toEqual(["failed"]);
     expect(release).not.toHaveBeenCalled();
+  });
+
+  it("holds the plug, with the claim handed back, when the owner's X budget refuses the reply", async () => {
+    fixture.plugs = [plug("p1")];
+    x.singleTweet.mockResolvedValue({ data: { public_metrics: { like_count: 50 } } });
+    charge.mockResolvedValue({ ok: false, reason: "user_budget", message: "no" });
+
+    await runAutoplugCron();
+
+    expect(x.reply).not.toHaveBeenCalled();
+    expect(statusWrites()).toEqual([]);
+    expect(release).toHaveBeenCalledWith("claim:p1");
+  });
+
+  it("books the reply as a link post when the plug comment holds a link", async () => {
+    fixture.plugs = [{ ...plug("p1"), plugComment: "get it at example.com/pro" }];
+    x.singleTweet.mockResolvedValue({ data: { public_metrics: { like_count: 50 } } });
+    await runAutoplugCron();
+    expect(charge).toHaveBeenCalledWith(expect.objectContaining({ kind: "linkPost" }));
   });
 
   it("posts the plug and marks it triggered at the threshold", async () => {

@@ -37,12 +37,14 @@ describe("due", () => {
     expect(due(user({ freePostsUsed: 10, tier: "creator" }), monday)).toBeNull();
   });
 
-  it("asks after a cancel that still stands", () => {
+  it("asks after a cancel that still stands (churn email off)", () => {
+    vi.stubEnv("CHURN_EMAIL", "off");
     const cancelled = { tier: "creator", hasPaid: true, cancelAtPeriodEnd: true, cancelledAt: ago(0.1) };
     expect(due(user(cancelled), monday)).toBe("cancel");
     expect(due(user({ ...cancelled, cancelAtPeriodEnd: false }), monday)).toBeNull();
     expect(due(user({ ...cancelled, cancelledAt: monday }), monday)).toBeNull();
     expect(due(user({ ...cancelled, hasPaid: false }), monday)).toBeNull();
+    vi.unstubAllEnvs();
   });
 
   it("wins back 30 days after the plan ended", () => {

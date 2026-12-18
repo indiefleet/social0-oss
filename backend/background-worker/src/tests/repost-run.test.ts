@@ -7,8 +7,11 @@ type Write = {
   inTransaction: boolean;
 };
 
-const { mockDb, x, fixture, writes, hold } = vi.hoisted(() => ({
+const { mockDb, x, fixture, writes, hold, charge, release, limitArgs } = vi.hoisted(() => ({
   hold: vi.fn(),
+  charge: vi.fn(),
+  release: vi.fn(),
+  limitArgs: [] as number[],
   mockDb: {
     select: vi.fn(),
     update: vi.fn(),
@@ -47,6 +50,7 @@ vi.mock("../lib/env.js", () => ({
 vi.mock("../lib/claim-cron-work.js", () => ({
   claimCronWork: vi.fn().mockResolvedValue(true),
   holdCronWork: hold,
+  releaseCronWork: release,
   resurfaceEventClaimKey: (id: string) => `claim:${id}`,
 }));
 vi.mock("@social0/shared", () => ({
@@ -56,6 +60,10 @@ vi.mock("@social0/shared", () => ({
     tier === "creator" || tier === "agency" || tier === "starter" || tier === "growth" || tier === "pro" || tier === "max",
   getPlanLimits: (tier: string) => ({ allowResurface: tier !== "free" }),
 }));
+vi.mock("@social0/shared/lib/x-spend", () => ({
+  chargeXSpend: (...a: unknown[]) => charge(...a),
+  refundXSpend: async () => undefined,
+}));
 vi.mock("twitter-api-v2", () => ({
   TwitterApi: class {
     v2 = x;
@@ -63,6 +71,7 @@ vi.mock("twitter-api-v2", () => ({
 }));
 
 import {
+  REPOST_BATCH_LIMIT,
   REPOST_MAX_FAST_RETRIES,
   REPOST_RETRY_DELAY_MS,
   classifyQuoteError,
@@ -80,9 +89,13 @@ const INTERVAL_HOURS = 24;
 /** A drizzle chain that resolves to `rows` from whichever step is awaited. */
 function chain(rows: unknown[]) {
   const builder: Record<string, unknown> = {};
-  for (const step of ["from", "innerJoin", "where", "orderBy", "limit"]) {
+  for (const step of ["from", "innerJoin", "where", "orderBy"]) {
     builder[step] = () => builder;
   }
+  builder.limit = (n: number) => {
+    limitArgs.push(n);
+    return builder;
+  };
   builder.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) =>
     Promise.resolve(rows).then(resolve, reject);
   return builder;
@@ -166,6 +179,8 @@ const scheduleWrites = () => writes.filter((w) => w.table === resurfaceSchedules
 
 beforeEach(() => {
   vi.clearAllMocks();
+  limitArgs.length = 0;
+  charge.mockResolvedValue({ ok: true, microUsd: 0 });
   fixture.schedule = {
     id: SCHEDULE_ID,
     postId: POST_ID,
@@ -559,5 +574,31 @@ describe("runRepostCron plan gate", () => {
     expect(x.retweet).not.toHaveBeenCalled();
     expect(result.processed).toBe(0);
     expect(eventWrites()).toEqual([]);
+  });
+});
+
+describe("runRepostCron cost guards", () => {
+  it("takes at most REPOST_BATCH_LIMIT due events per run", async () => {
+    await runRepostCron();
+    expect(limitArgs).toContain(REPOST_BATCH_LIMIT);
+    expect(REPOST_BATCH_LIMIT).toBe(200);
+  });
+
+  it("books a plain retweet as a post and a linked quote as a link post", async () => {
+    await runRepostCron();
+    expect(charge).toHaveBeenLastCalledWith(expect.objectContaining({ userId: "user-1", kind: "post" }));
+    fixture.schedule.plugComment = "read more at example.com/x";
+    await runRepostCron();
+    expect(charge).toHaveBeenLastCalledWith(expect.objectContaining({ kind: "linkPost" }));
+  });
+
+  it("leaves the event pending and posts nothing when the X budget refuses", async () => {
+    charge.mockResolvedValue({ ok: false, reason: "user_budget", message: "no" });
+    const result = await runRepostCron();
+    expect(result.processed).toBe(0);
+    expect(x.retweet).not.toHaveBeenCalled();
+    expect(x.quote).not.toHaveBeenCalled();
+    expect(eventWrites()).toHaveLength(0);
+    expect(release).toHaveBeenCalled();
   });
 });

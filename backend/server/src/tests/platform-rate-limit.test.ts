@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 // Exercise the in-process cache path deterministically (no Upstash).
+vi.mock("@social0/shared/lib/x-spend", () => ({
+  chargeXSpend: async () => ({ ok: true, microUsd: 0 }),
+  refundXSpend: async () => undefined,
+}));
+vi.mock("../db/index.js", () => ({ db: { select: () => ({ from: () => ({ where: () => ({ limit: async () => [{ userId: "owner" }] }) }) }) } }));
+vi.mock("../lib/subscription.js", () => ({ getSubscriptionForUser: async () => ({ tier: "creator" }) }));
 vi.mock("../lib/redis.js", () => ({ redis: null }));
 
 import {

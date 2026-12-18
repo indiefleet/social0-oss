@@ -12,8 +12,11 @@ import { startPlatformJobOnServer } from "../../publish/server-platform-jobs.js"
 import { maybeFinalizePostPublish } from "../../publish/finalize-post.js";
 import { isValidUUID } from "../../lib/validation.js";
 import { reconcileAgencyExtraAccounts } from "../../lib/extra-accounts.js";
+import { runChurnEmails } from "../../lib/churn-email.js";
 import { runLifecycleEmails, runLifecyclePack } from "../../lib/lifecycle-emails.js";
 import { runXLinkCapEmails } from "../../lib/x-link-cap-email.js";
+import { runXSpendAlerts } from "../../lib/x-spend-alert.js";
+import { runRetentionPrune } from "../../lib/retention-prune.js";
 import { runReconnectAlerts } from "../../lib/reconnect-alert.js";
 import { runQueueEmptyReminders } from "../../lib/queue-empty-reminder.js";
 import { getPublishHealth } from "../../lib/publish-health.js";
@@ -135,6 +138,10 @@ export async function registerCronRoutes(app: FastifyInstance) {
     void runMediaCleanup().catch((e: unknown) =>
       console.error("[cron/media-cleanup] failed", String(e)),
     );
+    // Row retention rides the same daily call (lib/retention-prune.ts).
+    void runRetentionPrune()
+      .then((r) => console.log("[cron/retention-prune] done", r))
+      .catch((e: unknown) => console.error("[cron/retention-prune] failed", String(e)));
     return reply.status(202).send({ accepted: true });
   });
 
@@ -271,9 +278,15 @@ export async function registerCronRoutes(app: FastifyInstance) {
     void runLifecyclePack()
       .then((r) => console.log("[cron/lifecycle-pack] done", r))
       .catch((e: unknown) => console.error("[cron/lifecycle-pack] failed", String(e)));
+    void runChurnEmails()
+      .then((r) => console.log("[cron/churn-email] done", r))
+      .catch((e: unknown) => console.error("[cron/churn-email] failed", String(e)));
     void runReconnectAlerts()
       .then((r) => console.log("[cron/reconnect-alert] done", r))
       .catch((e: unknown) => console.error("[cron/reconnect-alert] failed", String(e)));
+    void runXSpendAlerts()
+      .then((r) => console.log("[cron/x-spend-alert] done", r))
+      .catch((e: unknown) => console.error("[cron/x-spend-alert] failed", String(e)));
     void runXLinkCapEmails()
       .then((r) => console.log("[cron/x-link-cap-email] done", r))
       .catch((e: unknown) => console.error("[cron/x-link-cap-email] failed", String(e)));

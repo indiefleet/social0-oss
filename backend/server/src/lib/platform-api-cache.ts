@@ -10,6 +10,11 @@
  */
 
 import type { Duration, Ratelimit } from "@upstash/ratelimit";
+import { chargeXSpend } from "@social0/shared/lib/x-spend";
+import { eq } from "drizzle-orm";
+import { db } from "../db/index.js";
+import { connectedAccounts } from "../db/schema.js";
+import { getSubscriptionForUser } from "./subscription.js";
 import { redis } from "./redis.js";
 import { withRedisTimeout } from "./redis-safe.js";
 import { enforceRateLimit, slidingWindowLimiter } from "./ratelimit.js";
@@ -663,7 +668,28 @@ async function acquireOutboundPermit(
       return { allowed: false, retryAt };
     }
   }
+  // X bills every read: book it on the account owner's hidden monthly budget
+  // and the global daily ceiling. Refused (or on error) = serve the stale copy.
+  if (platform === "twitter_x" && !(await chargeXRead(accountId))) {
+    return { allowed: false, retryAt: Date.now() + 15 * 60_000 };
+  }
   return { allowed: true };
+}
+
+async function chargeXRead(accountId: string): Promise<boolean> {
+  try {
+    const [owner] = await db
+      .select({ userId: connectedAccounts.userId })
+      .from(connectedAccounts)
+      .where(eq(connectedAccounts.id, accountId))
+      .limit(1);
+    if (!owner) return false;
+    const { tier } = await getSubscriptionForUser(owner.userId);
+    return (await chargeXSpend({ userId: owner.userId, tier, kind: "read" })).ok;
+  } catch (err) {
+    console.error("[platform-api-cache] X read charge failed, refusing:", String(err));
+    return false;
+  }
 }
 
 /** Record a platform 429 as a cooldown on this read kind; returns retryAt. */

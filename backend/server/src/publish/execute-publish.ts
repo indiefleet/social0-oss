@@ -38,6 +38,7 @@ import {
   createTwitterTweetFetch,
   type CreateTwitterTweetPayload,
 } from "../lib/twitter-tweet-fetch.js";
+import { chargeXSpend, refundXSpend } from "@social0/shared/lib/x-spend";
 import { takeXWrite } from "../lib/spend-caps.js";
 import {
   countXLinkPosts,
@@ -1042,6 +1043,20 @@ export async function executePublish(
       const sendTweet = async (payload: CreateTwitterTweetPayload) => {
         const capped = await takeXWrite(post.userId);
         if (capped) throw new Error(capped);
+        // Hidden X dollar budget (user per month, everyone per day): book the
+        // call first, give it back if X refuses it.
+        const kind = hasXLink(payload.text) ? "linkPost" : "post";
+        const { tier: spendTier } = await getSubscriptionForUser(post.userId);
+        const spend = await chargeXSpend({ userId: post.userId, tier: spendTier, kind });
+        if (!spend.ok) throw new Error(spend.message);
+        try {
+          return await sendTweetToX(payload);
+        } catch (e) {
+          await refundXSpend({ userId: post.userId, kind });
+          throw e;
+        }
+      };
+      const sendTweetToX = async (payload: CreateTwitterTweetPayload) => {
         if (!xPostSettings) {
           return createTwitterTweetFetch(payload, accessToken, accessSecret);
         }

@@ -40,6 +40,14 @@ vi.mock("../lib/token-refresh.js", () => ({
   REFRESHABLE_PLATFORMS: new Set<string>(),
 }));
 vi.mock("../lib/linkedin-media.js", () => ({}));
+vi.mock("@social0/shared/lib/x-spend", () => ({
+  chargeXSpend: async () => ({ ok: true, microUsd: 0 }),
+  refundXSpend: async () => undefined,
+}));
+vi.mock("../lib/subscription.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/subscription.js")>()),
+  getSubscriptionForUser: async () => ({ tier: "creator" }),
+}));
 vi.mock("../lib/spend-caps.js", () => ({ takeXWrite: vi.fn().mockResolvedValue(null) }));
 vi.mock("../lib/twitter-media.js", () => ({
   uploadTwitterImage: vi.fn(),

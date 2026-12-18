@@ -5,6 +5,7 @@ import {
   timestamp,
   boolean,
   integer,
+  bigint,
   real,
   jsonb,
   pgEnum,
@@ -806,6 +807,42 @@ export const affiliateCommissions = pgTable(
     ),
   }),
 );
+
+// ===== WIN-BACK DISCOUNT CODES =====
+/**
+ * One single-use Dodo discount per churned user we invite back. Each row maps
+ * to its own Dodo discount (usage_limit 1), so a code can never be shared
+ * twice. used_at is set by the Dodo payment webhook.
+ */
+export const winbackCodes = pgTable(
+  "winback_codes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: text("user_id")
+      .references(() => user.id, { onDelete: "cascade" })
+      .notNull(),
+    code: text("code").notNull().unique(),
+    dodoDiscountId: text("dodo_discount_id").notNull().unique(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    expiresAt: timestamp("expires_at").notNull(),
+    usedAt: timestamp("used_at"),
+  },
+  (table) => ({
+    userIdx: index("winback_codes_user_idx").on(table.userId, table.createdAt),
+  }),
+);
+
+/**
+ * X API dollars spent, in millionths of a dollar. One row per scope:
+ * `u:<userId>:<YYYY-MM>` (a user's month), `g:<YYYY-MM-DD>` (everyone's day) and
+ * `trip:<YYYY-MM-DD>` (the daily ceiling was hit; 0 = owner not yet told, 1 = told).
+ * See lib/x-spend.ts.
+ */
+export const xSpend = pgTable("x_spend", {
+  scope: text("scope").primaryKey(),
+  microUsd: bigint("micro_usd", { mode: "number" }).default(0).notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
 
 // ===== AUTO-PLUG (X milestone-based reply) =====
 export const autoPlugs = pgTable("auto_plugs", {

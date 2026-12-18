@@ -13,6 +13,7 @@ import {
 import { agencyExtraAccountsForUser } from "../../lib/extra-accounts.js";
 import { resolveAppUrlFromRequest } from "../../lib/app-url.js";
 import { env } from "../../lib/env.js";
+import { findActiveWinbackCode } from "../../lib/winback.js";
 import { referralCodeForUser } from "../../lib/referrals.js";
 import { checkoutLimiter, enforceRateLimit } from "../../lib/ratelimit.js";
 import {
@@ -92,6 +93,15 @@ export async function createCheckout(request: Request) {
   }
   const planTier = body.plan;
 
+  // A win-back code rides along only when it is this user's own, unused and
+  // unexpired one; anything else is ignored and Dodo's own code box still works.
+  const winbackCode =
+    typeof body.discountCode === "string" && body.discountCode.trim()
+      ? await findActiveWinbackCode(session.user.id, body.discountCode).catch(
+          () => null,
+        )
+      : null;
+
   // Agency bills the accounts already connected above the 59 included; any
   // more are added as they connect. The client never picks the number.
   const extraAccounts =
@@ -160,7 +170,8 @@ export async function createCheckout(request: Request) {
   const referralCode = await referralCodeForUser(session.user.id).catch(() => null);
 
   try {
-    if (forceNewSession) {
+    // A reused session was created without the code, so a code means a new one.
+    if (forceNewSession || winbackCode) {
       await clearPendingCheckout(session.user.id);
     }
 
@@ -186,6 +197,7 @@ export async function createCheckout(request: Request) {
             name: session.user.name ?? undefined,
           },
           return_url: returnUrl,
+          ...(winbackCode ? { discount_code: winbackCode } : {}),
           metadata: {
             userId: session.user.id,
             ...databullMetadata(body, request),

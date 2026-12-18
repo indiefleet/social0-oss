@@ -13,13 +13,19 @@ import { logCronSkipped } from "@social0/shared";
 import { getPlanLimits } from "@social0/shared";
 import { env } from "../lib/env.js";
 import { effectiveTier } from "../lib/effective-tier.js";
+import { chargeXSpend, refundXSpend } from "@social0/shared/lib/x-spend";
+import { hasXLink } from "@social0/shared/lib/x-link";
 import { classifyXError, createXUserClient } from "../lib/x-client.js";
 import {
   claimCronWork,
+  releaseCronWork,
   holdCronWork,
   resurfaceEventClaimKey,
 } from "../lib/claim-cron-work.js";
 import { retryBookingWrite } from "../lib/retry-booking-write.js";
+
+/** Events one run takes (each can be up to 3 X calls, and runs every 10 minutes). */
+export const REPOST_BATCH_LIMIT = 200;
 
 /** How soon a transient X failure is retried (capped at the rule's interval). */
 export const REPOST_RETRY_DELAY_MS = 15 * 60 * 1000;
@@ -230,8 +236,10 @@ export async function runRepostCron() {
       ),
     )
     // Most overdue first - guarantees no event starves waiting behind newer ones.
-    // No explicit LIMIT - job runtime is bounded by the worker process.
-    .orderBy(resurfaceEvents.nextExecuteAt);
+    // Bounded: each run does at most REPOST_BATCH_LIMIT events; the rest stay
+    // pending and, being the most overdue, go first on the next run.
+    .orderBy(resurfaceEvents.nextExecuteAt)
+    .limit(REPOST_BATCH_LIMIT);
 
   let processed = 0;
   let loggedMissingAppKeys = false;
@@ -285,7 +293,9 @@ export async function runRepostCron() {
   // let the user set up is not skipped here between the billing date and the
   // renewal webhook.
   const allowedUserIds = new Set<string>();
+  const tierByUser = new Map<string, string>();
   for (const s of subRows) {
+    tierByUser.set(s.userId, effectiveTier(s, now));
     if (getPlanLimits(effectiveTier(s, now)).allowResurface) {
       allowedUserIds.add(s.userId);
     }
@@ -521,6 +531,20 @@ export async function runRepostCron() {
       // it a second time; it falls through to the outer catch instead.
       let plugCommentId: string | null = null;
       const hasComment = schedule.plugComment?.trim();
+      // A quote is an X post (link = 13x dearer), a retweet is booked as a
+      // plain post: both go on the owner's hidden X budget. Over budget =
+      // leave the event pending (nothing reached X) and retry next run.
+      const spendKind = hasComment && hasXLink(hasComment) ? "linkPost" : "post";
+      const spend = await chargeXSpend({
+        userId: scheduleUserId,
+        tier: tierByUser.get(scheduleUserId),
+        kind: spendKind,
+      });
+      if (!spend.ok) {
+        console.warn("[cron/resurface] X budget refused the repost", ev.eventId, spend.reason);
+        await releaseCronWork(resurfaceEventClaimKey(ev.eventId));
+        continue;
+      }
       try {
         const previousPlugId = prevDoneByScheduleId.get(schedule.id) ?? null;
         if (previousPlugId) {
@@ -549,6 +573,9 @@ export async function runRepostCron() {
         }
       } catch (e) {
         console.error("[cron/resurface] Twitter API error:", e);
+        if (classifyXError(e) === "rate_limited") {
+          await refundXSpend({ userId: scheduleUserId, kind: spendKind });
+        }
         const kind = hasComment
           ? classifyQuoteError(e)
           : classifyRepostError(e);

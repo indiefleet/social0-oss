@@ -85,6 +85,15 @@ export type CheckoutResult = "redirected" | "handled" | "failed";
  * was already plain). The UI decides *when* to call these; this hook owns the
  * network calls and the recovery state they leave behind.
  */
+function winbackFromUrl(): { discountCode?: string } {
+  try {
+    const code = new URLSearchParams(window.location.search).get("winback");
+    return code ? { discountCode: code.slice(0, 32) } : {};
+  } catch {
+    return {};
+  }
+}
+
 export function useBillingFlows({
   subscription,
   renewalDate,
@@ -201,6 +210,8 @@ export function useBillingFlows({
         ...extrasBody(plan, extraAccounts),
         successUrl: "/dashboard/billing?success=1",
         forceNewSession: options?.forceNewSession === true,
+        // From the win-back email link (?winback=CODE); the server checks it is theirs.
+        ...winbackFromUrl(),
         ...databullAttribution(),
       }),
     });

@@ -69,6 +69,14 @@
     "./db/instance": {
       "types": "./dist/db/instance.d.ts",
       "import": "./dist/db/instance.js"
+    },
+    "./lib/x-spend": {
+      "types": "./dist/lib/x-spend.d.ts",
+      "import": "./dist/lib/x-spend.js"
+    },
+    "./lib/x-link": {
+      "types": "./dist/lib/x-link.d.ts",
+      "import": "./dist/lib/x-link.js"
     }
   },
   "scripts": {

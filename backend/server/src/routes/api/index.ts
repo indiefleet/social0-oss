@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { verifyAdminRequest } from "../../lib/admin-auth.js";
+import { registerAdminWinbackRoutes } from "./admin-winback.js";
 import { registerAccountsRoutes } from "./accounts.js";
 import { registerAuthRoutes } from "./auth.js";
 import { registerBillingRoutes } from "./billing.js";
@@ -47,5 +48,6 @@ export async function registerApiRoutes(app: FastifyInstance) {
   await app.register(registerTeamRoutes);
   await app.register(registerAgencyPublicRoutes);
   await app.register(registerReferralRoutes);
+  await app.register(registerAdminWinbackRoutes);
   await app.register(registerRpcRoutes);
 }

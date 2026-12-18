@@ -8,6 +8,7 @@ import { and, eq, gte, lte, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { apiKeys, connectedAccounts, postPublications, posts, user, userSettings } from "@/db/schema";
 import { sendEmail } from "@/lib/mail";
+import { churnEmailEnabled } from "@/lib/churn-email";
 import { PLATFORMS } from "@/lib/platforms";
 
 /**
@@ -248,7 +249,13 @@ export function due(u: PackCandidate, now: Date): string | null {
   });
   if (recentlyMailed) return null;
 
-  if (u.hasPaid && (free || u.cancelAtPeriodEnd) && within(u.cancelledAt, 10 * MIN, 3 * DAY)) {
+  // The churn email (lib/churn-email.ts) covers cancels while it is on.
+  if (
+    !churnEmailEnabled() &&
+    u.hasPaid &&
+    (free || u.cancelAtPeriodEnd) &&
+    within(u.cancelledAt, 10 * MIN, 3 * DAY)
+  ) {
     const key = unsent("cancel");
     if (key) return key;
   }

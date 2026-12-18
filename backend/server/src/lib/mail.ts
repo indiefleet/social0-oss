@@ -4,7 +4,10 @@ import { env } from "./env.js";
 type SendEmailInput = {
   to: string;
   subject: string;
-  html: string;
+  html?: string;
+  /** Plain-text body; send it alone (no html) for a note that should look hand-typed. */
+  text?: string;
+  replyTo?: string;
   /**
    * Resend dedupes sends that share this key for 24h, so a retry after a
    * timeout (the first request may have gone through) does not mail twice.
@@ -60,6 +63,8 @@ export async function sendEmail({
   to,
   subject,
   html,
+  text,
+  replyTo,
   idempotencyKey,
 }: SendEmailInput): Promise<SendEmailResult> {
   // Lazy client so CF Workers bootstrap can inject RESEND_* before first send.
@@ -69,8 +74,10 @@ export async function sendEmail({
       from: env.RESEND_FROM_EMAIL,
       to,
       subject,
-      html,
-    },
+      ...(html !== undefined ? { html } : {}),
+      ...(text !== undefined ? { text } : {}),
+      ...(replyTo ? { replyTo } : {}),
+    } as Parameters<typeof resend.emails.send>[0],
     idempotencyKey ? { idempotencyKey } : undefined,
   );
 

@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
 // Memory-only path: no Redis, outbound budgets always allow.
+vi.mock("@social0/shared/lib/x-spend", () => ({
+  chargeXSpend: async () => ({ ok: true, microUsd: 0 }),
+  refundXSpend: async () => undefined,
+}));
+vi.mock("../db/index.js", () => ({ db: { select: () => ({ from: () => ({ where: () => ({ limit: async () => [{ userId: "owner" }] }) }) }) } }));
+vi.mock("../lib/subscription.js", () => ({ getSubscriptionForUser: async () => ({ tier: "creator" }) }));
 vi.mock("../lib/redis.js", () => ({ redis: null }));
 vi.mock("../lib/ratelimit.js", () => ({
   // Any non-null limiter: the mocked enforceRateLimit decides.

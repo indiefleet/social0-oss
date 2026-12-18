@@ -20,6 +20,7 @@ const { mocks } = vi.hoisted(() => {
       resolveCheckoutSession: vi.fn(),
       agencyExtras: vi.fn(async () => 0),
       referralCode: vi.fn(async (): Promise<string | null> => null),
+      winbackActive: vi.fn(async (): Promise<string | null> => null),
     },
   };
 });
@@ -68,6 +69,9 @@ vi.mock("../lib/extra-accounts.js", () => ({
 }));
 vi.mock("../lib/referrals.js", () => ({
   referralCodeForUser: mocks.referralCode,
+}));
+vi.mock("../lib/winback.js", () => ({
+  findActiveWinbackCode: mocks.winbackActive,
 }));
 vi.mock("dodopayments", () => ({
   default: class {
@@ -129,6 +133,18 @@ describe("POST /api/billing/checkout", () => {
   it("adds no referral key for an account nobody referred", async () => {
     await post({ plan: "creator" });
     expect(mocks.createSession.mock.calls[0][0].metadata).not.toHaveProperty("referral_code");
+  });
+
+  it("prefills the user's own active win-back code", async () => {
+    mocks.winbackActive.mockResolvedValueOnce("BACK-ABC234");
+    await post({ plan: "creator", discountCode: "back-abc234" });
+    expect(mocks.winbackActive).toHaveBeenCalledWith("user_1", "back-abc234");
+    expect(mocks.createSession.mock.calls[0][0].discount_code).toBe("BACK-ABC234");
+  });
+
+  it("sends no discount_code for a code that is not theirs, used or expired", async () => {
+    await post({ plan: "creator", discountCode: "BACK-ZZZZZZ" });
+    expect(mocks.createSession.mock.calls[0][0]).not.toHaveProperty("discount_code");
   });
 
   it("rejects an unknown plan", async () => {

@@ -13,6 +13,8 @@ import {
   releaseCronWork,
 } from "../lib/claim-cron-work.js";
 import { retryBookingWrite } from "../lib/retry-booking-write.js";
+import { chargeXSpend, refundXSpend } from "@social0/shared/lib/x-spend";
+import { hasXLink } from "@social0/shared/lib/x-link";
 import { classifyXError, createXUserClient } from "../lib/x-client.js";
 
 /**
@@ -148,7 +150,9 @@ export async function runAutoplugCron() {
   // let the user set up is not skipped here between the billing date and the
   // renewal webhook.
   const allowedUserIds = new Set<string>();
+  const tierByUser = new Map<string, string>();
   for (const s of subRows) {
+    tierByUser.set(s.userId, effectiveTier(s, now));
     if (getPlanLimits(effectiveTier(s, now)).allowAutoPlug) {
       allowedUserIds.add(s.userId);
     }
@@ -284,6 +288,20 @@ export async function runAutoplugCron() {
       continue;
     }
 
+    // The reply is an X post (a link makes it 13x dearer): book it on the
+    // owner's hidden X budget. Over budget = hold the plug, retry next run.
+    const spendKind = hasXLink(plug.plugComment) ? "linkPost" : "post";
+    const spend = await chargeXSpend({
+      userId: account.userId,
+      tier: tierByUser.get(account.userId),
+      kind: spendKind,
+    });
+    if (!spend.ok) {
+      console.warn("[cron/autoplug] X budget refused the plug reply", plug.id, spend.reason);
+      await releaseCronWork(claimKey);
+      continue;
+    }
+
     let plugTweetId: string | null;
     try {
       const replyRes = await client.v2.reply(
@@ -294,6 +312,10 @@ export async function runAutoplugCron() {
     } catch (e) {
       logXError("reply", plug.id, plug.platformPostId, e);
       const kind = classifyXError(e);
+      // Only a clean 429 is known not to have posted; anything else may have.
+      if (kind === "rate_limited") {
+        await refundXSpend({ userId: account.userId, kind: spendKind });
+      }
       // X refused with a 429: no reply was created, so retry on a later run
       // and hand the claim back for it. A 5xx/408 can come after X made the
       // reply, and a request with no answer may have posted it too: retrying

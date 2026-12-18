@@ -28,6 +28,7 @@ import {
   listOpenDodoSubscriptions,
   recordTrialClaim,
 } from "../../lib/billing-guards.js";
+import { markWinbackCodeUsedFromPayment } from "../../lib/winback.js";
 import { refundLatestSubscriptionCharge } from "../../lib/billing-refunds.js";
 import { clearPendingCheckout } from "../../lib/pending-checkout.js";
 import {
@@ -1059,6 +1060,9 @@ export async function handleDodoWebhook(request: Request) {
 
   try {
     if (eventType === "payment.succeeded" && data) {
+      // First, and idempotent: a win-back code is spent even when the
+      // subscription re-sync below fails and Dodo retries this delivery.
+      await markWinbackCodeUsedFromPayment(data);
       await handlePaymentSucceeded({ data });
       await recordReferralCommission(data as DodoPaymentData);
     } else if (REFERRAL_REVERSAL_EVENTS.has(eventType) && data) {
