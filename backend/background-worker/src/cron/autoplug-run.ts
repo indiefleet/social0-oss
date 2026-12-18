@@ -1,5 +1,5 @@
 import { db } from "../db/index.js";
-import { autoPlugs, connectedAccounts, posts, userSettings } from "../db/schema.js";
+import { autoPlugs, connectedAccounts, userSettings } from "../db/schema.js";
 import { and, eq, getTableColumns, gt, inArray, lte, sql } from "drizzle-orm";
 import { decryptToken } from "@social0/shared";
 import { logCronSkipped } from "@social0/shared";
@@ -40,6 +40,16 @@ function logXError(stage: string, plugId: string, platformPostId: string, e: unk
   );
 }
 
+// Drizzle prints a column without its table in a single-table select, so every
+// column here is spelled out: a bare `id` was ambiguous and failed the cron.
+export const ACCOUNT_IN_POST_WORKSPACE = sql<boolean>`exists (
+  select 1 from posts p
+  inner join connected_accounts ca on ca.id = auto_plugs.connected_account_id
+  where p.id = auto_plugs.post_id
+    and ca.user_id = p.user_id
+    and ca.workspace_id is not distinct from p.workspace_id
+)`;
+
 export async function runAutoplugCron() {
   const now = new Date();
 
@@ -61,13 +71,7 @@ export async function runAutoplugCron() {
       ...getTableColumns(autoPlugs),
       // A Teams move leaves the post in its old workspace; a plug must not
       // keep replying as an account moved out of it.
-      accountInPostWorkspace: sql<boolean>`exists (
-        select 1 from ${posts}
-        inner join ${connectedAccounts} on ${connectedAccounts.id} = ${autoPlugs.connectedAccountId}
-        where ${posts.id} = ${autoPlugs.postId}
-          and ${connectedAccounts.userId} = ${posts.userId}
-          and ${connectedAccounts.workspaceId} is not distinct from ${posts.workspaceId}
-      )`,
+      accountInPostWorkspace: ACCOUNT_IN_POST_WORKSPACE,
     })
     .from(autoPlugs)
     .where(and(eq(autoPlugs.status, "watching"), gt(autoPlugs.expiresAt, now)))
