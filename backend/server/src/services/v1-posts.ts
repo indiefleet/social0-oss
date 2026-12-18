@@ -1,5 +1,6 @@
 import { and, desc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 import { coerceDate } from "@/lib/coerce-date.js";
+import { xLinkCapError } from "@/lib/x-link-cap.js";
 import type { FastifyInstance } from "fastify";
 import { db } from "../db/index.js";
 import { listTotal } from "../lib/list-total.js";
@@ -1063,7 +1064,12 @@ export async function v1SchedulePost(
   if (scheduleErr) return { ok: false, error: scheduleErr };
 
   const [existing] = await db
-    .select({ id: posts.id, status: posts.status })
+    .select({
+      id: posts.id,
+      status: posts.status,
+      content: posts.finalContent,
+      metadata: posts.metadata,
+    })
     .from(posts)
     .where(postInScope(postId, scope))
     .limit(1);
@@ -1072,6 +1078,15 @@ export async function v1SchedulePost(
   if (existing.status !== "draft" && existing.status !== "scheduled") {
     return { ok: false, error: "Only draft or scheduled posts can be scheduled" };
   }
+  const linkCap = await xLinkCapError({
+    userId,
+    content: existing.content,
+    metadata: existing.metadata,
+    accountIds: null,
+    postId,
+    at: coerceDate(scheduledAt),
+  });
+  if (linkCap) return { ok: false, error: linkCap };
 
   const scheduleQuota =
     existing.status === "draft" ? await reserveFreeQuota(userId) : null;
@@ -1149,7 +1164,12 @@ export async function v1PublishPost(
   if (!isValidUUID(postId)) return { ok: false, error: "Invalid post ID" };
 
   const [existing] = await db
-    .select({ id: posts.id, status: posts.status })
+    .select({
+      id: posts.id,
+      status: posts.status,
+      content: posts.finalContent,
+      metadata: posts.metadata,
+    })
     .from(posts)
     .where(postInScope(postId, scope))
     .limit(1);
@@ -1160,6 +1180,14 @@ export async function v1PublishPost(
   if (existing.status === "publishing") {
     return { ok: false, error: POST_ALREADY_PUBLISHING };
   }
+  const linkCap = await xLinkCapError({
+    userId,
+    content: existing.content,
+    metadata: existing.metadata,
+    accountIds: connectedAccountIds?.length ? connectedAccountIds : null,
+    postId,
+  });
+  if (linkCap) return { ok: false, error: linkCap };
 
   const publishQuota =
     existing.status === "draft" ? await reserveFreeQuota(userId) : null;

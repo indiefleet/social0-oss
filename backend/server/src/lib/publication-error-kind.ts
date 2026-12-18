@@ -22,7 +22,7 @@ export type PublicationErrorKind =
   | "interrupted";
 
 const PLAN_RE =
-  /payment required|free posts?\b|upgrade (?:to|your plan)|plan limit|subscription (?:is )?(?:inactive|expired|required)|requires? (?:a )?(?:paid|creator|agency|pro|growth|starter|max) plan|pro subscription is inactive/i;
+  /payment required|link post limit|free posts?\b|upgrade (?:to|your plan)|plan limit|subscription (?:is )?(?:inactive|expired|required)|requires? (?:a )?(?:paid|creator|agency|pro|growth|starter|max) plan|pro subscription is inactive/i;
 
 /** Unambiguous account problems: these win over anything content-like. */
 const RECONNECT_RE =

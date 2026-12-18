@@ -190,6 +190,15 @@ export async function updateScheduledPostAutoFeatures(
   return rpc("posts.updateScheduledPostAutoFeatures", postId, opts);
 }
 
+/** `null` until the user is near the X link-post limit; nothing is shown then. */
+export async function getXLinkUsage(): Promise<{
+  used: number;
+  limit: number;
+  isAgency: boolean;
+} | null> {
+  return rpc("posts.getXLinkUsage");
+}
+
 export async function getDraft(postId: string): Promise<GetDraftResult> {
   return rpc("posts.getDraft", postId);
 }

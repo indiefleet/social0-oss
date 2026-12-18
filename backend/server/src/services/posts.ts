@@ -1,6 +1,7 @@
 
 import { db } from "@/db";
 import { coerceDate } from "@/lib/coerce-date.js";
+import { getXLinkUsage as getXLinkUsageFor, xLinkCapError } from "@/lib/x-link-cap.js";
 import {
   posts,
   postPublications,
@@ -343,6 +344,17 @@ export async function createPost(
     return { success: false, error: "Invalid queue slot" };
   }
 
+  if (mode !== "draft") {
+    const linkCap = await xLinkCapError({
+      userId,
+      content: trimmed,
+      metadata,
+      accountIds: validSelectedIds,
+      at: mode === "scheduled" ? normalizedScheduledAt : null,
+    });
+    if (linkCap) return { success: false, error: linkCap };
+  }
+
   // Charge one free post per "Publish now" / "Schedule" submission (drafts are free).
   let reservation: FreePostReservation | null = null;
   if (mode !== "draft") {
@@ -461,6 +473,20 @@ export async function createPost(
       ),
     };
   }
+}
+
+/**
+ * This month's X link-post usage for the composer notice. `null` until the
+ * user reaches X_LINK_NOTICE_FROM: below that nothing about the cap is sent.
+ */
+export async function getXLinkUsage(): Promise<{
+  used: number;
+  limit: number;
+  isAgency: boolean;
+} | null> {
+  const ws = await requireWorkspaceSession("create_posts");
+  if (!ws.ok) return null;
+  return getXLinkUsageFor(ws.ctx.resourceUserId);
 }
 
 export type DeletePostResult =
@@ -722,6 +748,14 @@ export async function postAgainForScope(
   }
 
   const mediaIds = post.mediaIds ?? [];
+
+  const linkCap = await xLinkCapError({
+    userId,
+    content: post.finalContent,
+    metadata: post.metadata,
+    accountIds: validAccountIds,
+  });
+  if (linkCap) return { success: false, error: linkCap };
 
   // "Post again" publishes a brand-new post - costs one free post.
   const quota = await reserveFreePostQuota(userId, postId);
@@ -1025,6 +1059,18 @@ async function updatePostInScope(
       return { success: false, error: "Invalid queue slot" };
     }
 
+    if (publishNow || normalizedScheduledAt) {
+      const linkCap = await xLinkCapError({
+        userId,
+        content: trimmed,
+        metadata: effectiveMetadata,
+        accountIds: validIds,
+        postId,
+        at: normalizedScheduledAt,
+      });
+      if (linkCap) return { success: false, error: linkCap };
+    }
+
     // Scheduling or publishing a draft is a submission - costs one free post.
     // A scheduled post was charged when it was scheduled, so rescheduling it
     // or publishing it now is free.
@@ -1210,6 +1256,23 @@ export async function reschedulePost(
   try {
     if (slotId && (!isValidUUID(slotId) || !(await userOwnsQueueSlot(userId, slotId)))) {
       return { success: false, error: "Invalid queue slot" };
+    }
+
+    const [current] = await db
+      .select({ content: posts.finalContent, metadata: posts.metadata })
+      .from(posts)
+      .where(and(eq(posts.id, postId), postScopeCondition(ws.ctx)))
+      .limit(1);
+    if (current) {
+      const linkCap = await xLinkCapError({
+        userId,
+        content: current.content,
+        metadata: current.metadata,
+        accountIds: null,
+        postId,
+        at: nextAt,
+      });
+      if (linkCap) return { success: false, error: linkCap };
     }
 
     // One transaction: if the slot write fails the time change rolls back, so

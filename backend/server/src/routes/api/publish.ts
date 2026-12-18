@@ -30,6 +30,7 @@ import {
   reserveFreePostQuota,
   validateScheduledAtWindow,
 } from "../../services/posts.js";
+import { xLinkCapError } from "../../lib/x-link-cap.js";
 import { PostClaimLostError } from "../../services/publish-enqueue.js";
 
 const publishSchema = z
@@ -126,7 +127,12 @@ export async function registerPublishRoutes(app: FastifyInstance) {
     const { postId } = body.data;
 
     const [owned] = await db
-      .select({ id: posts.id, status: posts.status })
+      .select({
+        id: posts.id,
+        status: posts.status,
+        content: posts.finalContent,
+        metadata: posts.metadata,
+      })
       .from(posts)
       .where(and(eq(posts.id, postId), postScopeCondition(ws.ctx)))
       .limit(1);
@@ -139,6 +145,18 @@ export async function registerPublishRoutes(app: FastifyInstance) {
     const schedule = await resolveScheduleRequest(userId, body.data);
     if (!schedule.ok) {
       return reply.status(400).send({ error: schedule.error });
+    }
+
+    const linkCap = await xLinkCapError({
+      userId,
+      content: owned.content,
+      metadata: owned.metadata,
+      accountIds: null,
+      postId,
+      at: schedule.at ?? null,
+    });
+    if (linkCap) {
+      return reply.status(403).send({ error: linkCap, code: "X_LINK_LIMIT" });
     }
 
     if (schedule.at) {

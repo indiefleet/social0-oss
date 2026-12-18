@@ -37,6 +37,13 @@ import {
   type CreateTwitterTweetPayload,
 } from "../lib/twitter-tweet-fetch.js";
 import { takeXWrite } from "../lib/spend-caps.js";
+import {
+  countXLinkPosts,
+  hasXLink,
+  xLinkCapMessage,
+  xLinkLimitFor,
+} from "../lib/x-link-cap.js";
+import { getSubscriptionForUser } from "../lib/subscription.js";
 import { publishLog } from "../lib/publish-log.js";
 import { ACCOUNT_OVER_PLAN_LIMIT_ERROR } from "../lib/post-account-refs.js";
 import {
@@ -1114,6 +1121,24 @@ export async function executePublish(
 
         return parts.length > 0 ? { parts } : null;
       })();
+
+      // Backstop for posts queued before the cap, and for racing submits:
+      // fail (never strip the link) once this month's published link posts hit
+      // the plan's limit. Same failure path as any other error.
+      if (
+        [resolvedContent, ...(twitterThreadMeta?.parts.map((p) => p.text) ?? [])].some(
+          hasXLink,
+        )
+      ) {
+        const { tier } = await getSubscriptionForUser(post.userId);
+        const published = await countXLinkPosts(post.userId, new Date(), {
+          publishedOnly: true,
+        });
+        if (published >= xLinkLimitFor(tier)) {
+          await failPublication(pub, xLinkCapMessage(tier));
+          return;
+        }
+      }
 
       if (twitterThreadMeta) {
         const parts = twitterThreadMeta.parts;

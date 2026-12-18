@@ -110,6 +110,7 @@ const RPC_HANDLERS: Record<string, RpcHandler> = Object.assign(
     "posts.updatePost": posts.updatePost,
     "posts.updateScheduledPostAutoFeatures":
       posts.updateScheduledPostAutoFeatures,
+    "posts.getXLinkUsage": posts.getXLinkUsage,
     "posts.getDraft": posts.getDraft,
     "posts.getScheduledPost": posts.getScheduledPost,
     "posts.getPostToEdit": posts.getPostToEdit,

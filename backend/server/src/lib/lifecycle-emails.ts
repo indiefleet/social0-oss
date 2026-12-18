@@ -54,7 +54,7 @@ export function dueLifecycleEmail(
 
 const SETTINGS_URL = "https://social0.app/dashboard/settings";
 
-function wrap(paragraphs: string[], unsubscribe = true): string {
+export function wrap(paragraphs: string[], unsubscribe = true): string {
   const body = paragraphs
     .map((p) => `<p style="margin:0 0 14px">${p}</p>`)
     .join("");
@@ -395,7 +395,7 @@ export function buildPackEmail(
 }
 
 /** Take the (user, email) slot. False when another run already has it. */
-async function claim(userId: string, key: string, now: Date): Promise<boolean> {
+export async function claim(userId: string, key: string, now: Date): Promise<boolean> {
   const at = now.toISOString();
   const rows = await db
     .insert(userSettings)

@@ -101,6 +101,7 @@ import {
 } from "./payload";
 import { Popover } from "./Popover";
 import { PreviewRail } from "./PreviewRail";
+import { XLinkNotice } from "./XLinkNotice";
 import { THREAD_MAX_MEDIA_PER_POST, validateComposer } from "./rules";
 import { SchedulePanel } from "./SchedulePanel";
 import { SettingsPills } from "./SettingsPills";
@@ -1635,6 +1636,11 @@ export function Composer(props: ComposerProps) {
           setTiktokMaxDuration((m) => (m[id] === seconds ? m : { ...m, [id]: seconds }))
         }
         videoDurationSec={videoDuration}
+      />
+
+      <XLinkNotice
+        enabled={signedIn && selected.some((a) => a.platform === "twitter_x")}
+        billingHref={dash("billing")}
       />
 
       {warnings.length > 0 ? (
