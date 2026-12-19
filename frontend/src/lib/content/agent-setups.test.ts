@@ -21,5 +21,10 @@ describe("agent setup pages", () => {
     expect(code("codex")).toContain(`codex mcp add social0 --url ${HOSTED_MCP}`);
     expect(code("cursor")).toContain(HOSTED_MCP);
     expect(code("chatgpt")).toContain(HOSTED_MCP);
+    expect(code("gemini")).toContain(`gemini mcp add --transport http social0 ${HOSTED_MCP}`);
+    expect(code("hermes")).toContain(`hermes mcp add social0 --url ${HOSTED_MCP} --auth oauth`);
+    expect(code("openclaw")).toContain(`"transport":"streamable-http"`);
+    expect(code("grok")).toContain(`"server_url": "${HOSTED_MCP}"`);
+    expect(code("claude")).toContain(HOSTED_MCP);
   });
 });

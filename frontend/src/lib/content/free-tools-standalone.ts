@@ -687,7 +687,262 @@ No card. No trial clock.
 
 Write once, check each network's limit, press post.`;
 
-export const STANDALONE_TOOLS: StandaloneTool[] = [LINKEDIN_FORMATTER, THREAD_MAKER, MEME_VIDEO, MEME_IMAGE, VIDEO_RESIZER, LINK_PREVIEW, INSTAGRAM_GRID, INSTAGRAM_CAROUSEL, SOCIAL_MEDIA_POSTER, YOUTUBE_UPLOADER, INSTAGRAM_POST_SCHEDULER, TWEET_SCHEDULER, REEL_SCHEDULER, INSTAGRAM_FONTS, INSTAGRAM_USERNAMES, INSTAGRAM_LINE_BREAKS, BEST_TIME];
+
+export const X_FONTS: StandaloneTool = {
+  slug: "x-font-generator",
+  name: "X (Twitter) Font Generator",
+  metaTitle: "X (Twitter) Font Generator: Bold, Italic and Fancy Text (Free) | Social0",
+  metaDescription:
+    "Turn text into 20+ fancy fonts for X (Twitter) posts, bio and display name, with a counter that weighs styled letters the way X does. Copy and paste. Free.",
+  intro:
+    "X has no font picker, so bold and fancy text on X is Unicode letters that look like another typeface. Type your text, see it in 20+ styles, and copy one into a post, your bio or your display name. The counter uses X's own weighting, so you see what a styled post really costs against the 280-character limit.",
+  howTo: [
+    "Type or paste your text. Every style updates as you type.",
+    "Press Copy next to the style you like.",
+    "Paste it into a post, your bio or your display name. Check the counter before you post.",
+  ],
+  notes: [
+    "Only A to Z, a to z and digits change. Accents, other alphabets and emoji stay as typed.",
+    "X counts most of these styled letters as 2 characters each, so a fully styled post fits about half as many letters as plain text. Style a few words, not the whole post.",
+    "Screen readers may read styled letters one by one, and X search will not match them as normal words. Keep the keyword people search for in plain text.",
+    "Your @handle only allows letters, numbers and underscores. The display name and bio accept styled text.",
+  ],
+  faq: [
+    {
+      question: "How do I use bold text on X?",
+      answer:
+        "X has no bold button for regular posts. Type your text here, copy the Bold style and paste it into your post. It is made of Unicode characters that look bold, so it shows the same on every device that has them.",
+    },
+    {
+      question: "Why does styled text use more of my 280 characters?",
+      answer:
+        "X counts characters outside basic Latin as 2. Styled letters come from the Mathematical Alphanumeric Symbols block, so each one counts double. The counter on this page uses that rule.",
+    },
+    {
+      question: "Can I use these in my X bio or display name?",
+      answer:
+        "Yes. Both accept them. Your @handle does not: it only allows letters, numbers and underscores.",
+    },
+    {
+      question: "Can I schedule a post that uses them?",
+      answer:
+        "Yes. Press Schedule this post and Social0 opens your text as a draft with the styling intact. The free plan covers 3 accounts and includes the API, MCP and CLI.",
+    },
+  ],
+};
+
+export const LINKEDIN_FONTS: StandaloneTool = {
+  slug: "linkedin-font-generator",
+  name: "LinkedIn Font Generator",
+  metaTitle: "LinkedIn Font Generator: Bold, Italic and Fancy Text (Free) | Social0",
+  metaDescription:
+    "Turn text into 20+ fancy fonts for your LinkedIn headline, posts and comments, with counters for the 220-character headline and 3,000-character post. Free.",
+  intro:
+    "LinkedIn has no font picker, so bold and fancy text is Unicode letters that look like another typeface. Type your text, see it in 20+ styles, and copy one into your headline, a post or a comment. Counters show the 220-character headline and 3,000-character post limits as you type.",
+  howTo: [
+    "Type or paste your text. Every style updates as you type.",
+    "Press Copy next to the style you like.",
+    "Paste it into your headline, post or comment on LinkedIn.",
+  ],
+  notes: [
+    "Only A to Z, a to z and digits change. Accents, other alphabets and emoji stay as typed.",
+    "Screen readers may read styled letters one by one, and LinkedIn search will not treat them as normal words. Keep your main keyword in plain text, especially in the headline.",
+    "Use bold for one hook line or a name, not a whole post: long styled passages are tiring to read.",
+    "Need bold inside a longer post? The LinkedIn text formatter lets you style just the words you select.",
+  ],
+  faq: [
+    {
+      question: "How do I make text bold on LinkedIn?",
+      answer:
+        "LinkedIn has no bold button in posts. Type your text here, copy the Bold style and paste it into your post or headline. It is made of Unicode characters that look bold.",
+    },
+    {
+      question: "Can I use fancy fonts in my LinkedIn headline?",
+      answer:
+        "Yes. The headline accepts them, up to 220 characters. Because search treats styled letters as symbols, keep the job title or keyword you want to be found for in plain text.",
+    },
+    {
+      question: "Do fancy fonts hurt accessibility?",
+      answer:
+        "They can. Screen readers may read each styled letter by name. Use them sparingly, for a short hook or a name.",
+    },
+    {
+      question: "Can I schedule a LinkedIn post with them?",
+      answer:
+        "Yes. Press Schedule this post and Social0 opens your text as a draft with the styling intact. The free plan covers 3 accounts.",
+    },
+  ],
+};
+
+export const YOUTUBE_TITLE_CHECKER: StandaloneTool = {
+  slug: "youtube-title-checker",
+  name: "YouTube Title Checker",
+  metaTitle: "YouTube Title Checker: Length, Preview and Cut-Off (Free) | Social0",
+  metaDescription:
+    "Check a YouTube title for the 100-character limit and where search results may cut it off, see a preview, and spot all-caps words. Free, runs in your browser.",
+  intro:
+    "Paste a YouTube title and see its length against the 100-character limit, a preview of how it may be cut off in search and on phones, and a short checklist: all-caps words, a number, and how much of the title is shouting. Nothing is uploaded.",
+  howTo: [
+    "Type or paste your title.",
+    "Read the counter and the cut-off preview. Move the part that matters to the front.",
+    "Fix anything on the checklist, then upload or schedule the video.",
+  ],
+  notes: [
+    "YouTube allows up to 100 characters in a title.",
+    "Where a title is cut off depends on the device, the surface and the width of the letters. Around 60 characters is a common safe length for search results, so treat the preview as a guide, not a promise.",
+    "The checklist is a set of common rules of thumb, not a ranking score. Nobody outside YouTube knows how titles are weighed.",
+    "Put the words people search for near the start, and keep the promise of the video honest.",
+  ],
+  faq: [
+    {
+      question: "How long can a YouTube title be?",
+      answer: "100 characters. Anything longer is rejected when you save.",
+    },
+    {
+      question: "How many characters show in YouTube search?",
+      answer:
+        "It varies by device and layout. Titles over about 60 characters are often shortened with an ellipsis, so put the important words first.",
+    },
+    {
+      question: "Does an all-caps title rank worse?",
+      answer:
+        "There is no public evidence of a ranking penalty. Several all-caps words can read as shouting and hurt clicks, so use capitals for one word at most.",
+    },
+    {
+      question: "Can I schedule the video to YouTube from here?",
+      answer:
+        "Social0 uploads and schedules YouTube videos and Shorts alongside TikTok, Instagram and the other networks. The free plan covers 3 accounts.",
+    },
+  ],
+};
+
+const handleFaq = (name: string): FreeToolFaq => ({
+  question: `Can I schedule posts to ${name} from here?`,
+  answer: `Social0 schedules posts to ${name} and 8 other networks. The free plan covers 3 accounts and includes the API, MCP and CLI.`,
+});
+
+export const INSTAGRAM_HANDLE_CHECKER: StandaloneTool = {
+  slug: "instagram-handle-checker",
+  name: "Instagram Handle Checker",
+  metaTitle: "Instagram Handle Checker: Is Your Username Valid? (Free) | Social0",
+  metaDescription:
+    "Check an Instagram username against the format rules: allowed characters, the 30-character limit and period placement. Free, runs in your browser.",
+  intro:
+    "Type an Instagram username and see at once whether it breaks the format rules: characters Instagram does not allow, more than 30 characters, or periods in odd places. This checks the format only. It cannot tell you whether the name is taken, so one click opens the profile page on Instagram for that.",
+  howTo: [
+    "Type or paste the handle you want. A leading @ is ignored.",
+    "Fix anything in red. Notes in amber are rules reported by other sources that Instagram does not publish.",
+    "Press Open on Instagram to see whether the name is already in use.",
+  ],
+  notes: [
+    "Nothing is sent anywhere: the check runs in your browser and does not look the name up.",
+    "As of 2026-12-19 we could not find an Instagram page that lists the full username rules. The 30-character limit and the letters, numbers, periods and underscores set are the rules most widely reported, and the signup field has the final say.",
+    "Open on Instagram is a plain link to instagram.com/yourname. If Instagram says the page is not available, the name may be free, but it can also be reserved or banned.",
+    "Claim the same name on TikTok, X and YouTube so your handles match.",
+  ],
+  faq: [
+    {
+      question: "What characters can an Instagram username have?",
+      answer:
+        "Letters, numbers, periods and underscores, up to 30 characters in total. Spaces, hyphens, emoji and other symbols are rejected. This is the rule set most widely reported; Instagram's signup field is the final check.",
+    },
+    {
+      question: "Does this tell me if a username is taken?",
+      answer:
+        "No. It only checks the format. Use the Open on Instagram link to see whether a profile already exists at that name.",
+    },
+    {
+      question: "Can an Instagram username start or end with a period?",
+      answer:
+        "Most guides say no, and that two periods in a row are not allowed either. Instagram does not publish the rule, so the checker shows it as a note, not an error.",
+    },
+    handleFaq("Instagram"),
+  ],
+};
+
+export const TIKTOK_HANDLE_CHECKER: StandaloneTool = {
+  slug: "tiktok-username-checker",
+  name: "TikTok Username Checker",
+  metaTitle: "TikTok Username Checker: Format and Length Rules (Free) | Social0",
+  metaDescription:
+    "Check a TikTok username against the format rules: allowed characters, the 24-character limit and period placement. Free, runs in your browser.",
+  intro:
+    "Type a TikTok username and see whether it breaks the format rules: characters TikTok does not allow, more than 24 characters, or a period in the wrong place. This checks the format only. It cannot tell you whether the name is taken, so one click opens the profile page on TikTok for that.",
+  howTo: [
+    "Type or paste the username you want. A leading @ is ignored.",
+    "Fix anything in red. Notes in amber are rules reported by other sources that TikTok does not publish.",
+    "Press Open on TikTok to see whether the name is already in use.",
+  ],
+  notes: [
+    "Nothing is sent anywhere: the check runs in your browser and does not look the name up.",
+    "As of 2026-12-19 we could not reach a TikTok page that lists the full username rules. The 24-character limit and the letters, numbers, periods and underscores set are the rules most widely reported, and the signup field has the final say.",
+    "Open on TikTok is a plain link to tiktok.com/@yourname. A not-found page may mean the name is free, but it can also be banned or reserved.",
+    "Claim the same name on Instagram, X and YouTube so your handles match.",
+  ],
+  faq: [
+    {
+      question: "What characters can a TikTok username have?",
+      answer:
+        "Letters, numbers, periods and underscores, up to 24 characters. Spaces, hyphens, emoji and other symbols are rejected. This is the rule set most widely reported; TikTok's signup field is the final check.",
+    },
+    {
+      question: "Does this tell me if a TikTok username is taken?",
+      answer:
+        "No. It only checks the format. Use the Open on TikTok link to see whether a profile already exists at that name.",
+    },
+    {
+      question: "Can a TikTok username end with a period?",
+      answer:
+        "Guides widely say no. TikTok does not publish the rule we could reach, so the checker shows it as a note, not an error.",
+    },
+    handleFaq("TikTok"),
+  ],
+};
+
+export const YOUTUBE_TAG_GENERATOR: StandaloneTool = {
+  slug: "youtube-tag-generator",
+  name: "YouTube Tag Generator",
+  metaTitle: "YouTube Tag Generator: Tags From Your Title (Free) | Social0",
+  metaDescription:
+    "Turn a video title into a list of YouTube tags that fits the 500-character limit, with a live counter and one-click copy. Free, runs in your browser.",
+  intro:
+    "Type your video title or topic and get a list of tags built from its words and phrases, trimmed to fit YouTube's 500-character tag limit. Edit the list, watch the counter, then copy it into YouTube Studio. It runs in your browser and nothing is uploaded.",
+  howTo: [
+    "Type your video title or topic.",
+    "Remove tags that do not fit and add your own, separated by commas.",
+    "Copy the list and paste it into the Tags box under Show more in YouTube Studio.",
+  ],
+  notes: [
+    "The limit comes from the YouTube Data API reference: all tags together may be 500 characters, a tag with a space counts 2 extra, and tags over 100 characters, duplicates and single-character tags are silently dropped. The counter follows that rule and counts one character between tags.",
+    "YouTube Help says tags play a minimal role in discovery. Title, thumbnail and description matter more, so spend your time there first.",
+    "The tags are built from your own words, not from search data. This tool has no keyword volumes and does not claim any.",
+    "Use tags that describe the video honestly, including common misspellings of a name in the video.",
+  ],
+  faq: [
+    {
+      question: "How many tags can a YouTube video have?",
+      answer:
+        "There is no fixed tag count. All tags together can use up to 500 characters, according to the YouTube Data API reference.",
+    },
+    {
+      question: "Do YouTube tags help videos rank?",
+      answer:
+        "YouTube Help says tags play a minimal role in discovery and that the title, thumbnail and description matter more.",
+    },
+    {
+      question: "Do I need a comma or a hashtag?",
+      answer:
+        "In YouTube Studio you separate tags with commas. Hashtags in the description are a different feature from tags.",
+    },
+    {
+      question: "Can I schedule the video to YouTube from here?",
+      answer:
+        "Social0 uploads and schedules YouTube videos and Shorts alongside TikTok, Instagram and the other networks. The free plan covers 3 accounts.",
+    },
+  ],
+};
+
+export const STANDALONE_TOOLS: StandaloneTool[] = [LINKEDIN_FORMATTER, THREAD_MAKER, MEME_VIDEO, MEME_IMAGE, VIDEO_RESIZER, LINK_PREVIEW, INSTAGRAM_GRID, INSTAGRAM_CAROUSEL, SOCIAL_MEDIA_POSTER, YOUTUBE_UPLOADER, INSTAGRAM_POST_SCHEDULER, TWEET_SCHEDULER, REEL_SCHEDULER, INSTAGRAM_FONTS, INSTAGRAM_USERNAMES, INSTAGRAM_LINE_BREAKS, BEST_TIME, X_FONTS, LINKEDIN_FONTS, YOUTUBE_TITLE_CHECKER, YOUTUBE_TAG_GENERATOR, INSTAGRAM_HANDLE_CHECKER, TIKTOK_HANDLE_CHECKER];
 
 export const FORMATTER_SAMPLE = `𝗠𝗼𝘀𝘁 𝗳𝗼𝘂𝗻𝗱𝗲𝗿𝘀 𝗽𝗼𝘀𝘁 𝘁𝗼𝗼 𝗹𝗶𝘁𝘁𝗹𝗲.
 

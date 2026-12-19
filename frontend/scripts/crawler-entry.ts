@@ -8,8 +8,9 @@ import { BLOG_POSTS } from "../src/lib/content/blog";
 import type { BlogBlock, BlogPost } from "../src/lib/content/blog-types";
 import { FEATURES, type FeaturePage } from "../src/lib/content/features";
 import { TOOLS, type ToolPage } from "../src/lib/content/tools";
+import { ROUNDUPS, ROUNDUP_CHECKED, ROUNDUP_PATH, type Roundup } from "../src/lib/content/roundups";
 import { AGENT_SETUPS, FREE_PLAN_FACTS, PAID_PLAN_LINE, type AgentSetup } from "../src/lib/content/agent-setups";
-import { PREVIEW_PLATFORMS, postPreviewPath, type PreviewPlatform } from "../src/lib/content/free-tools";
+import { PREVIEW_PLATFORMS, SOURCES_CHECKED, postPreviewPath, type PreviewPlatform } from "../src/lib/content/free-tools";
 import { STANDALONE_TOOLS, freeToolPath, type StandaloneTool } from "../src/lib/content/free-tools-standalone";
 import { IMAGE_RESIZER_PATH, RESIZER_PLATFORMS, resizerPath, type ResizerPlatform } from "../src/lib/content/image-resizer";
 import { ALTERNATIVES } from "../src/lib/content/alternatives";
@@ -181,6 +182,32 @@ function agentSetupPage(a: AgentSetup): CrawlerPage {
   return { html, faqs: a.faq };
 }
 
+function roundupPage(r: Roundup): CrawlerPage {
+  const entries = r.entries
+    .map(
+      (e) =>
+        `<h2>${esc(e.name)}${e.ours ? " (ours, #1 pick)" : ""}</h2><p>${inline(e.summary)}</p><ul>${e.facts
+          .map((f) => `<li>${inline(f.text)} <a href="${esc(f.source)}">source</a></li>`)
+          .join("")}</ul>${
+          e.ours
+            ? `<p><strong>Best when:</strong> ${esc(e.fitsWhen)}</p><p><a href="${SITE}/auth">Try Social0 free</a></p>`
+            : `<p><strong>Only if</strong> ${esc(e.fitsWhen)}</p><p><a href="${esc(e.site)}" rel="nofollow">${esc(e.name)} website</a></p>`
+        }`,
+    )
+    .join("");
+  const related = r.related.map((x) => `<a href="${esc(absolute(x.href))}">${esc(x.label)}</a>`).join(" · ");
+  const html = article(
+    `<h1>${esc(r.h1)}</h1><p>${inline(r.intro)}</p><p><strong>Our pick:</strong> ${esc(r.verdict)} <a href="${SITE}/auth">Try Social0 free</a></p><p>Facts checked ${ROUNDUP_CHECKED}. Social0 is our product, so it is listed first; the rest are alphabetical.</p>` +
+      `<h2>What we looked at</h2><ul>${r.lens.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` +
+      entries +
+      `<h2>Why Social0 is the better choice here</h2><ul>${r.whyUs.map((w) => `<li>${inline(w)}</li>`).join("")}</ul><p><a href="${SITE}/auth">Try Social0 free</a></p>` +
+      `<h2>How to choose</h2><ul>${r.howToChoose.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` +
+      faqHtml(r.faq) +
+      `<p>${related} · <a href="${SITE}/pricing">Pricing</a></p>`,
+  );
+  return { html, faqs: r.faq };
+}
+
 function previewToolPage(p: PreviewPlatform): CrawlerPage {
   const others = PREVIEW_PLATFORMS.filter((x) => x.slug !== p.slug)
     .map((x) => `<a href="${SITE}${postPreviewPath(x.slug)}">${esc(x.name)} character counter</a>`)
@@ -189,6 +216,7 @@ function previewToolPage(p: PreviewPlatform): CrawlerPage {
     `<h1>${esc(p.name)} Post Preview &amp; Character Counter</h1><p>${esc(p.intro)}</p>` +
       `<h2>How to use it</h2><ol><li>Paste or write your post.</li><li>Pick a network to see its preview and where it gets cut.</li><li>Fix anything in red, then schedule it with Social0.</li></ol>` +
       `<h2>${esc(p.name)} limits</h2><ul>${p.limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` +
+      (p.sources?.length ? `<p>Sources (checked ${SOURCES_CHECKED}): ${p.sources.map((x) => `<a href="${x.href}">${esc(x.label)}</a>`).join(" · ")}</p>` : "") +
       `<h2>Tips for ${esc(p.name)} posts</h2><ul>${p.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
       faqHtml(p.faq) +
       `<p>${others}</p><p><a href="${SITE}/free-tools">All free tools</a> · <a href="${SITE}/pricing">Social0 pricing</a></p>`,
@@ -335,6 +363,7 @@ export function buildCrawlerPages(): Record<string, CrawlerPage> {
   for (const f of FEATURES) pages[`/features/${f.slug}`] = featurePage(f);
   for (const t of TOOLS) pages[`/tools/${t.slug}`] = toolPage(t);
   for (const a of AGENT_SETUPS) pages[`/${a.slug}`] = agentSetupPage(a);
+  for (const r of ROUNDUPS) pages[ROUNDUP_PATH(r.slug)] = roundupPage(r);
   for (const p of PREVIEW_PLATFORMS) pages[postPreviewPath(p.slug)] = previewToolPage(p);
   for (const t of STANDALONE_TOOLS) pages[freeToolPath(t.slug)] = standaloneToolPage(t);
   pages[IMAGE_RESIZER_PATH] = resizerHubPage();

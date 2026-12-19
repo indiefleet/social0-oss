@@ -1,4 +1,5 @@
 import { AGENT_SETUPS } from "@/lib/content/agent-setups";
+import { ROUNDUPS } from "@/lib/content/roundups";
 import { lazy, Suspense, type ReactNode } from "react";
 import {
   createBrowserRouter,
@@ -211,9 +212,16 @@ const HomeMarketingPage = lazy(() =>
 );
 const McpPage = lazy(() => import("@/features/marketing/pages/McpPage"));
 const AgentSetupPage = lazy(() => import("@/features/marketing/pages/AgentSetupPage"));
+const RoundupPage = lazy(() => import("@/features/marketing/pages/RoundupPage"));
 const FreeToolsIndexPage = lazy(() => import("@/features/marketing/pages/FreeToolsIndexPage"));
 const PostPreviewToolPage = lazy(() => import("@/features/marketing/pages/PostPreviewToolPage"));
 const LinkedInFormatterPage = lazy(() => import("@/features/marketing/pages/LinkedInFormatterPage"));
+const XFontPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.XFontPage })));
+const LinkedInFontPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.LinkedInFontPage })));
+const YouTubeTitleCheckerPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.YouTubeTitleCheckerPage })));
+const YouTubeTagGeneratorPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.YouTubeTagGeneratorPage })));
+const InstagramHandleCheckerPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.InstagramHandleCheckerPage })));
+const TikTokUsernameCheckerPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.TikTokUsernameCheckerPage })));
 const InstagramFontPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.InstagramFontPage })));
 const InstagramUsernamePage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.InstagramUsernamePage })));
 const InstagramLineBreakPage = lazy(() => import("@/features/marketing/pages/TextToolPages").then((m) => ({ default: m.InstagramLineBreakPage })));
@@ -534,6 +542,17 @@ function AppRoutes() {
             }
           />
         ))}
+        {ROUNDUPS.map((r) => (
+          <Route
+            key={r.slug}
+            path={`best/${r.slug}`}
+            element={
+              <Lazy>
+                <RoundupPage slug={r.slug} />
+              </Lazy>
+            }
+          />
+        ))}
         <Route
           path="free-tools"
           element={
@@ -659,6 +678,54 @@ function AppRoutes() {
           element={
             <Lazy>
               <LinkedInFormatterPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/x-font-generator"
+          element={
+            <Lazy>
+              <XFontPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/linkedin-font-generator"
+          element={
+            <Lazy>
+              <LinkedInFontPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/youtube-title-checker"
+          element={
+            <Lazy>
+              <YouTubeTitleCheckerPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/youtube-tag-generator"
+          element={
+            <Lazy>
+              <YouTubeTagGeneratorPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/instagram-handle-checker"
+          element={
+            <Lazy>
+              <InstagramHandleCheckerPage />
+            </Lazy>
+          }
+        />
+        <Route
+          path="free-tools/tiktok-username-checker"
+          element={
+            <Lazy>
+              <TikTokUsernameCheckerPage />
             </Lazy>
           }
         />

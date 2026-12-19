@@ -229,6 +229,7 @@ const alternativeMeta = [
 ];
 const toolMeta = extractMetaEntries("tools.ts");
 const agentSetupMeta = extractMetaEntries("agent-setups.ts");
+const roundupMeta = extractMetaEntries("roundups.ts");
 const freeToolMeta = extractMetaEntries("free-tools.ts");
 const standaloneToolMeta = extractMetaEntries("free-tools-standalone.ts");
 const resizerMeta = extractMetaEntries("image-resizer.ts");
@@ -323,6 +324,9 @@ const STATIC_ROUTE_META = {
   },
   ...Object.fromEntries(
     agentSetupMeta.map((t) => [`/${t.slug}`, { title: t.title, description: t.description }]),
+  ),
+  ...Object.fromEntries(
+    roundupMeta.map((t) => [`/best/${t.slug}`, { title: t.title, description: t.description }]),
   ),
   "/features": {
     title: "Social0 — Platform features",
@@ -668,6 +672,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - Pricing (markdown): ${base}/pricing.md
 - MCP server for AI assistants: ${base}/mcp
 ${agentSetupMeta.map((t) => `- ${t.title.replace(/ \| Social0$/, "")}: ${base}/${t.slug}`).join("\n")}
+${roundupMeta.map((t) => `- ${t.title.replace(/ \| Social0$/, "")}: ${base}/best/${t.slug}`).join("\n")}
 - Agent instructions: ${base}/agent.txt
 - Sign up (free, no credit card): ${base}/auth
 - Documentation: https://docs.social0.app
@@ -722,6 +727,12 @@ ${toolLines.join("\n")}
 - Instagram username generator: ${base}/free-tools/instagram-username-generator
 - Instagram line break generator (keep blank lines in bio and captions): ${base}/free-tools/instagram-line-break-generator
 - Best time to post on Instagram, TikTok, LinkedIn, X and Facebook (2026 study, any time zone): ${base}/free-tools/best-time-to-post
+- X (Twitter) font generator (fancy text with X character weighting): ${base}/free-tools/x-font-generator
+- LinkedIn font generator (headline and post counters): ${base}/free-tools/linkedin-font-generator
+- YouTube title checker (100-character limit and cut-off preview): ${base}/free-tools/youtube-title-checker
+- YouTube tag generator (tags from a title, 500-character counter): ${base}/free-tools/youtube-tag-generator
+- Instagram handle checker (username format rules): ${base}/free-tools/instagram-handle-checker
+- TikTok username checker (username format rules): ${base}/free-tools/tiktok-username-checker
 
 `
     : ""
@@ -755,6 +766,11 @@ const entries = [
     loc: `${base}/${t.slug}`,
     changefreq: "weekly",
     priority: "0.8",
+  })),
+  ...roundupMeta.map((t) => ({
+    loc: `${base}/best/${t.slug}`,
+    changefreq: "monthly",
+    priority: "0.7",
   })),
   { loc: `${base}/about`, changefreq: "monthly", priority: "0.6" },
   { loc: `${base}/contact`, changefreq: "monthly", priority: "0.6" },

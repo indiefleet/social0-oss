@@ -13,6 +13,7 @@ import { getLimitForAccount, postCharCount } from "@/lib/platform-limits";
 import {
   FREE_TOOLS_PATH,
   PREVIEW_PLATFORMS,
+  SOURCES_CHECKED,
   SAMPLE_POST,
   postPreviewPath,
   type PreviewPlatform,
@@ -30,7 +31,7 @@ function readDraft(): string {
 }
 
 function limitFor(p: PreviewPlatform, premium: boolean): number {
-  return getLimitForAccount({ platform: p.platform, isTwitterPremium: premium });
+  return p.limitOverride ?? getLimitForAccount({ platform: p.platform, isTwitterPremium: premium });
 }
 
 /** Fold point: X Premium folds at 280; others use the platform's feed fold. */
@@ -219,6 +220,14 @@ export default function PostPreviewToolPage() {
             <ul className="list-disc space-y-1 pl-5 text-[14px] text-muted-foreground">
               {p.limits.map((l) => <li key={l}>{l}</li>)}
             </ul>
+            {p.sources?.length ? (
+              <p className="mt-2 text-[12px] text-muted-foreground">
+                Sources (checked {SOURCES_CHECKED}):{" "}
+                {p.sources.map((src, i) => (
+                  <span key={src.href}>{i > 0 ? " · " : ""}<a href={src.href} target="_blank" rel="noopener noreferrer" className="underline">{src.label}</a></span>
+                ))}
+              </p>
+            ) : null}
           </div>
           <div>
             <h2 className="mb-2 font-serif text-[24px] font-bold">Other networks</h2>

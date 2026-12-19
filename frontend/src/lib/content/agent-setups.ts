@@ -1,6 +1,6 @@
 /**
  * Setup pages for AI coding agents and assistants: /claude-code, /cursor,
- * /chatgpt, /codex. One source for the SPA page, the crawler HTML
+ * /chatgpt, /codex, /gemini, /claude, /grok, /hermes, /openclaw. One source for the SPA page, the crawler HTML
  * (scripts/crawler-entry.ts), route meta and the sitemap
  * (scripts/generate-sitemap.mjs reads slug / metaTitle / metaDescription by
  * regex, so keep that field order and the description on its own line).
@@ -438,6 +438,464 @@ export const AGENT_SETUPS: AgentSetup[] = [
       { href: "/tools/cli", label: "Social0 CLI" },
       { href: "/claude-code", label: "Claude Code setup" },
       { href: "/cursor", label: "Cursor setup" },
+    ],
+  },
+  {
+    slug: "gemini",
+    name: "Gemini CLI",
+    metaTitle: "Post to Social Media from Gemini CLI: MCP Setup | Social0",
+    metaDescription:
+      "Add Social0 to Gemini CLI with gemini mcp add, sign in with /mcp auth and schedule posts to X, LinkedIn, Threads and 6 more from your terminal. Free plan.",
+    keywords: [
+      "gemini cli mcp social media",
+      "gemini mcp add social media scheduler",
+      "post to twitter from gemini cli",
+      "gemini cli social media posting",
+    ],
+    heroHeadline: "Post from Gemini CLI with Social0 MCP",
+    heroSubheadline:
+      "Register Social0 with `gemini mcp add`, authenticate once with `/mcp auth`, and Gemini CLI can draft, schedule and publish to nine networks, or run the `social0` CLI from its shell.",
+    blocks: [
+      {
+        label: "Option A: remote MCP (OAuth)",
+        note: "Add `--scope user` to make it available in every project. The default scope is the current project.",
+        language: "bash",
+        code: `gemini mcp add --transport http social0 ${HOSTED_MCP}`,
+      },
+      {
+        label: "Then sign in inside Gemini CLI",
+        note: "Opens a browser, so it needs a machine with a local browser. Run it again if the token expires.",
+        language: "text",
+        code: "/mcp auth social0",
+      },
+      {
+        label: "That writes this to ~/.gemini/settings.json (or .gemini/settings.json)",
+        language: "json",
+        code: `{\n  "mcpServers": {\n    "social0": {\n      "httpUrl": "${HOSTED_MCP}"\n    }\n  }\n}`,
+      },
+      {
+        label: "Option B: remote MCP with an API key (headless machines)",
+        note: "Create an `sk_live_` key under Dashboard, API keys. The hosted server accepts it as a Bearer token. The key is stored in your Gemini settings file, so keep it private.",
+        language: "bash",
+        code: `gemini mcp add --transport http -H "Authorization: Bearer sk_live_your_key" social0 ${HOSTED_MCP}`,
+      },
+      {
+        label: "Option C: CLI from Gemini's shell",
+        language: "bash",
+        code: "npm install -g social0\nsocial0 login\nsocial0 accounts",
+      },
+    ],
+    steps: [
+      "Connect your social accounts in the [Social0 dashboard](/dashboard/connections). This is the one step that needs a human.",
+      "Run the `gemini mcp add` line, start Gemini CLI, then `/mcp auth social0` and approve Social0 in your browser.",
+      "Ask: \"Show my connected Social0 accounts.\" Then give it a post to schedule.",
+    ],
+    prompts: [
+      {
+        prompt: "Read the last 5 commits and write a release post for LinkedIn and X. Show me the text first.",
+        result:
+          "Gemini CLI runs git log, drafts one post per network and waits for your approval before it calls any Social0 tool.",
+      },
+      {
+        prompt: "Schedule that for Thursday 10am my time on both accounts.",
+        result:
+          "It calls schedule_content for the LinkedIn and X accounts with the time converted to UTC and returns a tracking id.",
+      },
+      {
+        prompt: "Run social0 accounts and tell me which connections have expired.",
+        result:
+          "With the CLI option Gemini runs the command in its shell and reads the status column. Expired accounts need reconnecting in the dashboard.",
+      },
+      {
+        prompt: "Did the post we scheduled yesterday go out on every network?",
+        result: "It calls get_post and reports success or failure per network.",
+      },
+    ],
+    auth: "Remote MCP uses OAuth: Gemini CLI discovers the sign-in from the server and approving Social0 creates a dedicated connector API key you can revoke under Dashboard, API keys. Option B and the CLI use an `sk_live_` key you create yourself. Social network passwords are never shared.",
+    limits: [
+      COMMON_LIMIT,
+      "`/mcp auth` opens a browser window, so it does not work over plain SSH or in containers without one. Use the API key option there.",
+      "Gemini CLI's MCP commands and settings change between versions. If a flag differs, run `gemini mcp add --help`.",
+      "This page covers Gemini CLI. The Gemini app and gemini.google.com do not have a documented way to add a custom MCP server that we have tested.",
+    ],
+    faq: [
+      {
+        question: "How do I add Social0 to Gemini CLI?",
+        answer:
+          "Run `gemini mcp add --transport http social0 https://mcp.social0.app/mcp`, start Gemini CLI and run `/mcp auth social0`, then approve Social0 in your browser.",
+      },
+      {
+        question: "Can I use an API key instead of OAuth in Gemini CLI?",
+        answer:
+          "Yes. Pass `-H \"Authorization: Bearer sk_live_your_key\"` to `gemini mcp add`. The hosted Social0 server accepts API keys as Bearer tokens, which helps on machines without a browser.",
+      },
+      {
+        question: "Does this work in the Gemini app?",
+        answer:
+          "This guide is for Gemini CLI, which supports remote MCP servers. We have not tested a custom MCP server in the Gemini app, so we do not give steps for it.",
+      },
+      {
+        question: "Is the free plan enough?",
+        answer:
+          "Yes. Free includes the API, MCP and CLI with 3 connected accounts and 10 lifetime posts, no credit card.",
+      },
+    ],
+    related: [
+      { href: "/mcp", label: "Social0 MCP server" },
+      { href: "/tools/cli", label: "Social0 CLI" },
+      { href: "/claude-code", label: "Claude Code setup" },
+      { href: "/codex", label: "Codex setup" },
+    ],
+  },
+  {
+    slug: "claude",
+    name: "Claude",
+    metaTitle: "Schedule Social Media Posts from Claude with MCP | Social0",
+    metaDescription:
+      "Add Social0 as a custom connector in Claude on the web or desktop, approve it with OAuth and schedule posts to X, LinkedIn, Instagram and 6 more from chat.",
+    keywords: [
+      "claude social media scheduler",
+      "claude custom connector social media",
+      "claude desktop mcp social media",
+      "post to linkedin from claude",
+    ],
+    heroHeadline: "Schedule social media posts from Claude",
+    heroSubheadline:
+      "Add one URL as a custom connector in Claude, approve Social0 once, and tell Claude what to post and when. No API key and nothing to install.",
+    blocks: [
+      {
+        label: "Custom connector URL (remote MCP server)",
+        note: "Sign-in method: OAuth. Claude discovers it from the server.",
+        language: "text",
+        code: HOSTED_MCP,
+      },
+      {
+        label: "Optional: Claude Desktop with a local server and an API key",
+        note: "Needs Node.js 20+ and an `sk_live_` key from Dashboard, API keys. Add to ~/Library/Application Support/Claude/claude_desktop_config.json on macOS, then restart Claude Desktop. This option can read local files by path.",
+        language: "json",
+        code: `{\n  "mcpServers": {\n    "social0": {\n      "command": "npx",\n      "args": ["-y", "@social0/mcp"],\n      "env": { "SOCIAL0_API_KEY": "sk_live_your_key" }\n    }\n  }\n}`,
+      },
+    ],
+    steps: [
+      "Connect your social accounts in the [Social0 dashboard](/dashboard/connections).",
+      "In Claude open the connectors page, click Add, then Add custom connector. Paste the URL above, leave the sign-in method on OAuth and click Add. Approve Social0 in the browser. On Team and Enterprise plans an owner adds it under Organization settings, Connectors.",
+      "In a chat click the plus button, choose Connectors, switch Social0 on, and ask: \"Show my connected Social0 accounts.\"",
+    ],
+    prompts: [
+      {
+        prompt: "Schedule this for tomorrow 9am on LinkedIn and X: \"We just launched our annual plan.\"",
+        result:
+          "Claude asks to run the Social0 tool, converts your local time to UTC and calls schedule_content. You get a tracking id and per-network status.",
+      },
+      {
+        prompt: "Here is my newsletter (pasted). Write a LinkedIn version and a 3-post X thread and save both as drafts.",
+        result: "Claude writes the copy and calls create_draft for each, so nothing goes live until you schedule it.",
+      },
+      {
+        prompt: "What do I have scheduled for next week?",
+        result: "It calls list_posts and summarises scheduled posts by day and network.",
+      },
+      {
+        prompt: "Which of my posts from last week got the most engagement?",
+        result:
+          "Claude reads live metrics with get_analytics. Analytics cover posts published through Social0 and are still marked experimental in the dashboard.",
+      },
+    ],
+    auth: "OAuth for the custom connector: approving Social0 creates a dedicated connector API key you can revoke under Dashboard, API keys. The optional local server uses an `sk_live_` key you create. Claude never receives your social network passwords.",
+    limits: [
+      COMMON_LIMIT,
+      "Claude connects to remote servers from Anthropic's cloud, so the connector works on the web, in the desktop app and on mobile once added, but not for a server on your own machine. Social0's hosted URL is public, so that is fine here.",
+      "Custom connectors depend on your plan (Free accounts are limited to one) and Anthropic renames menus from time to time. Check Anthropic's current help page if a menu differs.",
+      "The hosted server takes public URLs or base64 for media, not local file paths. Use the local option or the CLI for files on disk.",
+      "For the terminal agent, see the Claude Code page instead.",
+    ],
+    faq: [
+      {
+        question: "How do I add Social0 to Claude?",
+        answer:
+          "Open Claude's connectors page, choose Add, then Add custom connector, paste https://mcp.social0.app/mcp, keep OAuth as the sign-in method and approve Social0 in your browser.",
+      },
+      {
+        question: "Do I need an API key?",
+        answer:
+          "Not for the custom connector: it signs in with OAuth. Only the optional local Claude Desktop server uses an `sk_live_` key.",
+      },
+      {
+        question: "Does it work in Claude Code?",
+        answer: "Yes, with a different command. See the Claude Code setup page.",
+      },
+      {
+        question: "Is it free?",
+        answer:
+          "Social0's free plan includes MCP, the API and the CLI: 3 accounts and 10 lifetime posts, no credit card. Claude's own plan limits custom connectors separately.",
+      },
+    ],
+    related: [
+      { href: "/mcp", label: "Social0 MCP server" },
+      { href: "/claude-code", label: "Claude Code setup" },
+      { href: "/chatgpt", label: "ChatGPT setup" },
+      { href: "/blog/post-to-social-media-with-ai-agents", label: "Guide: post from ChatGPT or Claude" },
+    ],
+  },
+  {
+    slug: "grok",
+    name: "Grok",
+    metaTitle: "Post to Social Media from Grok via the xAI API and MCP | Social0",
+    metaDescription:
+      "Give Grok the Social0 MCP server through the xAI API with an sk_live_ key, so it can schedule and publish to X, LinkedIn, Instagram and 6 more networks.",
+    keywords: [
+      "grok mcp social media",
+      "xai api remote mcp social media",
+      "grok schedule posts",
+      "grok api mcp tool social0",
+    ],
+    heroHeadline: "Post from Grok through the xAI API",
+    heroSubheadline:
+      "xAI's API can attach a remote MCP server to a Grok request. Point it at Social0 with an API key and Grok can draft, schedule and publish to nine networks.",
+    blocks: [
+      {
+        label: "xAI Responses API with the Social0 MCP server",
+        note: "Create an `sk_live_` key under Dashboard, API keys. The hosted server accepts it as a Bearer token. `allowed_tools` keeps the tool list small; leave it out to load every tool.",
+        language: "bash",
+        code: `curl https://api.grok.com/v1/responses \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer $XAI_API_KEY" \\\n  -d '{\n  "model": "YOUR_GROK_MODEL",\n  "input": [{"role": "user", "content": "Show my connected Social0 accounts."}],\n  "tools": [{\n    "type": "mcp",\n    "server_url": "${HOSTED_MCP}",\n    "server_label": "social0",\n    "server_description": "Schedule and publish social media posts",\n    "allowed_tools": ["list_accounts", "create_draft", "schedule_content", "get_publish_status", "list_posts"],\n    "authorization": "sk_live_your_key"\n  }]\n}'`,
+      },
+      {
+        label: "Option B: CLI from any Grok-driven agent that has a shell",
+        language: "bash",
+        code: "npm install -g social0\nsocial0 login\nsocial0 accounts",
+      },
+    ],
+    steps: [
+      "Connect your social accounts in the [Social0 dashboard](/dashboard/connections).",
+      "Create a Social0 API key under Dashboard, API keys and an xAI API key in your xAI console.",
+      "Send the request above, using the model name from xAI's current model list, and ask Grok to list your accounts. Then give it a post to schedule.",
+    ],
+    prompts: [
+      {
+        prompt: "Show my connected Social0 accounts.",
+        result: "Grok calls list_accounts and returns your connected networks. Run this first to confirm the key works.",
+      },
+      {
+        prompt: "Save this as a LinkedIn draft, do not publish: \"We shipped dark mode today.\"",
+        result: "Grok calls create_draft. The post sits unpublished in your Social0 drafts.",
+      },
+      {
+        prompt: "Schedule \"We shipped dark mode\" to X and Bluesky for tomorrow 9am UTC.",
+        result: "Grok calls schedule_content for the two accounts and returns a tracking id you can poll with get_publish_status.",
+      },
+    ],
+    auth: "xAI sends the `authorization` value to the MCP server as a token. Social0's hosted server accepts an `sk_live_` API key as a Bearer token, so no browser sign-in is needed. If your SDK does not add the Bearer prefix, pass an explicit `headers` entry instead. Keep the key out of client-side code and revoke it under Dashboard, API keys if it leaks.",
+    limits: [
+      COMMON_LIMIT,
+      "This is the xAI API route. We have not tested adding a custom MCP server inside the Grok app or on grok.com, and xAI's documentation we checked on 2026-12-19 describes remote MCP only for the API and SDKs, so we do not give steps for the app.",
+      "xAI supports Streaming HTTP and SSE MCP servers, which includes Social0's hosted endpoint. Parameter names differ between the REST API and xAI's SDKs, so check xAI's current reference.",
+      "Posting is public. Ask Grok to show the exact text and accounts first, and to schedule instead of publishing immediately.",
+    ],
+    faq: [
+      {
+        question: "Can Grok post to social media through Social0?",
+        answer:
+          "Yes, through the xAI API. Attach https://mcp.social0.app/mcp as a remote MCP tool with your Social0 API key as the authorization value, and Grok can call Social0's publish and schedule tools.",
+      },
+      {
+        question: "Does it work in the Grok app?",
+        answer:
+          "We have not tested it. xAI's documentation describes remote MCP for the API and SDKs, so this page only covers that route.",
+      },
+      {
+        question: "Why an API key instead of OAuth?",
+        answer:
+          "The xAI API takes a token for the MCP server rather than running a browser sign-in. Social0's hosted server accepts a `sk_live_` key as a Bearer token for this case.",
+      },
+      {
+        question: "Is the free plan enough?",
+        answer:
+          "Yes. Free includes the API and MCP with 3 connected accounts and 10 lifetime posts at 60 API requests per hour. xAI API usage is billed by xAI separately.",
+      },
+    ],
+    related: [
+      { href: "/mcp", label: "Social0 MCP server" },
+      { href: "/tools/api", label: "Social0 API" },
+      { href: "/chatgpt", label: "ChatGPT setup" },
+      { href: "/claude", label: "Claude setup" },
+    ],
+  },
+  {
+    slug: "hermes",
+    name: "Hermes Agent",
+    metaTitle: "Post to Social Media from Hermes Agent: MCP Setup | Social0",
+    metaDescription:
+      "Add Social0 to Hermes Agent with hermes mcp add and OAuth, then schedule and publish to X, LinkedIn, Threads and 6 more networks from the agent. Free plan.",
+    keywords: [
+      "hermes agent mcp social media",
+      "hermes mcp add social media scheduler",
+      "nous hermes agent post to twitter",
+      "hermes agent social media posting",
+    ],
+    heroHeadline: "Post from Hermes Agent with Social0 MCP",
+    heroSubheadline:
+      "Register Social0 with `hermes mcp add`, sign in with OAuth, and Hermes Agent can schedule and publish to nine networks, or run the `social0` CLI from its shell.",
+    blocks: [
+      {
+        label: "Option A: remote MCP (OAuth)",
+        language: "bash",
+        code: `hermes mcp add social0 --url ${HOSTED_MCP} --auth oauth`,
+      },
+      {
+        label: "That is the same as this in ~/.hermes/config.yaml",
+        language: "yaml",
+        code: `mcp_servers:\n  social0:\n    url: "${HOSTED_MCP}"\n    auth: oauth`,
+      },
+      {
+        label: "Option B: remote MCP with an API key (headless machines)",
+        note: "Create an `sk_live_` key under Dashboard, API keys. The hosted server accepts it as a Bearer token. Keep the key in an environment variable, not in the file.",
+        language: "yaml",
+        code: `mcp_servers:\n  social0:\n    url: "${HOSTED_MCP}"\n    headers:\n      Authorization: "Bearer \${SOCIAL0_API_KEY}"`,
+      },
+      {
+        label: "Option C: CLI from Hermes's shell",
+        language: "bash",
+        code: "npm install -g social0\nsocial0 login\nsocial0 accounts",
+      },
+    ],
+    steps: [
+      "Connect your social accounts in the [Social0 dashboard](/dashboard/connections).",
+      "Run the `hermes mcp add` line, approve Social0 in the browser, and choose which tools to enable when Hermes asks.",
+      "Start a new session or run `/reload mcp`, then ask: \"Show my connected Social0 accounts.\"",
+    ],
+    prompts: [
+      {
+        prompt: "Write a LinkedIn post and an X post about this week's changelog. Show me both before scheduling.",
+        result: "Hermes drafts one post per network and waits for your approval before calling any Social0 tool.",
+      },
+      {
+        prompt: "Schedule them for Tuesday 10am and 4pm my time.",
+        result: "It calls schedule_content for each account with the times converted to UTC and returns tracking ids.",
+      },
+      {
+        prompt: "List my scheduled posts for this week.",
+        result: "It calls list_posts and summarises what is queued, per network and time.",
+      },
+      {
+        prompt: "Run social0 accounts and tell me which connections have expired.",
+        result: "With the CLI option Hermes runs the command and reads the status column.",
+      },
+    ],
+    auth: "Remote MCP uses OAuth: Hermes opens a browser sign-in and approving Social0 creates a dedicated connector API key you can revoke under Dashboard, API keys. Option B and the CLI use an `sk_live_` key you create. Social network passwords are never shared.",
+    limits: [
+      COMMON_LIMIT,
+      "On a remote or headless machine the browser sign-in needs another route: Hermes documents a device-code login and SSH port forwarding, or use the API key option.",
+      "Hermes's commands and config format change between versions. If a flag differs, run `hermes mcp --help`.",
+      "Posting is public. Ask Hermes to show the exact text and accounts first, and to schedule instead of publishing immediately.",
+    ],
+    faq: [
+      {
+        question: "How do I add Social0 to Hermes Agent?",
+        answer:
+          "Run `hermes mcp add social0 --url https://mcp.social0.app/mcp --auth oauth`, approve Social0 in your browser, then start a new session or run `/reload mcp`.",
+      },
+      {
+        question: "Can Hermes use the Social0 CLI instead of MCP?",
+        answer:
+          "Yes. Install it with `npm install -g social0`, run `social0 login`, and ask Hermes to run `social0` commands. The CLI also uploads local files.",
+      },
+      {
+        question: "Is there a Social0 skill for Hermes?",
+        answer:
+          "The Social0 skill follows the open Agent Skills format and can be added with `npx skills add abhishek-b-r/social0-cli`. MCP or the CLI is the better-tested route.",
+      },
+      {
+        question: "Is the free plan enough?",
+        answer: "Yes. Free includes the API, MCP and CLI with 3 connected accounts and 10 lifetime posts, no credit card.",
+      },
+    ],
+    related: [
+      { href: "/mcp", label: "Social0 MCP server" },
+      { href: "/tools/cli", label: "Social0 CLI" },
+      { href: "/openclaw", label: "OpenClaw setup" },
+      { href: "/claude-code", label: "Claude Code setup" },
+    ],
+  },
+  {
+    slug: "openclaw",
+    name: "OpenClaw",
+    metaTitle: "Post to Social Media from OpenClaw: MCP & Skill Setup | Social0",
+    metaDescription:
+      "Add Social0 to OpenClaw with openclaw mcp set and OAuth login, or install the Social0 skill, and schedule posts to X, LinkedIn, Threads and 6 more networks.",
+    keywords: [
+      "openclaw mcp social media",
+      "openclaw skill social media scheduler",
+      "openclaw post to twitter",
+      "openclaw social media agent",
+    ],
+    heroHeadline: "Post from OpenClaw with Social0",
+    heroSubheadline:
+      "Save Social0 as an OpenClaw MCP server and sign in with OAuth, or install the Social0 skill. Either way OpenClaw can draft, schedule and publish to nine networks.",
+    blocks: [
+      {
+        label: "Option A: remote MCP (OAuth)",
+        note: "`transport` must be streamable-http: OpenClaw defaults to SSE if it is left out.",
+        language: "bash",
+        code: `openclaw mcp set social0 '{"url":"${HOSTED_MCP}","transport":"streamable-http","auth":"oauth"}'\nopenclaw mcp login social0`,
+      },
+      {
+        label: "Check it worked",
+        language: "bash",
+        code: "openclaw mcp status --verbose\nopenclaw mcp doctor social0 --probe",
+      },
+      {
+        label: "Option B: the Social0 skill (uses the CLI)",
+        language: "bash",
+        code: "openclaw skills install @abhishek-b-r/social0\nnpm install -g social0\nsocial0 login",
+      },
+    ],
+    steps: [
+      "Connect your social accounts in the [Social0 dashboard](/dashboard/connections).",
+      "Run the `openclaw mcp set` line and `openclaw mcp login social0`. With the Gateway running it prints a sign-in link: approve it until the page confirms you are connected.",
+      "Ask OpenClaw: \"Show my connected Social0 accounts.\" Then give it a post to schedule.",
+    ],
+    prompts: [
+      {
+        prompt: "Write a short LinkedIn post about our new pricing page and show it to me before scheduling.",
+        result: "OpenClaw drafts the text and waits. Nothing reaches Social0 until you approve.",
+      },
+      {
+        prompt: "Schedule it for tomorrow 9am on LinkedIn and X.",
+        result: "It calls schedule_content for both accounts with the time in UTC and returns a tracking id.",
+      },
+      {
+        prompt: "What failed in my posts from the last week, and why?",
+        result: "It lists recent posts and checks per-network status with get_publish_status, then reports the error Social0 recorded.",
+      },
+    ],
+    auth: "Remote MCP uses OAuth through `openclaw mcp login`: approving Social0 creates a dedicated connector API key you can revoke under Dashboard, API keys. The skill and CLI use an `sk_live_` key created by `social0 login`. Social network passwords are never shared.",
+    limits: [
+      COMMON_LIMIT,
+      "`openclaw mcp login` needs the Gateway running. If the browser is on another device, OpenClaw documents a manual callback fallback.",
+      "OpenClaw ignores static Authorization headers while OAuth is enabled for a server, so do not mix the two.",
+      "The skill is a thin wrapper around the `social0` CLI: install the CLI too. OpenClaw's commands change between versions, so check `openclaw mcp --help` if one differs.",
+    ],
+    faq: [
+      {
+        question: "How do I add Social0 to OpenClaw?",
+        answer:
+          "Run `openclaw mcp set social0` with a JSON config that has the Social0 URL, `transport` set to `streamable-http` and `auth` set to `oauth`, then run `openclaw mcp login social0` and approve Social0 in the browser.",
+      },
+      {
+        question: "Should I use the skill or MCP?",
+        answer:
+          "MCP gives structured tools and a browser sign-in with no key in a file. The skill teaches OpenClaw to drive the `social0` CLI, which also uploads local files. Both reach the same publishing pipeline.",
+      },
+      {
+        question: "Is the free plan enough?",
+        answer: "Yes. Free includes the API, MCP and CLI with 3 connected accounts and 10 lifetime posts, no credit card.",
+      },
+    ],
+    related: [
+      { href: "/mcp", label: "Social0 MCP server" },
+      { href: "/tools/openclaw", label: "OpenClaw skill overview" },
+      { href: "/hermes", label: "Hermes Agent setup" },
+      { href: "/claude-code", label: "Claude Code setup" },
     ],
   },
 ];

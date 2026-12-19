@@ -13,16 +13,21 @@ export type PreviewPlatform = {
   /** Visible characters before the feed folds the post ("…more"). */
   fold: number | null;
   foldLabel: string;
+  /** Counter limit when it differs from PLATFORM_CHAR_LIMITS (TikTok video captions). */
+  limitOverride?: number;
   metaTitle: string;
   metaDescription: string;
   intro: string;
   limits: string[];
+  /** Where the documented limits come from (platform's own pages, checked on SOURCES_CHECKED). */
+  sources?: { label: string; href: string }[];
   /** Practical tips shown on the page and to crawlers. */
   tips: string[];
   faq: FreeToolFaq[];
 };
 
 export const FREE_TOOLS_PATH = "/free-tools";
+export const SOURCES_CHECKED = "2026-12-19";
 export const postPreviewPath = (slug: string) => `${FREE_TOOLS_PATH}/post-preview/${slug}`;
 
 const scheduleFaq = (name: string): FreeToolFaq => ({
@@ -46,6 +51,9 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
       "Post: 3,000 characters.",
       "The feed shows roughly the first 210 characters on desktop (fewer on phones) before \"…more\".",
       "Comment: 1,250 characters. Headline: 220 characters.",
+    ],
+    sources: [
+      { label: "LinkedIn Help: Post and share updates (3,000 characters)", href: "https://www.linkedin.com/help/learning/answer/a528176" },
     ],
     tips: [
       "Put the hook in the first one or two lines: that is all most people see before “…more”.",
@@ -81,6 +89,9 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
       "Free accounts: 280 weighted characters per post.",
       "Premium: 25,000 characters. The timeline shows the first 280, then \"Show more\".",
       "Every link counts 23, whatever its length. Emoji count 2.",
+    ],
+    sources: [
+      { label: "X developer docs: Counting characters", href: "https://docs.x.com/fundamentals/counting-characters" },
     ],
     tips: [
       "Lead with the point. Even Premium posts show only the first 280 characters before “Show more”.",
@@ -122,6 +133,9 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
       "The feed shows about the first 125 characters before \"…more\".",
       "Up to 30 hashtags per post.",
     ],
+    sources: [
+      { label: "Instagram Graph API reference: caption limits (2,200 characters, 30 hashtags, 20 @ tags)", href: "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media" },
+    ],
     tips: [
       "The first 125 or so characters show under the post; make them work on their own.",
       "Put hashtags at the end of the caption. Instagram suggests a few relevant ones over a long list.",
@@ -151,6 +165,9 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
       "Check your Threads post against the 500-character limit and preview it before posting. Free, no signup, works on your phone.",
     intro: "Threads posts are capped at 500 characters. Paste yours to see the count and a preview of how it reads in the feed.",
     limits: ["Post: 500 characters.", "Links count at their full length."],
+    sources: [
+      { label: "Threads API: Threads posts (500 characters, 5 links)", href: "https://developers.facebook.com/documentation/threads/posts" },
+    ],
     faq: [
       {
         question: "What is the Threads character limit?",
@@ -220,19 +237,20 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
   {
     slug: "tiktok",
     platform: "tiktok",
+    limitOverride: 2200,
     name: "TikTok",
     fold: null,
     foldLabel: "",
     metaTitle: "TikTok Caption Character Counter & Preview (Free) | Social0",
     metaDescription:
-      "Count your TikTok caption against the 4,000-character limit and preview it. Free, no signup, then schedule it with Social0.",
+      "Count your TikTok video caption against the 2,200-character limit and preview it. Free, no signup, then schedule it with Social0.",
     intro:
-      "TikTok captions can run up to 4,000 characters, though only the first lines show over the video. Paste your caption to check it.",
-    limits: ["Caption: 4,000 characters.", "Only the first lines show over the video until someone taps it."],
+      "TikTok video captions are limited to 2,200 characters when posted through Social0, and only the first lines show over the video. Paste your caption to check it.",
+    limits: ["Video caption: 2,200 characters (the limit Social0 enforces when it posts a video).", "Photo posts: title 90 characters, description 4,000.", "Only the first lines show over the video until someone taps it."],
     faq: [
       {
         question: "What is the TikTok caption character limit?",
-        answer: "4,000 characters, including hashtags and mentions.",
+        answer: "2,200 characters for a video caption, including hashtags and mentions. Photo posts allow a 90-character title and a 4,000-character description.",
       },
       scheduleFaq("TikTok"),
     ],
@@ -255,6 +273,9 @@ export const PREVIEW_PLATFORMS: PreviewPlatform[] = [
     intro:
       "YouTube descriptions allow 5,000 characters, but viewers see only the first lines before \"…more\". Paste yours to check the limit and the part that shows.",
     limits: ["Description: 5,000 characters.", "Title: 100 characters.", "About the first 150 characters show above \"…more\"."],
+    sources: [
+      { label: "YouTube Help: Edit video settings (title 100, description 5,000)", href: "https://support.google.com/youtube/answer/57404" },
+    ],
     faq: [
       {
         question: "What is the YouTube description character limit?",

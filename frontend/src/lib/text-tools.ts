@@ -55,6 +55,34 @@ export function allFonts(text: string): FontResult[] {
   return out;
 }
 
+// ---------- Length counters ----------
+/** X weights code points: 1 for Latin ranges, 2 for everything else (styled Unicode letters cost 2). */
+export function xWeightedLength(text: string): number {
+  let n = 0;
+  for (const c of text) {
+    const cp = c.codePointAt(0)!;
+    n += cp <= 4351 || (cp >= 8192 && cp <= 8205) || (cp >= 8208 && cp <= 8223) || (cp >= 8242 && cp <= 8247) ? 1 : 2;
+  }
+  return n;
+}
+
+/** YouTube titles: 100 characters max; ~60 is where search results often cut them off. */
+export function titleChecks(title: string) {
+  const t = title.trim();
+  const words = t.split(/\s+/).filter(Boolean);
+  const letters = t.replace(/[^A-Za-z]/g, "");
+  const caps = letters.replace(/[^A-Z]/g, "").length;
+  return {
+    length: [...t].length,
+    overLimit: [...t].length > 100,
+    cutOffAt60: [...t].length > 60,
+    shown: [...t].length > 60 ? [...t].slice(0, 57).join("").trimEnd() + "..." : t,
+    allCapsWords: words.filter((w) => w.length > 2 && w === w.toUpperCase() && /[A-Z]/.test(w)).length,
+    hasNumber: /\d/.test(t),
+    shoutyRatio: letters.length ? caps / letters.length : 0,
+  };
+}
+
 // ---------- Usernames ----------
 const PREFIX = ["the", "its", "real", "hey", "mr", "ms", "just", "iam", "official", "team"];
 const SUFFIX = ["hq", "studio", "daily", "co", "official", "world", "club", "lab", "page", "online", "society"];
@@ -146,4 +174,75 @@ export function formatWindow(audienceTz: string, viewTz: string, dayIdx: number,
   const [da, ta] = f(wallToInstant(audienceTz, dayIdx, s));
   const [db, tb] = f(wallToInstant(audienceTz, dayIdx, e));
   return da === db ? `${da} ${ta} to ${tb}` : `${da} ${ta} to ${db} ${tb}`;
+}
+
+// ---------- Handle format checks (rules only; never asks the platform) ----------
+export type HandleNetwork = "instagram" | "tiktok";
+export const HANDLE_MAX: Record<HandleNetwork, number> = { instagram: 30, tiktok: 24 };
+
+/** Hard problems the signup field rejects, plus softer notes where sources disagree. */
+export function checkHandle(raw: string, network: HandleNetwork) {
+  const handle = raw.trim().replace(/^@/, "");
+  const max = HANDLE_MAX[network];
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  if (!handle) return { handle, length: 0, max, errors, warnings, ok: false };
+  const bad = [...new Set(handle.match(/[^A-Za-z0-9._]/g) ?? [])];
+  if (bad.length) errors.push(`Only letters, numbers, periods and underscores are allowed. Remove: ${bad.map((c) => (c === " " ? "space" : c)).join(" ")}`);
+  if (handle.length > max) errors.push(`Too long: ${handle.length} characters, the limit is ${max}.`);
+  if (network === "instagram") {
+    if (handle.startsWith(".") || handle.endsWith(".")) warnings.push("Instagram handles are widely reported not to start or end with a period.");
+    if (handle.includes("..")) warnings.push("Instagram handles are widely reported not to allow two periods in a row.");
+  } else {
+    if (handle.endsWith(".")) warnings.push("TikTok handles are widely reported not to end with a period.");
+    if (handle.length < 2) warnings.push("TikTok handles are widely reported to need at least 2 characters.");
+  }
+  return { handle, length: handle.length, max, errors, warnings, ok: errors.length === 0 };
+}
+
+// ---------- YouTube tags ----------
+/** YouTube Data API: tags total at most 500 characters, a tag with a space counts 2 extra (implied quotes). */
+export const YT_TAG_LIMIT = 500;
+
+export function tagCost(tags: string[]): number {
+  return tags.reduce((n, t) => n + [...t].length + (/\s/.test(t) ? 2 : 0), 0) + Math.max(0, tags.length - 1);
+}
+
+export function parseTags(input: string): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const t of input.split(/[,\n]/).map((x) => x.trim().replace(/\s+/g, " ")).filter(Boolean)) {
+    const k = t.toLowerCase();
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(t);
+    }
+  }
+  return out;
+}
+
+const TAG_STOP = new Set("a an and are as at be but by for from how i in is it its my of on or our so that the this to was we what when why will with you your".split(" "));
+
+/** Candidate tags from a title/topic: the phrase, its word runs and its keywords, shortest list that fits. */
+export function suggestTags(title: string): string[] {
+  const words = title.toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu, " ").split(/\s+/).filter(Boolean);
+  const keys = words.filter((w) => !TAG_STOP.has(w) && w.length > 1);
+  const out: string[] = [];
+  const add = (t: string) => {
+    if (t && !out.includes(t) && [...t].length <= 100) out.push(t);
+  };
+  add(words.join(" "));
+  for (const n of [3, 2]) for (let i = 0; i + n <= keys.length; i++) add(keys.slice(i, i + n).join(" "));
+  for (const k of keys) add(k);
+  const fit: string[] = [];
+  for (const t of out) if (tagCost([...fit, t]) <= YT_TAG_LIMIT) fit.push(t);
+  return fit;
+}
+
+/** What YouTube silently drops: duplicates, tags over 100 characters, single-character ASCII tags. */
+export function tagProblems(tags: string[]) {
+  return {
+    tooLong: tags.filter((t) => [...t].length > 100),
+    single: tags.filter((t) => [...t].length === 1 && t.codePointAt(0)! <= 0xff),
+  };
 }

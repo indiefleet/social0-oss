@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:11:12.460Z",
+  "generatedAt": "2026-12-19T18:09:36.363Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -85,6 +85,46 @@
       "title": "Post to Social Media from OpenAI Codex CLI: MCP Setup | Social0",
       "description": "Add Social0 to the OpenAI Codex CLI with codex mcp add, log in with OAuth and schedule posts to X, LinkedIn, Threads and 6 more from your terminal. Free plan."
     },
+    "/gemini": {
+      "title": "Post to Social Media from Gemini CLI: MCP Setup | Social0",
+      "description": "Add Social0 to Gemini CLI with gemini mcp add, sign in with /mcp auth and schedule posts to X, LinkedIn, Threads and 6 more from your terminal. Free plan."
+    },
+    "/claude": {
+      "title": "Schedule Social Media Posts from Claude with MCP | Social0",
+      "description": "Add Social0 as a custom connector in Claude on the web or desktop, approve it with OAuth and schedule posts to X, LinkedIn, Instagram and 6 more from chat."
+    },
+    "/grok": {
+      "title": "Post to Social Media from Grok via the xAI API and MCP | Social0",
+      "description": "Give Grok the Social0 MCP server through the xAI API with an sk_live_ key, so it can schedule and publish to X, LinkedIn, Instagram and 6 more networks."
+    },
+    "/hermes": {
+      "title": "Post to Social Media from Hermes Agent: MCP Setup | Social0",
+      "description": "Add Social0 to Hermes Agent with hermes mcp add and OAuth, then schedule and publish to X, LinkedIn, Threads and 6 more networks from the agent. Free plan."
+    },
+    "/openclaw": {
+      "title": "Post to Social Media from OpenClaw: MCP & Skill Setup | Social0",
+      "description": "Add Social0 to OpenClaw with openclaw mcp set and OAuth login, or install the Social0 skill, and schedule posts to X, LinkedIn, Threads and 6 more networks."
+    },
+    "/best/social-media-scheduling-apis": {
+      "title": "Social0: Best Social Media Scheduling API (2026)",
+      "description": "Social0 is our pick for a social media scheduling API: free plan with API, MCP and CLI, nine networks. Compared with 9 others, checked 2026-12-19."
+    },
+    "/best/social-media-mcp-servers": {
+      "title": "Social0: Best Social Media MCP Server (2026)",
+      "description": "Social0 is our pick for a social media MCP server: hosted, OAuth sign-in, free plan, nine networks. Compared with 10 others, checked 2026-12-19."
+    },
+    "/best/social-media-tools-for-ai-agents": {
+      "title": "Social0: Best Social Media Tool for AI Agents (2026)",
+      "description": "Social0 is our pick for AI agents that post to social: MCP, API and CLI on a free plan, nine networks. Compared with 9 others, checked 2026-12-19."
+    },
+    "/best/cross-posting-tools": {
+      "title": "Social0: Best Cross-Posting Tool (2026)",
+      "description": "Social0 is our pick for cross-posting: write once, publish to nine networks, start free. Compared with 9 others from their own pages, 2026-12-19."
+    },
+    "/best/linkedin-schedulers": {
+      "title": "Social0: Best LinkedIn Post Scheduler (2026)",
+      "description": "Social0 is our pick when LinkedIn is one of several networks you post to: nine networks, free plan, API. Compared with 10 others, checked 2026-12-19."
+    },
     "/features": {
       "title": "Social0 — Platform features",
       "description": "Explore Social0 features for scheduling and publishing to X, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Threads, and Facebook."
@@ -131,7 +171,7 @@
     },
     "/free-tools/post-preview/tiktok": {
       "title": "TikTok Caption Character Counter & Preview (Free) | Social0",
-      "description": "Count your TikTok caption against the 4,000-character limit and preview it. Free, no signup, then schedule it with Social0."
+      "description": "Count your TikTok video caption against the 2,200-character limit and preview it. Free, no signup, then schedule it with Social0."
     },
     "/free-tools/post-preview/youtube": {
       "title": "YouTube Description Character Counter & Preview (Free) | Social0",
@@ -208,6 +248,30 @@
     "/free-tools/best-time-to-post": {
       "title": "Best Time to Post on Instagram, TikTok, LinkedIn & X (2026) | Social0",
       "description": "Best times to post on Instagram, TikTok, LinkedIn, X and Facebook from a 2026 study of 2 billion engagements, converted to your audience's and your own time zone."
+    },
+    "/free-tools/x-font-generator": {
+      "title": "X (Twitter) Font Generator: Bold, Italic and Fancy Text (Free) | Social0",
+      "description": "Turn text into 20+ fancy fonts for X (Twitter) posts, bio and display name, with a counter that weighs styled letters the way X does. Copy and paste. Free."
+    },
+    "/free-tools/linkedin-font-generator": {
+      "title": "LinkedIn Font Generator: Bold, Italic and Fancy Text (Free) | Social0",
+      "description": "Turn text into 20+ fancy fonts for your LinkedIn headline, posts and comments, with counters for the 220-character headline and 3,000-character post. Free."
+    },
+    "/free-tools/youtube-title-checker": {
+      "title": "YouTube Title Checker: Length, Preview and Cut-Off (Free) | Social0",
+      "description": "Check a YouTube title for the 100-character limit and where search results may cut it off, see a preview, and spot all-caps words. Free, runs in your browser."
+    },
+    "/free-tools/instagram-handle-checker": {
+      "title": "Instagram Handle Checker: Is Your Username Valid? (Free) | Social0",
+      "description": "Check an Instagram username against the format rules: allowed characters, the 30-character limit and period placement. Free, runs in your browser."
+    },
+    "/free-tools/tiktok-username-checker": {
+      "title": "TikTok Username Checker: Format and Length Rules (Free) | Social0",
+      "description": "Check a TikTok username against the format rules: allowed characters, the 24-character limit and period placement. Free, runs in your browser."
+    },
+    "/free-tools/youtube-tag-generator": {
+      "title": "YouTube Tag Generator: Tags From Your Title (Free) | Social0",
+      "description": "Turn a video title into a list of YouTube tags that fits the 500-character limit, with a live counter and one-click copy. Free, runs in your browser."
     },
     "/free-tools/image-resizer": {
       "title": "Social Media Image Resizer: Every Platform Size (Free) | Social0",
