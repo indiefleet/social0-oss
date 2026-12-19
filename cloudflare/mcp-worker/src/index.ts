@@ -21,6 +21,19 @@ export default {
     const pathname = url.pathname.replace(/\/$/, "") || "/";
     const baseUrl = getMcpBaseUrl(env);
 
+    // Directories (e.g. Claude's connector directory) take the listing icon from this host's favicon.
+    if (pathname === "/favicon.ico" || pathname === "/favicon.png" || pathname === "/apple-touch-icon.png") {
+      const src = pathname === "/favicon.ico" ? "https://social0.app/favicon.ico" : "https://social0.app/favicon.png";
+      const upstream = await fetch(src);
+      if (!upstream.ok) return new Response("Not found", { status: 404 });
+      return new Response(upstream.body, {
+        headers: {
+          "Content-Type": upstream.headers.get("Content-Type") ?? "image/png",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
+
     if (pathname === "/health") {
       return jsonResponse({ ok: true, service: "social0-mcp", ts: new Date().toISOString() });
     }

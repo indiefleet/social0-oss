@@ -3,9 +3,9 @@ import type { BlogPost } from "../blog-types";
 export const instagramAlgorithmGuide: BlogPost = {
   slug: "instagram-algorithm-guide",
   category: "Strategy",
-  metaTitle: "How the Instagram Algorithm Works in 2026: Reels, Feed, Explore",
+  metaTitle: "Instagram Algorithm 2026: How Feed, Reels and Explore Rank",
   metaDescription:
-    "Instagram runs four different algorithms, not one. What Feed, Reels, Stories, and Explore each rank on, why sends beat likes, and the repost rule that can remove you from recommendations.",
+    "What Instagram says Feed, Reels, Stories and Explore each predict (checked 2026-12-19), why sends beat likes, and the repost rule that can cut your reach.",
   keywords: [
     "instagram algorithm",
     "how instagram algorithm works",
@@ -18,39 +18,49 @@ export const instagramAlgorithmGuide: BlogPost = {
   excerpt:
     "There isn't one Instagram algorithm — there are four, and they rank on different things. Here's what each surface rewards, why a DM share is worth more than a like, and the reposting rule that quietly kills accounts.",
   datePublished: "2026-09-20",
-  dateModified: "2026-11-26",
+  dateModified: "2026-12-19",
   readingMinutes: 10,
   body: [
+    {
+      type: "paragraph",
+      text: "**Short answer:** Instagram has no single algorithm. Feed, Stories, Explore and Reels are ranked separately, and each one predicts a different set of actions: Feed looks at time spent, comments, likes, shares and profile taps, while Reels looks at reshares, full watch-through and likes. Below is what Instagram itself says, then what that means for what you post.",
+    },
     {
       type: "paragraph",
       text: "The most common mistake in Instagram advice is talking about “the algorithm” as one system. Instagram runs separate ranking systems for **Feed, Reels, Stories, and Explore**, and they weight signals differently. Content that thrives in Explore can do nothing in Feed, and the reason is structural rather than mysterious.",
     },
     {
       type: "heading",
-      text: "Four surfaces, four sets of priorities",
+      text: "What does Instagram say each surface ranks on?",
+    },
+    {
+      type: "paragraph",
+      text: "Instagram's own explainer says it does not have \"a singular algorithm\", and that it uses a variety of algorithms, classifiers and processes, each with its own purpose. For Feed it lists four groups of signals, roughly in order of importance: your activity, information about the post, information about the poster, and your history of interacting with that person. The table is that explainer, checked on 2026-12-19.",
     },
     {
       type: "table",
-      columns: ["Surface", "Ranks mainly on", "What that means for you"],
+      caption:
+        "What each surface predicts, from Instagram's own ranking explainer (read on 2026-12-19).",
+      columns: ["Surface", "What Instagram says it predicts", "What that means for you"],
       rows: [
         [
           "Feed",
-          "Relationship strength, then interest",
+          "Time spent on the post, comments, likes, shares and taps on the poster's profile photo",
           "Reaches people who already interact with you. Good for conversion, poor for growth.",
         ],
         [
           "Reels",
-          "Watch time and sends",
+          "Reshares, watching the whole reel, likes, and visits to the audio page",
           "The growth surface. Followers matter far less than whether the video holds and travels.",
         ],
         [
           "Stories",
-          "Recency and viewing history",
+          "Whether you tap into a story, reply to it, or move on to the next one",
           "Almost purely your existing audience. A retention and relationship surface.",
         ],
         [
           "Explore",
-          "Engagement velocity and interest match",
+          "Likes, saves and shares, with how popular the post already looks as an input",
           "Pure discovery. Fast early engagement is what gets you in.",
         ],
       ],
@@ -166,8 +176,8 @@ export const instagramAlgorithmGuide: BlogPost = {
           "Excluded from recommendations until most of 30 days of posts are original.",
         ],
         [
-          "25 API posts per rolling 24h",
-          "Publishing limit per account. See [Instagram API rate limits](/blog/instagram-api-rate-limits).",
+          "API publishing cap per rolling 24h",
+          "Publishing limit per account when you post through the API. Meta's own pages give 25, 50 and 100 in different places, so see [Instagram API rate limits](/blog/instagram-api-rate-limits).",
         ],
       ],
     },
@@ -200,9 +210,14 @@ export const instagramAlgorithmGuide: BlogPost = {
   ],
   faq: [
     {
+      question: "Is there one Instagram algorithm?",
+      answer:
+        "No. Instagram says it uses a variety of algorithms, classifiers and processes, each with its own purpose, and that Feed, Stories, Explore and Reels are each ranked differently. A post can do well on one surface and nothing on another.",
+    },
+    {
       question: "How does the Instagram algorithm work in 2026?",
       answer:
-        "Instagram runs separate ranking systems for Feed, Reels, Stories, and Explore. Feed ranks mainly on relationship strength, Reels on watch time and sends, Stories on recency, and Explore on engagement velocity. The three signals Instagram has named directly are watch time, sends per reach, and likes per reach.",
+        "Instagram runs separate ranking systems for Feed, Reels, Stories, and Explore. Per Instagram's own ranking explainer, Feed predicts time spent, comments, likes, shares and profile taps; Reels predicts reshares, full watch-through and likes; Stories predicts taps, replies and skips; Explore predicts likes, saves and shares. The signals Adam Mosseri has named are watch time, sends per reach, and likes per reach.",
     },
     {
       question: "What is the most important Instagram ranking signal?",

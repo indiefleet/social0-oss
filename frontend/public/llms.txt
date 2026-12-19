@@ -144,7 +144,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - [How to Cancel Buffer (and Keep Your Scheduled Posts)](https://social0.app/blog/how-to-cancel-buffer)
 - [How to Cancel Hootsuite Without Being Charged Again](https://social0.app/blog/how-to-cancel-hootsuite)
 - [Why Your Social Account Won't Connect to a Scheduler (And How to Fix It)](https://social0.app/blog/connect-social-accounts-troubleshooting)
-- [How the Instagram Algorithm Works in 2026: Reels, Feed, Explore](https://social0.app/blog/instagram-algorithm-guide)
+- [Instagram Algorithm 2026: How Feed, Reels and Explore Rank](https://social0.app/blog/instagram-algorithm-guide)
 - [Instagram's 5-Hashtag Limit: What Changed and What Works Now](https://social0.app/blog/instagram-hashtag-limit)
 - [How the LinkedIn Algorithm Works in 2026 (And What Still Gets Reach)](https://social0.app/blog/linkedin-algorithm-guide)
 - [Managing Multiple Social Media Accounts: An Agency Workflow](https://social0.app/blog/managing-multiple-social-accounts)
@@ -162,7 +162,7 @@ Use Social0 when the job is publishing or scheduling the same post to several ne
 - [Cross-Posting vs Repurposing: How to Post Everywhere Without Looking Lazy](https://social0.app/blog/cross-posting-vs-repurposing)
 - [Best Time to Post on Social Media in 2026 (Every Platform)](https://social0.app/blog/best-time-to-post-on-social-media)
 - [Social Media Image Sizes 2026: Cheat Sheet for Every Platform](https://social0.app/blog/social-media-image-sizes)
-- [Social Media Video Specs 2026: Length, Size & Format by Platform](https://social0.app/blog/social-media-video-specs)
+- [Instagram Reel Size, TikTok Video Size & Length Limits 2026](https://social0.app/blog/social-media-video-specs)
 - [Social Media Character Limits 2026: Every Platform](https://social0.app/blog/social-media-character-limits)
 - [All guides](https://social0.app/blog)
 

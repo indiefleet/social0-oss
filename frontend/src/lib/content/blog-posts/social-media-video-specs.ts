@@ -3,11 +3,16 @@ import type { BlogPost } from "../blog-types";
 export const socialMediaVideoSpecs: BlogPost = {
   slug: "social-media-video-specs",
   category: "Platform specs",
-  metaTitle: "Social Media Video Specs 2026: Length, Size & Format by Platform",
+  metaTitle: "Instagram Reel Size, TikTok Video Size & Length Limits 2026",
   metaDescription:
-    "Max video length, file size, aspect ratio, and accepted formats for TikTok, Reels, Shorts, X, LinkedIn, Facebook, Threads, Pinterest, and Bluesky — the limits that actually fail a publish.",
+    "Instagram Reel size, TikTok video size and length limits, plus Shorts, X, LinkedIn and Bluesky: the file size and duration caps that fail a publish.",
   keywords: [
     "social media video specs",
+    "instagram reel size",
+    "tiktok video size",
+    "instagram reels length",
+    "tiktok video length",
+    "youtube shorts video size",
     "social media video size limits",
     "max video length by platform",
     "tiktok video requirements",
@@ -16,11 +21,11 @@ export const socialMediaVideoSpecs: BlogPost = {
     "linkedin video specs",
     "bluesky video limit",
   ],
-  title: "Social media video specs in 2026: length, size, and format by platform",
+  title: "Instagram Reel size, TikTok video size and length limits in 2026",
   excerpt:
     "One 4-minute vertical video is a Reel, a TikTok, a LinkedIn post — and too long for YouTube Shorts and Bluesky. Here is the full spec table, and the three limits that cause most failed publishes.",
   datePublished: "2026-08-12",
-  dateModified: "2026-11-26",
+  dateModified: "2026-12-19",
   readingMinutes: 10,
   body: [
     {
@@ -30,6 +35,43 @@ export const socialMediaVideoSpecs: BlogPost = {
     {
       type: "paragraph",
       text: "The table below is the set of video limits Social0 checks before a publish is allowed out, so a file that will be rejected gets caught in the composer rather than at 9am on a Tuesday.",
+    },
+    {
+      type: "heading",
+      text: "What size should a Reel, TikTok or Short be?",
+    },
+    {
+      type: "paragraph",
+      text: "Export all three at **1080 × 1920 (9:16)**. That one size works as an Instagram Reel, a TikTok and a YouTube Short, so you do not need a separate file per app.",
+    },
+    {
+      type: "table",
+      caption: "Quick answers for the three short-form feeds, as of 2026-12-19.",
+      columns: ["Feed", "Size to export", "Length", "What breaks"],
+      rows: [
+        [
+          "Instagram Reel",
+          "1080 × 1920, 9:16",
+          "Up to 20:00 through the API. Past about 3:00 it stops being recommended to non-followers.",
+          "Over 250 MB through the API",
+        ],
+        [
+          "TikTok",
+          "1080 × 1920, 9:16 (720 × 1280 is the floor)",
+          "Up to 10:00 through the API",
+          "Landscape or under 720p is rejected at upload",
+        ],
+        [
+          "YouTube Short",
+          "1080 × 1920, 9:16 (square also works)",
+          "Up to 3:00",
+          "Over 3:00 uploads as a regular video, not a Short",
+        ],
+      ],
+    },
+    {
+      type: "paragraph",
+      text: "The full table for all nine networks, including file size and format, is next.",
     },
     {
       type: "heading",
@@ -76,7 +118,7 @@ export const socialMediaVideoSpecs: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "The API will accept a Reel up to 20 minutes. But past roughly **3 minutes**, Instagram stops pushing the video to non-followers. It stays on your profile, your existing audience sees it, and your reach graph looks like the post failed. It did not — it was just excluded from discovery.",
+      text: "The API will accept a Reel up to 20 minutes. But past roughly **3 minutes**, Instagram stops pushing the video to non-followers. It stays on your profile, your existing audience sees it, and your reach graph looks like the post failed. It did not — it was just excluded from discovery. How Instagram decides what to recommend is in [the Instagram algorithm guide](/blog/instagram-algorithm-guide).",
     },
     {
       type: "paragraph",
@@ -208,6 +250,35 @@ pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1" \\
     },
     {
       type: "heading",
+      text: "How do you check a video file before you upload it?",
+    },
+    {
+      type: "paragraph",
+      text: "Read the codec, resolution, duration and size with `ffprobe`, which ships with ffmpeg, and compare them to the strictest caps above. This script prints the numbers and flags anything that would fail on TikTok, YouTube Shorts or Bluesky. It only warns, it never changes the file.",
+    },
+    {
+      type: "code",
+      language: "bash",
+      code: `#!/usr/bin/env bash
+# Usage: ./preflight.sh clip.mp4  (needs ffprobe)
+f="$1"
+IFS=, read -r codec w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$f")
+dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+mb=$(( $(wc -c < "$f") / 1048576 ))
+echo "codec=$codec \${w}x\${h} duration=\${dur%.*}s size=\${mb}MB"
+[ "$codec" != "h264" ]  && echo "WARN: $codec, re-encode to H.264"
+[ "$w" -lt 720 ] || [ "$h" -lt 1280 ] && echo "FAIL: under 720x1280, TikTok rejects it"
+[ "$h" -le "$w" ]       && echo "WARN: not vertical, TikTok rejects landscape"
+[ "\${dur%.*}" -gt 180 ] && echo "WARN: over 3:00, not a Short, no Bluesky"
+[ "$mb" -gt 100 ]       && echo "WARN: over 100 MB, Bluesky rejects it"
+exit 0`,
+    },
+    {
+      type: "paragraph",
+      text: "A 1080 × 1920 H.264 clip under 3 minutes prints one line and no warnings. A 640 × 360 landscape clip of 200 seconds trips three of them. We ran it against both on 2026-12-19. The thresholds are the ones in the tables above, so change them if a platform moves its limit.",
+    },
+    {
+      type: "heading",
       text: "Keep the numbers in one place",
     },
     {
@@ -216,6 +287,16 @@ pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1" \\
     },
   ],
   faq: [
+    {
+      question: "What size should an Instagram Reel be?",
+      answer:
+        "1080 × 1920 pixels, 9:16 vertical, as MP4 with H.264 video and AAC audio. The same file works as a TikTok and a YouTube Short. Keep it under 3 minutes if you want Instagram to recommend it to non-followers.",
+    },
+    {
+      question: "What size is a TikTok video?",
+      answer:
+        "1080 × 1920 pixels, 9:16 vertical. TikTok's posting API rejects landscape video and anything under 720 × 1280. Through the API it accepts up to 10 minutes.",
+    },
     {
       question: "What is the maximum video length for each social platform?",
       answer:
