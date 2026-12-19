@@ -12,6 +12,7 @@ import {
   holdCronWork,
   releaseCronWork,
 } from "../lib/claim-cron-work.js";
+import { autoPlugDue } from "../lib/autoplug-due.js";
 import { retryBookingWrite } from "../lib/retry-booking-write.js";
 import { chargeXSpend, refundXSpend } from "@social0/shared/lib/x-spend";
 import { hasXLink } from "@social0/shared/lib/x-link";
@@ -66,8 +67,10 @@ export async function runAutoplugCron() {
     .returning({ id: autoPlugs.id });
   const expired = expiredRows.length;
 
-  // `updated_at` is the last time a run took the plug (stamped just below), so
-  // ordering on it cycles every plug through when there are more than fit.
+  // Only plugs due for a read (see `autoPlugDue`: 15 min on Agency, 30 on the
+  // rest) are taken, so most runs read nothing. `last_checked_at` is when a run
+  // last took the plug (stamped just below), so ordering on it cycles the due
+  // plugs through when there are more than fit.
   const nonExpiredPlugs = await db
     .select({
       ...getTableColumns(autoPlugs),
@@ -76,8 +79,14 @@ export async function runAutoplugCron() {
       accountInPostWorkspace: ACCOUNT_IN_POST_WORKSPACE,
     })
     .from(autoPlugs)
-    .where(and(eq(autoPlugs.status, "watching"), gt(autoPlugs.expiresAt, now)))
-    .orderBy(sql`${autoPlugs.updatedAt} asc nulls first`, autoPlugs.createdAt)
+    .where(
+      and(
+        eq(autoPlugs.status, "watching"),
+        gt(autoPlugs.expiresAt, now),
+        autoPlugDue(now),
+      ),
+    )
+    .orderBy(sql`${autoPlugs.lastCheckedAt} asc nulls first`, autoPlugs.createdAt)
     .limit(AUTOPLUG_BATCH_LIMIT);
 
   if (nonExpiredPlugs.length === 0) {
@@ -103,7 +112,7 @@ export async function runAutoplugCron() {
   // run skips (plan, rate limit, X down) must not hold its place at the head.
   await db
     .update(autoPlugs)
-    .set({ updatedAt: now })
+    .set({ lastCheckedAt: now })
     .where(
       and(
         inArray(

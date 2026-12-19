@@ -414,6 +414,13 @@
       "when": 1799100000000,
       "tag": "0060_x_spend",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1799200000000,
+      "tag": "0061_autoplug_last_checked",
+      "breakpoints": true
     }
   ]
 }

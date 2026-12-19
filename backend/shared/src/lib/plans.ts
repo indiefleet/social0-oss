@@ -237,6 +237,28 @@ const LIMITS_BY_TIER: Record<SubscriptionTier, PlanLimits> = {
   max: MAX_LIMITS,
 };
 
+/**
+ * How often auto-plug reads X for a plug, per plan (every read costs money).
+ * Agency 15 minutes, Creator 30. Legacy plans: Max is priced at Agency's $59,
+ * so 15; Growth and Pro cost less, so 30. Starter and free cannot use
+ * auto-plug; they sit at 30 so a lookup never returns nothing.
+ */
+export const AUTOPLUG_CHECK_MINUTES: Record<SubscriptionTier, number> = {
+  free: 30,
+  starter: 30,
+  growth: 30,
+  creator: 30,
+  pro: 30,
+  agency: 15,
+  max: 15,
+};
+
+export function autoPlugCheckMinutes(
+  tier: SubscriptionTier | null | undefined,
+): number {
+  return AUTOPLUG_CHECK_MINUTES[tier ?? "free"] ?? AUTOPLUG_CHECK_MINUTES.free;
+}
+
 /** Limits for a tier. Agency's account cap is the backstop, not a plan limit. */
 export function getPlanLimits(
   tier: SubscriptionTier | null | undefined,

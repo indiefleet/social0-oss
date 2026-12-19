@@ -43,6 +43,7 @@ vi.mock("@social0/shared", () => ({
   isActiveTier: (tier: string | null | undefined) =>
     tier === "creator" || tier === "agency" || tier === "starter" || tier === "growth" || tier === "pro" || tier === "max",
   getPlanLimits: (tier: string) => ({ allowAutoPlug: tier !== "free" }),
+  AUTOPLUG_CHECK_MINUTES: { free: 30, creator: 30, agency: 15 },
 }));
 vi.mock("@social0/shared/lib/x-spend", () => ({
   chargeXSpend: (...a: unknown[]) => charge(...a),
@@ -330,9 +331,20 @@ describe("runAutoplugCron", () => {
 
     expect(fixture.limit).toBe(AUTOPLUG_BATCH_LIMIT);
     const stamp = writes.find(
-      (w) => w.table === autoPlugs && !("status" in w.values) && "updatedAt" in w.values,
+      (w) => w.table === autoPlugs && !("status" in w.values) && "lastCheckedAt" in w.values,
     );
     expect(stamp).toBeDefined();
+  });
+
+  it("expires a watching plug past its deadline before the due scan", async () => {
+    fixture.plugs = [];
+
+    const result = await runAutoplugCron();
+
+    const expire = writes.find((w) => w.table === autoPlugs && w.values.status === "expired");
+    expect(expire).toBeDefined();
+    expect(result.expired).toBe(0);
+    expect(x.singleTweet).not.toHaveBeenCalled();
   });
 
   /**
@@ -354,7 +366,7 @@ describe("runAutoplugCron", () => {
     expect(result.checked).toBe(0);
     // Not stamped either, so the plugs keep their place in the rotation.
     const stamp = writes.find(
-      (w) => w.table === autoPlugs && !("status" in w.values) && "updatedAt" in w.values,
+      (w) => w.table === autoPlugs && !("status" in w.values) && "lastCheckedAt" in w.values,
     );
     expect(stamp).toBeUndefined();
   });

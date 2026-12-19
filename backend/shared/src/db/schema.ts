@@ -861,6 +861,8 @@ export const autoPlugs = pgTable("auto_plugs", {
   platformPostId: text("platform_post_id").notNull(),
   plugTweetId: text("plug_tweet_id"),
   expiresAt: timestamp("expires_at").notNull(),
+  /** When the cron last took this plug to read X; null = never, so due at once. */
+  lastCheckedAt: timestamp("last_checked_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
