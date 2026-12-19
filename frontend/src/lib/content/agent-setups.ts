@@ -40,7 +40,7 @@ export const FREE_PLAN_FACTS = [
   ["Posts", "10 lifetime posts"],
   ["API, MCP and CLI", "Included on Free"],
   ["API requests", "60 per hour (Creator 1,000, Agency 5,000)"],
-  ["Networks", "X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Pinterest"],
+  ["Networks", "X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon, Pinterest"],
 ] as const;
 
 export const PAID_PLAN_LINE =

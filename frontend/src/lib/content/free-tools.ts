@@ -325,6 +325,6 @@ Here's the setup I use every Monday:
 2. Paste each into Social0
 3. Pick 10 networks, hit schedule
 
-No copy-pasting into 9 apps. No missed days.
+No copy-pasting into 10 apps. No missed days.
 
 What's your Monday routine?`;

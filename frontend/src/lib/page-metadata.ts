@@ -270,7 +270,7 @@ export function staticRouteSeo(pathname: string): PageSeoConfig | null {
         buildPageMetadata({
           title: `${homePageTitle} — Platform features`,
           description:
-            "Explore Social0 features for scheduling and publishing to X, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Threads, and Facebook.",
+            "Explore Social0 features for scheduling and publishing to X, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Mastodon, Threads, and Facebook.",
           path: "/features",
         }) as Record<string, unknown>,
         "/features",

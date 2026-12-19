@@ -244,6 +244,31 @@ export const RESIZER_PLATFORMS: ResizerPlatform[] = [
       privacyFaq,
     ],
   },
+  {
+    slug: "mastodon",
+    name: "Mastodon",
+    metaTitle: "Mastodon Image Resizer: Post, Header, Avatar Sizes (Free) | Social0",
+    metaDescription:
+      "Resize images for Mastodon: 1600x900 post image, 1080x1080 square, 1500x500 header and 400x400 profile photo. Crop or fit, free, nothing uploaded.",
+    formats: [
+      { label: "Post image (16:9)", w: 1600, h: 900 },
+      { label: "Square post", w: 1080, h: 1080 },
+      { label: "Header", w: 1500, h: 500, note: "Mastodon downscales headers to this size." },
+      { label: "Profile photo", w: 400, h: 400, note: "Mastodon downscales avatars to this size." },
+    ],
+    tips: [
+      "Mastodon has no fixed post image size; it downscales anything above 8.3 megapixels, so these are safe, sharp choices.",
+      "You can attach up to 4 images to one post, and each needs to stay under the server's size limit (16 MB on the default setup).",
+      "Add alt text to every image; Mastodon allows up to 1,500 characters and the community expects it.",
+    ],
+    faq: [
+      {
+        question: "What image size should I use on Mastodon?",
+        answer: "Mastodon has no required post image size and downscales images above 8.3 megapixels, so 1600 x 900 px (16:9) or 1080 x 1080 px square both work. The header is downscaled to 1500 x 500 px and the profile photo to 400 x 400 px, each up to 2 MB.",
+      },
+      privacyFaq,
+    ],
+  },
 ];
 
 /**

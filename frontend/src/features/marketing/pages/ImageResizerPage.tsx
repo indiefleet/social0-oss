@@ -26,7 +26,7 @@ type Mode = "cover" | "contain";
 const HUB = {
   metaTitle: "Social Media Image Resizer: Every Platform Size (Free) | Social0",
   metaDescription:
-    "Upload one image and get it sized for Instagram, X, LinkedIn, Facebook, YouTube, TikTok, Pinterest, Threads and Bluesky. Free, nothing uploaded.",
+    "Upload one image and get it sized for Instagram, X, LinkedIn, Facebook, YouTube, TikTok, Pinterest, Threads, Bluesky and Mastodon. Free, nothing uploaded.",
 };
 
 function draw(canvas: HTMLCanvasElement, src: Source, f: ImageFormat, mode: Mode, bg: string, scale = 1) {
@@ -139,7 +139,7 @@ export default function ImageResizerPage() {
 
         <ToolHero title={title} intro={p
               ? `Drop in any image and get every ${p.name} size at once, cropped to fill or fitted with a background. It all runs in your browser.`
-              : "Drop in one image and get it sized for all 9 networks at once, cropped to fill or fitted with a background. It all runs in your browser."} local />
+              : "Drop in one image and get it sized for all 10 networks at once, cropped to fill or fitted with a background. It all runs in your browser."} local />
 
         <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
           <label

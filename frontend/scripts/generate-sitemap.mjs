@@ -331,7 +331,7 @@ const STATIC_ROUTE_META = {
   "/features": {
     title: "Social0 — Platform features",
     description:
-      "Explore Social0 features for scheduling and publishing to X, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Threads, and Facebook.",
+      "Explore Social0 features for scheduling and publishing to X, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Mastodon, Threads, and Facebook.",
   },
   "/alternatives": {
     title: "Social0 alternatives and comparisons",
@@ -365,7 +365,7 @@ const STATIC_ROUTE_META = {
   "/free-tools/image-resizer": {
     title: "Social Media Image Resizer: Every Platform Size (Free) | Social0",
     description:
-      "Upload one image and get it sized for Instagram, X, LinkedIn, Facebook, YouTube, TikTok, Pinterest, Threads and Bluesky. Free, nothing uploaded.",
+      "Upload one image and get it sized for Instagram, X, LinkedIn, Facebook, YouTube, TikTok, Pinterest, Threads, Bluesky and Mastodon. Free, nothing uploaded.",
   },
   ...Object.fromEntries(
     resizerMeta.map((t) => [`/free-tools/image-resizer/${t.slug}`, { title: t.title, description: t.description }]),
@@ -557,6 +557,7 @@ const PLATFORMS = [
   "Facebook Pages",
   "Threads",
   "Bluesky",
+  "Mastodon",
   "Pinterest",
 ];
 

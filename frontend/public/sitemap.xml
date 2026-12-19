@@ -431,6 +431,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://social0.app/free-tools/image-resizer/mastodon</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://social0.app/free-tools/linkedin-text-formatter</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -597,7 +602,7 @@
   </url>
   <url>
     <loc>https://social0.app/blog/social-media-statistics</loc>
-    <lastmod>2026-12-16T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-20T00:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -795,7 +800,7 @@
   </url>
   <url>
     <loc>https://social0.app/blog/social-media-posting-api-guide</loc>
-    <lastmod>2026-09-20T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-20T00:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -831,7 +836,7 @@
   </url>
   <url>
     <loc>https://social0.app/blog/social-media-video-specs</loc>
-    <lastmod>2026-12-19T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-20T00:00:00.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

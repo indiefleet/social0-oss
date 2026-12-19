@@ -25,7 +25,7 @@ export const socialMediaVideoSpecs: BlogPost = {
   excerpt:
     "One 4-minute vertical video is a Reel, a TikTok, a LinkedIn post — and too long for YouTube Shorts and Bluesky. Here is the full spec table, and the three limits that cause most failed publishes.",
   datePublished: "2026-08-12",
-  dateModified: "2026-12-19",
+  dateModified: "2026-12-20",
   readingMinutes: 10,
   body: [
     {
@@ -71,7 +71,7 @@ export const socialMediaVideoSpecs: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "The full table for all nine networks, including file size and format, is next.",
+      text: "The full table for all ten networks, including file size and format, is next.",
     },
     {
       type: "heading",
@@ -97,7 +97,12 @@ export const socialMediaVideoSpecs: BlogPost = {
         ["Pinterest", "15:00", "2 GB", "MP4, MOV"],
         ["Threads", "5:00", "1 GB", "MP4, MOV"],
         ["Bluesky", "3:00", "100 MB", "MP4, MOV, WebM, MPEG"],
+        ["Mastodon", "No set cap", "99 MB (server default)", "MP4, M4V, MOV, WebM"],
       ],
+    },
+    {
+      type: "paragraph",
+      text: "Mastodon's 99 MB is the default file limit in [Mastodon's posting docs](https://docs.joinmastodon.org/user/posting/), which also state no video length cap. Each server can set its own limit, and Social0 checks against the limit of the server you connect.",
     },
     {
       type: "callout",
@@ -206,7 +211,7 @@ export const socialMediaVideoSpecs: BlogPost = {
       ordered: true,
       items: [
         "**Duration over the hard cap.** A 4-minute video is fine on TikTok, LinkedIn and Threads, too long to be a YouTube Short, and well over on Bluesky.",
-        "**File size over the cap.** A 200 MB export clears Instagram and dies on Bluesky's 100 MB ceiling. Size caps vary by a factor of fifty across these nine networks.",
+        "**File size over the cap.** A 200 MB export clears Instagram and dies on Bluesky's 100 MB ceiling. Size caps vary by a factor of fifty across these ten networks.",
         "**Wrong aspect ratio for the surface.** A landscape video sent to TikTok is rejected, not letterboxed.",
         "**Token expired mid-upload.** Long uploads are exactly when a stale OAuth token surfaces. This is a reconnect, not a retry — retrying the same job fails identically.",
         "**Daily publishing quota.** Instagram caps API-published posts per account in a rolling 24-hour window. Covered in [the Instagram API rate limits guide](/blog/instagram-api-rate-limits).",
@@ -246,7 +251,7 @@ pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1" \\
     },
     {
       type: "paragraph",
-      text: "Keep it under 3 minutes and that single file is valid on all nine networks in this guide. `-movflags +faststart` matters more than it looks: it moves the metadata to the front of the file so platforms can begin processing before the whole upload lands.",
+      text: "Keep it under 3 minutes and that single file is valid on all ten networks in this guide. `-movflags +faststart` matters more than it looks: it moves the metadata to the front of the file so platforms can begin processing before the whole upload lands.",
     },
     {
       type: "heading",
@@ -271,6 +276,7 @@ echo "codec=$codec \${w}x\${h} duration=\${dur%.*}s size=\${mb}MB"
 [ "$h" -le "$w" ]       && echo "WARN: not vertical, TikTok rejects landscape"
 [ "\${dur%.*}" -gt 180 ] && echo "WARN: over 3:00, not a Short, no Bluesky"
 [ "$mb" -gt 100 ]       && echo "WARN: over 100 MB, Bluesky rejects it"
+[ "$mb" -gt 99 ]        && echo "WARN: over 99 MB, a default Mastodon server rejects it"
 exit 0`,
     },
     {
@@ -305,7 +311,7 @@ exit 0`,
     {
       question: "What video format works on every social platform?",
       answer:
-        "MP4 with H.264 video and AAC audio. It is accepted everywhere without exception. Export at 1080×1920 for vertical content, keep it under 3 minutes and under 100 MB, and the same file is valid on all nine major networks.",
+        "MP4 with H.264 video and AAC audio. It is accepted everywhere without exception. Export at 1080×1920 for vertical content, keep it under 3 minutes and under 99 MB, and the same file is valid on all ten major networks.",
     },
     {
       question: "Why does Instagram limit reach on videos over 3 minutes?",
@@ -320,7 +326,7 @@ exit 0`,
     {
       question: "Which platform has the smallest video file size limit?",
       answer:
-        "Bluesky at 100 MB, followed by Instagram at 250 MB through its API and TikTok at about 288 MB. YouTube is the most generous at 256 GB, then LinkedIn at 5 GB. If Bluesky is in your cross-post selection, it sets the ceiling.",
+        "Mastodon at 99 MB by default and Bluesky at 100 MB, followed by Instagram at 250 MB through its API and TikTok at about 288 MB. YouTube is the most generous at 256 GB, then LinkedIn at 5 GB. If either is in your cross-post selection, it sets the ceiling.",
     },
   ],
   relatedPaths: [

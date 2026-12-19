@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:53:52.803Z",
+  "generatedAt": "2026-12-19T19:15:42.053Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -127,7 +127,7 @@
     },
     "/features": {
       "title": "Social0 — Platform features",
-      "description": "Explore Social0 features for scheduling and publishing to X, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Threads, and Facebook."
+      "description": "Explore Social0 features for scheduling and publishing to X, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Mastodon, Threads, and Facebook."
     },
     "/alternatives": {
       "title": "Social0 alternatives and comparisons",
@@ -275,7 +275,7 @@
     },
     "/free-tools/image-resizer": {
       "title": "Social Media Image Resizer: Every Platform Size (Free) | Social0",
-      "description": "Upload one image and get it sized for Instagram, X, LinkedIn, Facebook, YouTube, TikTok, Pinterest, Threads and Bluesky. Free, nothing uploaded."
+      "description": "Upload one image and get it sized for Instagram, X, LinkedIn, Facebook, YouTube, TikTok, Pinterest, Threads, Bluesky and Mastodon. Free, nothing uploaded."
     },
     "/free-tools/image-resizer/instagram": {
       "title": "Instagram Image Resizer: Post, Story, Reel Sizes (Free) | Social0",
@@ -312,6 +312,10 @@
     "/free-tools/image-resizer/bluesky": {
       "title": "Bluesky Image Resizer: Post and Banner Sizes (Free) | Social0",
       "description": "Resize images for Bluesky: 1200x675 post image, 1080x1080 square and 3000x1000 profile banner. Crop or fit, free, nothing uploaded."
+    },
+    "/free-tools/image-resizer/mastodon": {
+      "title": "Mastodon Image Resizer: Post, Header, Avatar Sizes (Free) | Social0",
+      "description": "Resize images for Mastodon: 1600x900 post image, 1080x1080 square, 1500x500 header and 400x400 profile photo. Crop or fit, free, nothing uploaded."
     },
     "/refund": {
       "title": "Refund & Cancellation Policy | Social0",
@@ -774,7 +778,7 @@
       "title": "Social Media Statistics 2026: Usage, Posting Times, API Limits",
       "description": "Sourced social media statistics for 2026: global users, US platform use, best posting times, API posting limits, character limits, and AI adoption, plus the Social0 Index.",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16"
+      "dateModified": "2026-12-20"
     },
     "can-you-schedule-instagram-stories": {
       "title": "Can You Schedule Instagram Stories? Yes, Here's How (2026)",
@@ -970,9 +974,9 @@
     },
     "social-media-posting-api-guide": {
       "title": "Social Media Posting API: A Developer's Guide (2026)",
-      "description": "What it takes to publish programmatically to Instagram, X, LinkedIn, TikTok, and YouTube — auth models, app review, rate limits, and when to use a unified API instead of building nine integrations.",
+      "description": "What it takes to publish programmatically to Instagram, X, LinkedIn, TikTok, and YouTube — auth models, app review, rate limits, and when to use a unified API instead of building ten integrations.",
       "datePublished": "2026-09-09",
-      "dateModified": "2026-09-20"
+      "dateModified": "2026-12-20"
     },
     "social-media-content-calendar": {
       "title": "How to Build a Social Media Content Calendar That You'll Actually Use",
@@ -1008,7 +1012,7 @@
       "title": "Instagram Reel Size, TikTok Video Size & Length Limits 2026",
       "description": "Instagram Reel size, TikTok video size and length limits, plus Shorts, X, LinkedIn and Bluesky: the file size and duration caps that fail a publish.",
       "datePublished": "2026-08-12",
-      "dateModified": "2026-12-19"
+      "dateModified": "2026-12-20"
     },
     "social-media-character-limits": {
       "title": "Social Media Character Limits 2026: Every Platform",

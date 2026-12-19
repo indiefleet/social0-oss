@@ -48,8 +48,9 @@ available over a REST API, a CLI, and an MCP server for AI agents.
 | YouTube | Google OAuth | Videos and Shorts | ✅ | ✅ | n/a |
 | Pinterest | Pinterest OAuth | Pins with board picker | ✅ | n/a | n/a |
 | Bluesky | Handle + app password | Text, images, video | ✅ | ✅ | ✅ |
+| Mastodon | OAuth 2 (per server) | Text, images, video | - | - | - |
 
-✅ live · ⏳ built, waiting on the platform's App Review · n/a no public API for it
+✅ live · ⏳ built, waiting on the platform's App Review · n/a no public API for it · - not offered yet
 
 Publishing works on every platform above. Read features are gated per platform in
 [`live-platforms.ts`](backend/server/src/lib/live-platforms.ts), which is the single source of

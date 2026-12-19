@@ -6,7 +6,7 @@
     <atom:link href="https://social0.app/feed.xml" rel="self" type="application/rss+xml" />
     <description>Platform specs, publishing strategy, and AI agent workflows for multi-platform social media publishing.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>Social Media Statistics 2026: Usage, Posting Times, API Limits</title>
       <link>https://social0.app/blog/social-media-statistics</link>
@@ -242,7 +242,7 @@
       <title>Social Media Posting API: A Developer's Guide (2026)</title>
       <link>https://social0.app/blog/social-media-posting-api-guide</link>
       <guid isPermaLink="true">https://social0.app/blog/social-media-posting-api-guide</guid>
-      <description>What it takes to publish programmatically to Instagram, X, LinkedIn, TikTok, and YouTube — auth models, app review, rate limits, and when to use a unified API instead of building nine integrations.</description>
+      <description>What it takes to publish programmatically to Instagram, X, LinkedIn, TikTok, and YouTube — auth models, app review, rate limits, and when to use a unified API instead of building ten integrations.</description>
       <pubDate>Wed, 09 Sep 2026 00:00:00 GMT</pubDate>
     </item>
     <item>

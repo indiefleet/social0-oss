@@ -269,7 +269,7 @@ function resizerHubPage(): CrawlerPage {
     (p) => `<h2><a href="${SITE}${resizerPath(p.slug)}">${esc(p.name)}</a></h2><ul>${p.formats.map((f) => `<li>${esc(f.label)}: ${f.w} x ${f.h} px</li>`).join("")}</ul>`,
   ).join("");
   const html = article(
-    `<h1>Social Media Image Resizer</h1><p>Drop in one image and get it sized for all 9 networks at once, cropped to fill or fitted with a background. It runs in your browser, so nothing is uploaded.</p>${sections}` +
+    `<h1>Social Media Image Resizer</h1><p>Drop in one image and get it sized for all 10 networks at once, cropped to fill or fitted with a background. It runs in your browser, so nothing is uploaded.</p>${sections}` +
       `<p><a href="${SITE}/free-tools">All free tools</a> · <a href="${SITE}/pricing">Social0 pricing</a></p>`,
   );
   return { html, faqs: [] };
@@ -320,7 +320,7 @@ function featuresHubPage(): CrawlerPage {
     (f) => `<li><a href="${SITE}/features/${f.slug}">${esc(f.heroHeadline)}</a>: ${inline(f.heroSubheadline)}</li>`,
   ).join("");
   const html = article(
-    `<h1>Scheduling for every platform you use</h1><p>One composer for X, LinkedIn, Instagram, TikTok, YouTube, Pinterest, Threads, Bluesky and Facebook Pages.</p>` +
+    `<h1>Scheduling for every platform you use</h1><p>One composer for X, LinkedIn, Instagram, TikTok, YouTube, Pinterest, Threads, Bluesky, Mastodon and Facebook Pages.</p>` +
       `<h2>Platform schedulers</h2><ul>${items}</ul>` +
       `<p><a href="${SITE}/pricing">Pricing</a> · <a href="${SITE}/tools">Tools</a> · <a href="${SITE}/">Social0</a></p>`,
   );

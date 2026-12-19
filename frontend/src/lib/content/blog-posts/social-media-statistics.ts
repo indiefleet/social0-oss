@@ -11,6 +11,7 @@ const IG_API =
   "https://developers.facebook.com/docs/instagram-platform/content-publishing/";
 const THREADS_API = "https://developers.facebook.com/docs/threads/posts/";
 const X_API = "https://docs.x.com/x-api/fundamentals/rate-limits";
+const MASTODON_DOCS = "https://docs.joinmastodon.org/user/posting/";
 const YT_API = "https://developers.google.com/youtube/v3/determine_quota_cost";
 
 export const socialMediaStatistics: BlogPost = {
@@ -30,14 +31,14 @@ export const socialMediaStatistics: BlogPost = {
   ],
   title: "Social media statistics 2026: usage, posting times, API limits and AI",
   excerpt:
-    "Every number on this page links to the page it came from, with the year. Headline stats first, then scheduling, platform posting limits, creator and agency AI usage, and the Social0 Index of the limits we enforce across nine networks.",
+    "Every number on this page links to the page it came from, with the year. Headline stats first, then scheduling, platform posting limits, creator and agency AI usage, and the Social0 Index of the limits we enforce across ten networks.",
   datePublished: "2026-12-16",
-  dateModified: "2026-12-16",
+  dateModified: "2026-12-20",
   readingMinutes: 8,
   body: [
     {
       type: "callout",
-      title: "Last updated 16 December 2026",
+      title: "Last updated 20 December 2026",
       text: "Each stat names its source and year and links to the page we read. Where a source page did not state a number, we left it out rather than estimate it. See the methodology at the end.",
     },
     {
@@ -58,7 +59,7 @@ export const socialMediaStatistics: BlogPost = {
         `**250** published posts per rolling 24 hours is the Threads API cap. ([Meta, 2026](${THREADS_API}))`,
         `**100** API-published posts per 24 hours is the Instagram cap. ([Meta, 2026](${IG_API}))`,
         `**95%** of social media professionals use AI in their work and **74%** use it every day. ([Metricool 2026 AI Report](${METRICOOL}))`,
-        `**225.7x** is the gap between the tightest and loosest caption limits across nine networks (280 to 63,206 characters). ([Social0 Index 2026](#the-social0-index-2026))`,
+        `**225.7x** is the gap between the tightest and loosest caption limits across ten networks (280 to 63,206 characters). ([Social0 Index 2026](#the-social0-index-2026))`,
       ],
     },
     {
@@ -216,12 +217,20 @@ export const socialMediaStatistics: BlogPost = {
         ["Bluesky", "300", "3 min"],
         ["Threads", "500", "5 min"],
         ["Pinterest", "500", "15 min"],
+        ["Mastodon", "500 (server default)", "No set cap (99 MB file limit)"],
         ["Instagram", "2,200", "20 min"],
         ["LinkedIn", "3,000", "10 min"],
         ["TikTok", "4,000 (photo posts)", "10 min"],
         ["YouTube", "5,000", "5 min"],
         ["Facebook", "63,206", "10 min"],
       ],
+    },
+    {
+      type: "paragraph",
+      text:
+        "Mastodon's 500 characters is the default in [Mastodon's posting docs](" +
+        MASTODON_DOCS +
+        "), read on 20 December 2026. Each server can set its own limit, and Social0 uses the limit of the server you connect. The docs state a 99 MB video file limit and no video length cap.",
     },
     {
       type: "heading",
@@ -237,7 +246,7 @@ export const socialMediaStatistics: BlogPost = {
         "Social0 Index 2026. Source: Social0 platform limits, December 2026.",
       columns: ["Measure", "Value", "How it is computed"],
       rows: [
-        ["Networks covered", "9", "Count of platforms in the composer config"],
+        ["Networks covered", "10", "Count of platforms in the composer config"],
         [
           "Caption ceiling spread",
           "225.7x",
@@ -245,29 +254,29 @@ export const socialMediaStatistics: BlogPost = {
         ],
         [
           "Networks capped at 500 characters or fewer",
-          "4 of 9",
-          "X, Bluesky, Threads, Pinterest",
+          "5 of 10",
+          "X, Bluesky, Threads, Pinterest, Mastodon",
         ],
         [
           "Median caption limit",
-          "2,200 characters",
-          "Middle value of the nine limits",
+          "1,350 characters",
+          "Average of the 5th and 6th of the ten limits (500 and 2,200)",
         ],
         [
           "Longest video ceiling versus shortest",
           "8.6x",
-          "20 min (Instagram) divided by 2 min 20 s (X, free)",
+          "20 min (Instagram) divided by 2 min 20 s (X, free); Mastodon has no set duration cap, so it is left out",
         ],
         [
           "Networks capped at 5 minutes of video or less",
-          "4 of 9",
-          "X, Bluesky, Threads, YouTube",
+          "4 of 10",
+          "X, Bluesky, Threads, YouTube (Mastodon states no cap)",
         ],
       ],
     },
     {
       type: "paragraph",
-      text: "In practice: a single caption has to be 280 characters or fewer to publish unchanged to all nine networks. Anything longer needs per-network text, which is the trade-off covered in [cross-posting vs repurposing](/blog/cross-posting-vs-repurposing).",
+      text: "In practice: a single caption has to be 280 characters or fewer to publish unchanged to all ten networks. Anything longer needs per-network text, which is the trade-off covered in [cross-posting vs repurposing](/blog/cross-posting-vs-repurposing).",
     },
     {
       type: "heading",
@@ -322,7 +331,7 @@ export const socialMediaStatistics: BlogPost = {
     {
       type: "list",
       items: [
-        "Every third-party figure was read on the linked source page on 16 December 2026. Years in brackets are the survey or publication year the source states.",
+        "Every third-party figure was read on the linked source page on 16 December 2026 (Mastodon on 20 December 2026). Years in brackets are the survey or publication year the source states.",
         "Primary sources are used where they exist: platform developer documentation for limits, Pew Research Center for US usage, DataReportal for global reach.",
         "Sprout Social and Buffer measure engagement differently and in different time zone conventions, so their hours are shown side by side, not merged.",
         "The Social0 Index uses only Social0's own configured platform limits, no user data. Platform limits change without notice; treat a live API error as the truth.",
@@ -355,7 +364,7 @@ export const socialMediaStatistics: BlogPost = {
     {
       question: "What is the Social0 Index?",
       answer:
-        "A set of figures computed from the platform limits Social0 enforces across nine networks, such as the 225.7x gap between the tightest caption limit (280) and the loosest (63,206).",
+        "A set of figures computed from the platform limits Social0 enforces across ten networks, such as the 225.7x gap between the tightest caption limit (280) and the loosest (63,206).",
     },
   ],
   relatedPaths: [

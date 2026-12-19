@@ -5,7 +5,7 @@ export const socialMediaPostingApiGuide: BlogPost = {
   category: "Engineering",
   metaTitle: "Social Media Posting API: A Developer's Guide (2026)",
   metaDescription:
-    "What it takes to publish programmatically to Instagram, X, LinkedIn, TikTok, and YouTube — auth models, app review, rate limits, and when to use a unified API instead of building nine integrations.",
+    "What it takes to publish programmatically to Instagram, X, LinkedIn, TikTok, and YouTube — auth models, app review, rate limits, and when to use a unified API instead of building ten integrations.",
   keywords: [
     "social media posting api",
     "social media api",
@@ -16,14 +16,14 @@ export const socialMediaPostingApiGuide: BlogPost = {
   ],
   title: "Social media posting API: a developer's guide",
   excerpt:
-    "Nine networks, five auth models, three review processes, and a different failure taxonomy each. An honest account of what building direct integrations costs — and how to decide whether to.",
+    "Ten networks, six auth models, three review processes, and a different failure taxonomy each. An honest account of what building direct integrations costs — and how to decide whether to.",
   datePublished: "2026-09-09",
-  dateModified: "2026-09-20",
+  dateModified: "2026-12-20",
   readingMinutes: 13,
   body: [
     {
       type: "paragraph",
-      text: "Publishing a post through an API looks like a solved problem until you try it. The first integration takes a week. The ninth takes a month, because by then you are maintaining eight others that keep changing underneath you.",
+      text: "Publishing a post through an API looks like a solved problem until you try it. The first integration takes a week. The tenth takes a month, because by then you are maintaining nine others that keep changing underneath you.",
     },
     {
       type: "paragraph",
@@ -35,7 +35,7 @@ export const socialMediaPostingApiGuide: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "There is no single pattern. Five distinct models across nine networks:",
+      text: "There is no single pattern. Six distinct models across ten networks:",
     },
     {
       type: "table",
@@ -60,6 +60,11 @@ export const socialMediaPostingApiGuide: BlogPost = {
           "OAuth 2.0 + PKCE",
           "TikTok",
           "Login Kit with PKCE. Separate app products for posting versus messaging.",
+        ],
+        [
+          "OAuth 2.0, registered per server",
+          "Mastodon",
+          "Every server is its own authorization server. You register an app on the user's server (`POST /api/v1/apps`) before the authorization code flow, so client credentials are per server, not per product. PKCE is supported from Mastodon 4.3.0.",
         ],
         [
           "App password / BYOK",
@@ -89,7 +94,7 @@ export const socialMediaPostingApiGuide: BlogPost = {
         "**YouTube:** Google OAuth verification, plus a security assessment if you request sensitive scopes. The slowest of the set when it applies.",
         "**X:** Tiered paid access. The free tier is not usable for a real publishing product.",
         "**LinkedIn:** Partner programme access for some post types; basic member posting is more accessible.",
-        "**Bluesky and Pinterest:** The least friction. Bluesky in particular has no review at all.",
+        "**Bluesky, Mastodon and Pinterest:** The least friction. Bluesky has no review at all, and Mastodon only asks you to register an app on each server.",
       ],
     },
     {
@@ -141,11 +146,11 @@ POST /{ig-user-id}/media_publish
     },
     {
       type: "subheading",
-      text: "Direct multipart (LinkedIn, Facebook, Pinterest, Bluesky)",
+      text: "Direct multipart (LinkedIn, Facebook, Pinterest, Bluesky, Mastodon)",
     },
     {
       type: "paragraph",
-      text: "Register an upload, PUT the bytes, reference the returned asset id in the post. Closest to what people expect, though LinkedIn's asset registration has its own quirks.",
+      text: "Register an upload, PUT the bytes, reference the returned asset id in the post. Closest to what people expect, though LinkedIn's asset registration has its own quirks. On Mastodon, video comes back as `202 Accepted` and you poll the media until it is processed ([Mastodon docs](https://docs.joinmastodon.org/methods/media/)).",
     },
     {
       type: "heading",
@@ -163,6 +168,10 @@ POST /{ig-user-id}/media_publish
         ["LinkedIn", "Daily per-member and per-application throttles."],
         ["TikTok", "Per-user daily posting caps."],
         ["YouTube", "A daily quota in cost units, where an upload is expensive."],
+        [
+          "Mastodon",
+          "Fixed windows per account: 300 calls per 5 minutes and 30 media uploads per 30 minutes ([Mastodon docs](https://docs.joinmastodon.org/api/rate-limits/)).",
+        ],
       ],
     },
     {
@@ -197,7 +206,7 @@ POST /{ig-user-id}/media_publish
     },
     {
       type: "paragraph",
-      text: "A realistic figure for a production-grade direct integration across nine networks is several engineer-months up front, plus ongoing maintenance as platforms deprecate endpoints — which they do, on their schedule, not yours.",
+      text: "A realistic figure for a production-grade direct integration across ten networks is several engineer-months up front, plus ongoing maintenance as platforms deprecate endpoints — which they do, on their schedule, not yours.",
     },
     {
       type: "heading",
@@ -220,7 +229,7 @@ POST /{ig-user-id}/media_publish
           "You need the common 90%: text, image, video, threads, scheduling.",
         ],
         [
-          "You have the headcount to own nine integrations indefinitely.",
+          "You have the headcount to own ten integrations indefinitely.",
           "You would rather spend that headcount on your actual product.",
         ],
         [
@@ -231,7 +240,7 @@ POST /{ig-user-id}/media_publish
     },
     {
       type: "paragraph",
-      text: "A unified API collapses nine auth models, nine media pipelines, and nine review processes into one HTTP surface. Social0's [`/v1` API](/tools/api) is that surface — create a post, attach media, publish or schedule, poll the job, and receive [webhooks](/tools/webhooks) when each platform finishes.",
+      text: "A unified API collapses ten sets of auth, media handling and review into one HTTP surface. Social0's [`/v1` API](/tools/api) is that surface — create a post, attach media, publish or schedule, poll the job, and receive [webhooks](/tools/webhooks) when each platform finishes.",
     },
     {
       type: "code",
@@ -251,7 +260,7 @@ POST /{ig-user-id}/media_publish
     },
     {
       type: "cta",
-      text: "One API for nine networks, with webhooks and an OpenAPI spec.",
+      text: "One API for ten networks, with webhooks and an OpenAPI spec.",
       href: "/tools/api",
       label: "Read the API docs",
     },
@@ -285,7 +294,7 @@ POST /{ig-user-id}/media_publish
     {
       question: "Should I use a unified social media API or build direct integrations?",
       answer:
-        "Build direct if publishing is your core product or you need platform-specific capabilities a unified layer abstracts away. Use a unified API if publishing is a feature of something else — it collapses nine auth models, media pipelines, and review processes into one HTTP surface.",
+        "Build direct if publishing is your core product or you need platform-specific capabilities a unified layer abstracts away. Use a unified API if publishing is a feature of something else — it collapses ten sets of auth, media handling and review into one HTTP surface.",
     },
     {
       question: "Why do social media API tokens keep expiring?",
