@@ -250,6 +250,7 @@ async function deliverToSubscription(
   sub: DeliverableSubscription,
   payload: WebhookPayload,
   body: string,
+  maxAttempts = MAX_ATTEMPTS,
 ): Promise<WebhookDeliveryOutcome> {
   const startedAt = Date.now();
   const outcome = (
@@ -301,20 +302,20 @@ async function deliverToSubscription(
   };
 
   let attempt = 1;
-  for (; attempt <= MAX_ATTEMPTS; attempt++) {
+  for (; attempt <= maxAttempts; attempt++) {
     last = await attemptDelivery(sub.url, secret, payload, body);
 
     if (last.error === null) {
       return outcome("delivered", attempt, last.responseStatus, null);
     }
     if (!last.retryable) break;
-    if (attempt === MAX_ATTEMPTS) break;
+    if (attempt === maxAttempts) break;
     await sleep(RETRY_BACKOFF_MS[attempt - 1] ?? 1_000);
   }
 
   return outcome(
     "failed",
-    Math.min(attempt, MAX_ATTEMPTS),
+    Math.min(attempt, maxAttempts),
     last.responseStatus,
     last.error,
   );
@@ -492,6 +493,8 @@ export async function sendWebhookTestDelivery(
     sub,
     payload,
     JSON.stringify(payload),
+    // One try: a test is awaited by an MCP/HTTP caller that gives up after ~30s.
+    1,
   );
   await recordDelivery(sub.userId, outcome);
   return outcome;

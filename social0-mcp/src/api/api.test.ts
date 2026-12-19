@@ -201,6 +201,19 @@ describe("rate limit wording", () => {
     assert.equal(calls.length, 2);
   });
 
+  it("does not sleep through a long Retry-After (host proxy would time out)", async () => {
+    responses.push(
+      jsonResponse(
+        { error: { code: "rate_limit_exceeded", message: "Too many requests." } },
+        { status: 429, headers: { "Retry-After": "60" } },
+      ),
+    );
+    const started = Date.now();
+    await assert.rejects(getOverview({}), (e: unknown) => e instanceof Social0ApiError && e.retryAfterSec === 60);
+    assert.equal(calls.length, 1);
+    assert.ok(Date.now() - started < 2000);
+  });
+
   it("still names a wait when the header is missing", () => {
     const err = new Social0ApiError("Too many requests.", 429);
     assert.match(err.toToolMessage(), /Wait about a minute/);

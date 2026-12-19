@@ -57,6 +57,9 @@ export function retryAfterSeconds(header: string | null): number | undefined {
   return Math.max(1, Math.ceil(ms / 1000));
 }
 
+/** Longest 429 wait we sleep through inside one tool call. */
+const MAX_RETRY_SLEEP_MS = 4000;
+
 type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 interface RequestOptions {
@@ -227,9 +230,13 @@ export class Social0ApiClient {
         if (response.status === 429 && attempt < config.maxRetries) {
           const retryAfter = parseRetryAfterMs(response.headers.get("retry-after"));
           const backoff = retryAfter ?? Math.min(1000 * 2 ** attempt, 8000);
-          attempt += 1;
-          await sleep(backoff);
-          continue;
+          // Sleeping past a few seconds holds the host's HTTP request open until
+          // its proxy gives up (ReadTimeout). Fail fast so the tool says "retry after N s".
+          if (backoff <= MAX_RETRY_SLEEP_MS) {
+            attempt += 1;
+            await sleep(backoff);
+            continue;
+          }
         }
 
         if (!response.ok) {
