@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:09:36.363Z",
+  "generatedAt": "2026-12-19T18:28:49.902Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -412,7 +412,7 @@
     },
     "later": {
       "title": "Later Alternatives with a Free Plan, X and Bluesky | Social0",
-      "description": "Want a free Later alternative? Later has a 14-day trial and no X or Bluesky. Social0 is free for 3 accounts on 9 networks, or $29/mo for 15."
+      "description": "Want a free Later alternative? Later has a 14-day trial and no X or Bluesky. Social0 is free for 3 accounts on 10 networks, or $29/mo for 15."
     },
     "metricool": {
       "title": "Metricool Alternatives: Free X + LinkedIn, API on Every Plan | Social0",
@@ -424,7 +424,7 @@
     },
     "sprout-social": {
       "title": "Sprout Social Alternative - Social0 | Focused Scheduling",
-      "description": "Sprout Social alternative for creators who need scheduling and publishing without enterprise suites or heavy onboarding."
+      "description": "Sprout Social alternative: Social0 is $29/mo for 15 accounts on 10 networks, with API, MCP and CLI on every plan. Free to start."
     },
     "ayrshare": {
       "title": "Ayrshare Alternative: Social Media API From $0 | Social0",
@@ -444,15 +444,15 @@
     },
     "blotato": {
       "title": "Blotato Alternative With Unlimited Scheduled Posts | Social0",
-      "description": "Blotato caps queued posts (200 on Starter) and its trial needs a card and excludes the API. Social0: free plan with API and MCP, unlimited posts on paid plans."
+      "description": "Blotato caps queued posts (200 on Solo) and its trial excludes the API and MCP. Social0: free plan with API and MCP, unlimited posts on paid plans."
     },
     "postflow": {
       "title": "PostFlow Alternatives: Unlimited X Posts + MCP | Social0",
-      "description": "PostFlow starts at $12/mo but charges credits past a few X posts a day. Social0: free plan, API and MCP included, unlimited posts on paid plans."
+      "description": "PostFlow starts at $12/mo but charges credits past 10 X posts a day on Solo. Social0: free plan, API, MCP and CLI, unlimited posts on paid plans."
     },
     "planoly": {
       "title": "Planoly Alternatives: 15 Accounts for $29, API + MCP | Social0",
-      "description": "Planoly is $14/mo for 1 social set and adds $8-10 per extra set. Social0: free plan, 15 accounts for $29/mo, unlimited posts, API, MCP and CLI on every plan."
+      "description": "Planoly Starter is $24/mo for 1 social set; extra sets are $8-10 on higher plans. Social0: free plan, 15 accounts for $29/mo, API, MCP and CLI."
     },
     "upload-post": {
       "title": "Upload-Post Alternative: Free API, MCP and CLI | Social0",
@@ -460,254 +460,254 @@
     },
     "agorapulse": {
       "title": "Agorapulse Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Agorapulse alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Agorapulse alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "coschedule": {
       "title": "CoSchedule Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a CoSchedule alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a CoSchedule alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "eclincher": {
       "title": "eClincher Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a eClincher alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a eClincher alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "heyorca": {
       "title": "HeyOrca Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a HeyOrca alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a HeyOrca alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "hopper-hq": {
       "title": "Hopper HQ Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Hopper HQ alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Hopper HQ alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "iconosquare": {
       "title": "Iconosquare Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Iconosquare alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Iconosquare alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "kontentino": {
       "title": "Kontentino Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Kontentino alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Kontentino alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "loomly": {
       "title": "Loomly Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Loomly alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Loomly alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "meetedgar": {
       "title": "MeetEdgar Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a MeetEdgar alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a MeetEdgar alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "napoleoncat": {
       "title": "NapoleonCat Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a NapoleonCat alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a NapoleonCat alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "pallyy": {
       "title": "Pallyy Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Pallyy alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Pallyy alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "planable": {
       "title": "Planable Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Planable alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Planable alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "post-planner": {
       "title": "Post Planner Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Post Planner alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Post Planner alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "recurpost": {
       "title": "RecurPost Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a RecurPost alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a RecurPost alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "sendible": {
       "title": "Sendible Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Sendible alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Sendible alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "sked-social": {
       "title": "Sked Social Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Sked Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Sked Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "socialbee": {
       "title": "SocialBee Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a SocialBee alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a SocialBee alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "socialpilot": {
       "title": "SocialPilot Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a SocialPilot alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a SocialPilot alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "sprinklr": {
       "title": "Sprinklr Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Sprinklr alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Sprinklr alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "statusbrew": {
       "title": "Statusbrew Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Statusbrew alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Statusbrew alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "tailwind": {
       "title": "Tailwind Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Tailwind alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Tailwind alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "vista-social": {
       "title": "Vista Social Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Vista Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Vista Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "zoho-social": {
       "title": "Zoho Social Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Zoho Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Zoho Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "bardeen": {
       "title": "Bardeen Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Bardeen alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Bardeen alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "brandwatch": {
       "title": "Brandwatch Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Brandwatch alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Brandwatch alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "contentstudio": {
       "title": "ContentStudio Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a ContentStudio alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a ContentStudio alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "creasquare": {
       "title": "Creasquare Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Creasquare alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Creasquare alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "dlvr-it": {
       "title": "dlvr.it Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a dlvr.it alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a dlvr.it alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "fedica": {
       "title": "Fedica Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Fedica alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Fedica alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "followr": {
       "title": "Followr Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Followr alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Followr alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "hookle": {
       "title": "Hookle Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Hookle alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Hookle alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "missinglettr": {
       "title": "Missinglettr Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Missinglettr alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Missinglettr alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "mixpost": {
       "title": "Mixpost Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Mixpost alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Mixpost alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "nuelink": {
       "title": "Nuelink Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Nuelink alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a Nuelink alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "oktopost": {
       "title": "Oktopost Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Oktopost alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Oktopost alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "oneup": {
       "title": "OneUp Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a OneUp alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a OneUp alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "planly": {
       "title": "Planly Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Planly alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Planly alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "postcron": {
       "title": "Postcron Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Postcron alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Postcron alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "postsyncer": {
       "title": "PostSyncer Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a PostSyncer alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a PostSyncer alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "promorepublic": {
       "title": "PromoRepublic Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a PromoRepublic alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a PromoRepublic alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "radaar": {
       "title": "Radaar Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Radaar alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Radaar alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "semrush": {
       "title": "Semrush Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Semrush alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Semrush alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "social-champ": {
       "title": "Social Champ Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Social Champ alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a Social Champ alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "sociality": {
       "title": "Sociality.io Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Sociality.io alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Sociality.io alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "socialkiwi": {
       "title": "SocialKiwi Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a SocialKiwi alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a SocialKiwi alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "socialpika": {
       "title": "SocialPika Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a SocialPika alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a SocialPika alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "storefries": {
       "title": "Storefries Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Storefries alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free."
+      "description": "Looking for a Storefries alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free."
     },
     "taplio": {
       "title": "Taplio Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Taplio alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Taplio alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "the-social-poster": {
       "title": "The Social Poster Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a The Social Poster alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a The Social Poster alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "tweet-hunter": {
       "title": "Tweet Hunter Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Tweet Hunter alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Tweet Hunter alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "typefully": {
       "title": "Typefully Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Typefully alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Typefully alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     },
     "unboxsocial": {
       "title": "Unbox Social Alternative - Social0 | Multi-Platform Scheduler",
-      "description": "Looking for a Unbox Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest - with MCP, API, and CLI for AI agents. Start free.",
+      "description": "Looking for a Unbox Social alternative? Social0 lets you compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Pinterest, and Mastodon - with MCP, API, and CLI for AI agents. Start free.",
       "noindex": true
     }
   },

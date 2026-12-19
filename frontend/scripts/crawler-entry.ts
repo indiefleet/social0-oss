@@ -277,7 +277,7 @@ function resizerHubPage(): CrawlerPage {
 
 function alternativePage(a: AlternativePage): CrawlerPage {
   const rows = a.comparisonRows
-    .map((r) => `<tr><td>${inline(r.feature)}</td><td>${inline(r.social0)}</td><td>${inline(r.competitor)}</td></tr>`)
+    .map((r) => `<tr><td>${inline(r.feature)}</td><td>${inline(r.social0)}</td><td>${inline(r.competitor)}${r.source ? ` <a href="${esc(r.source)}" rel="nofollow">source</a>` : ""}</td></tr>`)
     .join("");
   const table = rows
     ? `<table><thead><tr><th>Feature</th><th>Social0</th><th>${esc(a.competitorName)}</th></tr></thead><tbody>${rows}</tbody></table>`
@@ -288,6 +288,9 @@ function alternativePage(a: AlternativePage): CrawlerPage {
         ? `<h2>Why people switch from ${esc(a.competitorName)}</h2><ul>${a.whySwitch.map((w) => `<li>${inline(w)}</li>`).join("")}</ul>`
         : "") +
       (table ? `<h2>Social0 vs ${esc(a.competitorName)}</h2>${table}` : "") +
+      (a.sources?.length
+        ? `<p>Sources: ${a.sources.map((x) => `<a href="${esc(x.url)}" rel="nofollow">${esc(x.label)}</a>`).join(", ")}</p>`
+        : "") +
       faqHtml(a.faq) +
       `<p><a href="${SITE}/pricing">Social0 pricing</a> · <a href="${SITE}/alternatives">All comparisons</a></p>`,
   );

@@ -196,12 +196,40 @@ export function AlternativeDetailPage() {
                       </td>
                       <td className="py-4 text-muted-foreground">
                         {row.competitor}
+                        {row.source && (
+                          <a
+                            href={row.source}
+                            className="ml-2 text-[12px] underline"
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                          >
+                            source
+                          </a>
+                        )}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            {page.sources && page.sources.length > 0 && (
+              <p className="mt-6 text-[13px] text-muted-foreground">
+                Sources:{" "}
+                {page.sources.map((src, i) => (
+                  <span key={src.url}>
+                    {i > 0 && ", "}
+                    <a
+                      href={src.url}
+                      className="underline"
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                    >
+                      {src.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
         </section>
       )}
