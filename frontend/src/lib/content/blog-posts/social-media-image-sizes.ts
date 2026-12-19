@@ -165,7 +165,7 @@ export const socialMediaImageSizes: BlogPost = {
     },
     {
       type: "cta",
-      text: "Upload once, publish to nine networks in parallel.",
+      text: "Upload once, publish to ten networks in parallel.",
       href: "/features/instagram-scheduler",
       label: "See the Instagram scheduler",
     },
@@ -202,7 +202,7 @@ export const socialMediaImageSizes: BlogPost = {
     {
       question: "What image size works on all social platforms?",
       answer:
-        "1080 × 1080 pixels. A 1:1 square displays without cropping on Instagram, Facebook, X, LinkedIn, Threads, Bluesky, and Pinterest. It is not optimal on any of them individually but it is safe on all of them.",
+        "1080 × 1080 pixels. A 1:1 square displays without cropping on Instagram, Facebook, X, LinkedIn, Threads, Bluesky, Mastodon, and Pinterest. It is not optimal on any of them individually but it is safe on all of them.",
     },
     {
       question: "Should I upload images larger than 1080px wide?",

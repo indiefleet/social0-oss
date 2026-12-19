@@ -31,6 +31,7 @@ import { LimitModal } from "@/components/billing/LimitModal";
 import { AccountsTable } from "./AccountsTable";
 import { AccountDrawer } from "./AccountDrawer";
 import { AGENCY_EXTRA_ACCOUNT_NOTE } from "@/lib/plan-pricing";
+import { AiClientChips } from "@/components/app/AiClientChips";
 import { ConnectAccountDialog } from "./ConnectAccountDialog";
 import { ConnectNotices } from "./ConnectNotices";
 import { DisconnectAccountDialog } from "./DisconnectAccountDialog";
@@ -327,6 +328,21 @@ export function ConnectionsPage() {
           onConnect={(network) => openConnect(network)}
         />
       )}
+
+      <section aria-labelledby="ai-clients-heading" className="space-y-2.5">
+        <div>
+          <h2 id="ai-clients-heading" className="text-[15px] font-semibold text-text">
+            Use Social0 from your AI tool
+          </h2>
+          <p className="text-[13px] text-text-muted">
+            Connect an AI assistant over MCP, API or CLI.{" "}
+            <Link href={dash("agents")} className="font-medium text-accent underline-offset-2 hover:underline">
+              Open setup and API keys
+            </Link>
+          </p>
+        </div>
+        <AiClientChips />
+      </section>
 
       <p className="text-[13px] text-text-muted">
         Having trouble connecting an account?{" "}

@@ -1,6 +1,6 @@
 {
   "name": "Social0",
-  "description": "Multi-platform social media scheduler with MCP, REST API, and CLI. Publish and schedule to X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, and Pinterest.",
+  "description": "Multi-platform social media scheduler with MCP, REST API, and CLI. Publish and schedule to X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon, and Pinterest.",
   "url": "https://mcp.social0.app/mcp",
   "provider": {
     "organization": "Social0",
@@ -18,7 +18,7 @@
     {
       "id": "publish-social-posts",
       "name": "Publish social posts",
-      "description": "Create, schedule, and publish posts across nine social networks. Poll job status with tracking_id.",
+      "description": "Create, schedule, and publish posts across ten social networks. Poll job status with tracking_id.",
       "tags": ["social", "publish", "schedule", "mcp"]
     },
     {

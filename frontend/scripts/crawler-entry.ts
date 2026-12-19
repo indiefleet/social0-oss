@@ -255,7 +255,7 @@ function freeToolsHubPage(): CrawlerPage {
   const tools = STANDALONE_TOOLS.map((t) => `<li><a href="${SITE}${freeToolPath(t.slug)}">${esc(t.name)}</a>: ${esc(t.metaDescription)}</li>`).join("");
   const resizers = RESIZER_PLATFORMS.map((p) => `<li><a href="${SITE}${resizerPath(p.slug)}">${esc(p.name)} image sizes</a>: ${p.formats.map((f) => `${esc(f.label)} ${f.w} x ${f.h}`).join(", ")}</li>`).join("");
   const html = article(
-    `<h1>Free social media tools</h1><p>Small tools that each do one job, free and without an account: check a post against every network's character limit, format LinkedIn text, split a thread, resize images for every platform, cut an Instagram grid or carousel, and make memes and meme videos. Everything runs in your browser, so nothing you upload leaves your device. When a post is ready, Social0 schedules it to X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest and Bluesky in one go.</p>` +
+    `<h1>Free social media tools</h1><p>Small tools that each do one job, free and without an account: check a post against every network's character limit, format LinkedIn text, split a thread, resize images for every platform, cut an Instagram grid or carousel, and make memes and meme videos. Everything runs in your browser, so nothing you upload leaves your device. When a post is ready, Social0 schedules it to X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Bluesky and Mastodon in one go.</p>` +
       `<h2>Writing, video and image tools</h2><ul>${tools}</ul>` +
       `<h2>Post preview and character counters</h2><ul>${counters}</ul>` +
       `<h2><a href="${SITE}${IMAGE_RESIZER_PATH}">Image resizer</a></h2><ul>${resizers}</ul>` +
@@ -308,7 +308,7 @@ function blogHubPage(): CrawlerPage {
     (p) => `<li><a href="${SITE}/blog/${p.slug}">${esc(p.title)}</a>: ${inline(p.excerpt)}</li>`,
   ).join("");
   const html = article(
-    `<h1>Notes on publishing to nine networks at once</h1><p>Platform specs we keep current because our own composer enforces them, strategy that survives a busy month, and the engineering behind reliable scheduled publishing.</p>` +
+    `<h1>Notes on publishing to ten networks at once</h1><p>Platform specs we keep current because our own composer enforces them, strategy that survives a busy month, and the engineering behind reliable scheduled publishing.</p>` +
       `<h2>All guides</h2><ul>${items}</ul>` +
       `<p><a href="${SITE}/features">Platform schedulers</a> · <a href="${SITE}/pricing">Pricing</a> · <a href="${SITE}/">Social0</a></p>`,
   );

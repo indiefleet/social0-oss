@@ -25,11 +25,12 @@ const NETWORKS = [
   { id: "youtube", label: "YouTube" },
   { id: "pinterest", label: "Pinterest" },
   { id: "bluesky", label: "Bluesky" },
+  { id: "mastodon", label: "Mastodon" },
 ] as const;
 
 type NetworkId = (typeof NETWORKS)[number]["id"];
 
-/** One post checked against all 9 networks at once; `focus` puts one network first. */
+/** One post checked against all 10 networks at once; `focus` puts one network first. */
 export default function MultiPosterPage({ slug, focus, keywords }: { slug: string; focus?: NetworkId; keywords: string[] }) {
   const T = STANDALONE_TOOLS.find((t) => t.slug === slug)!;
   const { data: session } = useSession();

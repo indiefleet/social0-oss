@@ -2,7 +2,7 @@
   "name": "Social0",
   "url": "https://social0.app",
   "capabilities": [
-    "Publish one post to up to 9 social networks in parallel",
+    "Publish one post to up to 10 social networks in parallel",
     "Schedule posts with a calendar, drafts, and queue slots",
     "Text, image, video, thread, and carousel content",
     "Bulk image and video scheduling",
@@ -50,5 +50,5 @@
       "extra_account_usd_month": 1
     }
   ],
-  "updated": "2026-12-19T18:09:36.363Z"
+  "updated": "2026-12-19T18:53:52.803Z"
 }

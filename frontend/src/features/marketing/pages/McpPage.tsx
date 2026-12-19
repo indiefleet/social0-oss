@@ -107,7 +107,7 @@ const FAQ = [
   },
   {
     q: "Which platforms can it post to?",
-    a: "X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest: whichever accounts you have connected in Social0.",
+    a: "X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest: whichever accounts you have connected in Social0.",
   },
   {
     q: "What is MCP?",

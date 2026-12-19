@@ -56,7 +56,7 @@ export const howToCancelBuffer: BlogPost = {
     { type: "heading", text: "Moving your posts to Social0" },
     {
       type: "paragraph",
-      text: "Social0 posts to X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest from one composer. To move over: connect your accounts, paste the posts you saved into the composer, and drop them onto the calendar. There is no automatic Buffer importer yet, so a long queue takes a few minutes.",
+      text: "Social0 posts to X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest from one composer. To move over: connect your accounts, paste the posts you saved into the composer, and drop them onto the calendar. There is no automatic Buffer importer yet, so a long queue takes a few minutes.",
     },
     {
       type: "table",

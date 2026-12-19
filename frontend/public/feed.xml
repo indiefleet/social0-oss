@@ -106,14 +106,14 @@
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Make.com Social Media Automation: Post to 9 Networks (2026)</title>
+      <title>Make.com Social Media Automation: Post to 10 Networks (2026)</title>
       <link>https://social0.app/blog/make-social-media-automation</link>
       <guid isPermaLink="true">https://social0.app/blog/make-social-media-automation</guid>
       <description>Build a Make scenario that posts and schedules to X, LinkedIn, Instagram, TikTok, Threads and Bluesky with one HTTP module, from Google Sheets, RSS or an AI step.</description>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>n8n Social Media Automation: Post to 9 Networks from One Workflow</title>
+      <title>n8n Social Media Automation: Post to 10 Networks from One Workflow</title>
       <link>https://social0.app/blog/n8n-social-media-automation</link>
       <guid isPermaLink="true">https://social0.app/blog/n8n-social-media-automation</guid>
       <description>Build an n8n workflow that posts and schedules to X, LinkedIn, Instagram, TikTok and more with one HTTP Request node, from Google Sheets, RSS or an AI step.</description>
@@ -291,7 +291,7 @@
       <title>Social Media Character Limits 2026: Every Platform</title>
       <link>https://social0.app/blog/social-media-character-limits</link>
       <guid isPermaLink="true">https://social0.app/blog/social-media-character-limits</guid>
-      <description>2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Pinterest and YouTube, plus how each network counts links and emoji.</description>
+      <description>2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Mastodon, Pinterest and YouTube, plus how each network counts links and emoji.</description>
       <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>

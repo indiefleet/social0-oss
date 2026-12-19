@@ -240,7 +240,7 @@ export function staticRouteSeo(pathname: string): PageSeoConfig | null {
         {
           title: "About Social0 - multi-platform scheduler for humans and agents",
           description:
-            "Social0 is an independent social media scheduler for creators, founders, and AI agents. Compose once and publish to nine networks via dashboard, MCP, API, or CLI.",
+            "Social0 is an independent social media scheduler for creators, founders, and AI agents. Compose once and publish to ten networks via dashboard, MCP, API, or CLI.",
           alternates: { canonical: absoluteUrl("/about") },
         },
         "/about",
@@ -290,7 +290,7 @@ export function staticRouteSeo(pathname: string): PageSeoConfig | null {
         buildPageMetadata({
           title: "Tools & Integrations | Social0",
           description:
-            "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to nine social platforms from one place.",
+            "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to ten social platforms from one place.",
           path: "/tools",
         }) as Record<string, unknown>,
         "/tools",

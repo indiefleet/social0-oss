@@ -5,7 +5,7 @@ export const socialMediaCharacterLimits: BlogPost = {
   category: "Platform specs",
   metaTitle: "Social Media Character Limits 2026: Every Platform",
   metaDescription:
-    "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Pinterest and YouTube, plus how each network counts links and emoji.",
+    "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Mastodon, Pinterest and YouTube, plus how each network counts links and emoji.",
   keywords: [
     "social media character limits",
     "social media caption length",
@@ -20,7 +20,7 @@ export const socialMediaCharacterLimits: BlogPost = {
   ],
   title: "Social media character limits in 2026: X, Instagram, TikTok, LinkedIn and more",
   excerpt:
-    "X allows 280 characters, Instagram 2,200, LinkedIn 3,000 and Bluesky 300. Here is the full 2026 table for all nine networks, how each one counts a character, and how to write one caption that fits them all.",
+    "X allows 280 characters, Instagram 2,200, LinkedIn 3,000 and Bluesky 300. Here is the full 2026 table for all ten networks, how each one counts a character, and how to write one caption that fits them all.",
   datePublished: "2026-08-05",
   dateModified: "2026-12-12",
   readingMinutes: 9,
@@ -184,7 +184,7 @@ export const socialMediaCharacterLimits: BlogPost = {
     },
     {
       type: "heading",
-      text: "Writing one caption for nine networks",
+      text: "Writing one caption for ten networks",
     },
     {
       type: "paragraph",
@@ -205,7 +205,7 @@ export const socialMediaCharacterLimits: BlogPost = {
     },
     {
       type: "cta",
-      text: "Write one caption, see the binding limit as you pick accounts, and schedule to all nine networks. Free for 3 accounts; Creator is $29/mo.",
+      text: "Write one caption, see the binding limit as you pick accounts, and schedule to all ten networks. Free for 3 accounts; Creator is $29/mo.",
       href: "/pricing",
       label: "Start free with Social0",
     },

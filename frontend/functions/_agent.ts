@@ -6,7 +6,7 @@
 export const SITE = "https://social0.app";
 
 const PRODUCT_BLURB =
-  "Social0 is a multi-platform social media scheduler for creators, founders, and AI agents. Compose once and publish or schedule to X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, and Pinterest from one dashboard - or automate the same pipeline with MCP, the REST API, and the social0 CLI. Start on the free plan; no credit card required.";
+  "Social0 is a multi-platform social media scheduler for creators, founders, and AI agents. Compose once and publish or schedule to X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon, and Pinterest from one dashboard - or automate the same pipeline with MCP, the REST API, and the social0 CLI. Start on the free plan; no credit card required.";
 
 export const HOMEPAGE_MARKDOWN = `# Social0 - AI agents and multi-platform social scheduling
 
@@ -56,7 +56,7 @@ const PRICING_ROWS = [
 
 const PRICING_MARKDOWN = `# Social0 pricing
 
-Updated: ${PRICING_UPDATED}. Two paid plans priced by connected social accounts; each connected profile counts once. Yearly is 10x monthly (2 months free). Every plan posts to all 9 networks with unlimited posts, the REST API, MCP and CLI.
+Updated: ${PRICING_UPDATED}. Two paid plans priced by connected social accounts; each connected profile counts once. Yearly is 10x monthly (2 months free). Every plan posts to all 10 networks with unlimited posts, the REST API, MCP and CLI.
 
 | Plan | Monthly | Yearly | Connected accounts | API requests / hour |
 | --- | ---: | ---: | ---: | ---: |
@@ -76,7 +76,7 @@ export function pricingCrawlerHtml(opts: CrawlerOpts = {}): string {
   ).join("\n      ");
   return `<article id="prerender">
   <h1>Social0 pricing: one price per account, free, $29 or $59 a month</h1>
-  <p>Updated ${PRICING_UPDATED}. One price per account. Two plans. Every plan posts to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky and Pinterest, with unlimited posts, the API, MCP and CLI. Yearly billing is 2 months free.</p>
+  <p>Updated ${PRICING_UPDATED}. One price per account. Two plans. Every plan posts to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Mastodon and Pinterest, with unlimited posts, the API, MCP and CLI. Yearly billing is 2 months free.</p>
   <table>
     <thead><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Connected accounts</th><th>API requests / hour</th></tr></thead>
     <tbody>
@@ -119,7 +119,7 @@ ${PRODUCT_BLURB}
 `,
   "/about": `# About Social0
 
-Social0 is a social media scheduler with a REST API, MCP server and CLI that lets creators, agencies and AI agents publish one post to nine networks from one place.
+Social0 is a social media scheduler with a REST API, MCP server and CLI that lets creators, agencies and AI agents publish one post to ten networks from one place.
 
 ${PRODUCT_BLURB}
 
@@ -154,7 +154,7 @@ ${PRODUCT_BLURB}
 `,
   "/features": `# Social0 features
 
-Schedule and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest. Content types: text, image, video, threads, collections. Calendar, drafts, queue, bulk tools, auto-repost, auto-plug, teams.
+Schedule and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Mastodon, and Pinterest. Content types: text, image, video, threads, collections. Calendar, drafts, queue, bulk tools, auto-repost, auto-plug, teams.
 
 Index: ${SITE}/features
 
@@ -239,7 +239,7 @@ export function homepageCrawlerHtml(opts: CrawlerOpts = {}): string {
   ${updatedLine(opts.updated)}
   <p>${escapeHtml(PRODUCT_BLURB)}</p>
   <h2>What Social0 does</h2>
-  <p>Social0 publishes one post to up to 9 social networks in parallel: X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, and Pinterest. Every post goes out through each platform's official API, and you see which networks succeeded and which failed, per account.</p>
+  <p>Social0 publishes one post to up to 10 social networks in parallel: X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon, and Pinterest. Every post goes out through each platform's official API, and you see which networks succeeded and which failed, per account.</p>
   <h3>Compose once, publish everywhere</h3>
   <p>Write text, images, videos, threads, or carousels in one composer. Publish now or schedule on a calendar with drafts and queue slots. Bulk tools schedule whole folders of images or videos, and auto-repost and auto-plug keep good posts working after they go live.</p>
   <h3>Built for AI agents</h3>
@@ -263,7 +263,7 @@ export function mcpCrawlerHtml(opts: CrawlerOpts = {}): string {
   return `<article id="prerender">
   <h1>The social media MCP server for Claude, ChatGPT and any MCP or CLI agent</h1>
   ${updatedLine(opts.updated)}
-  <p>Social0's official Model Context Protocol server lets AI assistants schedule and publish social media posts. Add <code>https://mcp.social0.app/mcp</code> in ChatGPT, Claude or Cursor, sign in with Social0 (OAuth, no API key), and post to X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest from chat.</p>
+  <p>Social0's official Model Context Protocol server lets AI assistants schedule and publish social media posts. Add <code>https://mcp.social0.app/mcp</code> in ChatGPT, Claude or Cursor, sign in with Social0 (OAuth, no API key), and post to X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest from chat.</p>
   <table>
     <caption>Free plan, no credit card</caption>
     <tbody>
@@ -298,7 +298,7 @@ export function aboutCrawlerHtml(opts: CrawlerOpts = {}): string {
   return `<article id="prerender">
   <h1>About Social0</h1>
   ${updatedLine(opts.updated)}
-  <p>Social0 is a social media scheduler with a REST API, MCP server and CLI that lets creators, agencies and AI agents publish one post to nine networks from one place: X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest.</p>
+  <p>Social0 is a social media scheduler with a REST API, MCP server and CLI that lets creators, agencies and AI agents publish one post to ten networks from one place: X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest.</p>
   <h2>What makes Social0 different</h2>
   <ul>
     <li>Priced by connected accounts with unlimited posts on paid plans: Creator $29/month for 15 accounts; Agency $59/month for 59 accounts plus $1 per extra account.</li>
@@ -425,7 +425,7 @@ export function injectCrawlerHtml(html: string, article: string): string {
 export const WELL_KNOWN_MCP = {
   name: "Social0 MCP",
   description:
-    "Publish and schedule to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, and Pinterest from Claude, ChatGPT, Cursor, or any MCP host.",
+    "Publish and schedule to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Mastodon, and Pinterest from Claude, ChatGPT, Cursor, or any MCP host.",
   version: "0.4.2",
   serverUrl: "https://mcp.social0.app/mcp",
   documentation: "https://social0.app/mcp",
@@ -436,7 +436,7 @@ export const WELL_KNOWN_MCP = {
 export const MCP_SERVER_CARD = {
   name: "Social0 MCP",
   description:
-    "Publish and schedule to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, and Pinterest from Claude, ChatGPT, Cursor, or any MCP host.",
+    "Publish and schedule to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Mastodon, and Pinterest from Claude, ChatGPT, Cursor, or any MCP host.",
   version: "0.4.2",
   serverUrl: "https://mcp.social0.app/mcp",
   documentationUrl: "https://docs.social0.app/docs/integrations/mcp",

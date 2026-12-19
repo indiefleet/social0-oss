@@ -15,7 +15,7 @@ export const crossPostingVsRepurposing: BlogPost = {
   ],
   title: "Cross-posting vs repurposing: how to post everywhere without looking lazy",
   excerpt:
-    "Copy-pasting one post to nine networks is efficient and usually underperforms. Rewriting everything nine times is effective and unsustainable. The useful answer is a mix — here is how to pick it.",
+    "Copy-pasting one post to ten networks is efficient and usually underperforms. Rewriting everything nine times is effective and unsustainable. The useful answer is a mix — here is how to pick it.",
   datePublished: "2026-08-29",
   dateModified: "2026-09-20",
   readingMinutes: 10,

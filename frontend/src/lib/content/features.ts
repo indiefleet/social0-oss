@@ -227,7 +227,7 @@ export const FEATURES: FeaturePage[] = [
     heroSubheadline:
       "Upload once, set TikTok's privacy and disclosure options, pick a time. Social0 publishes through TikTok's official Content Posting API, from the same composer you use for Instagram, YouTube and the rest. Free plan, no credit card.",
     intro:
-      "Yes, you can schedule TikTok posts. TikTok's own scheduler lives in TikTok Studio on desktop and only looks a few days ahead. Social0 is a TikTok post scheduler built on the Content Posting API: connect your account with TikTok Login Kit, add a video or photos, set the TikTok options, and choose a date and time. The post publishes at that time (Direct Post), or lands in your TikTok drafts if you want to add sounds and effects first. Social0 supports 9 networks, so the same upload can also go to Instagram Reels and YouTube Shorts.",
+      "Yes, you can schedule TikTok posts. TikTok's own scheduler lives in TikTok Studio on desktop and only looks a few days ahead. Social0 is a TikTok post scheduler built on the Content Posting API: connect your account with TikTok Login Kit, add a video or photos, set the TikTok options, and choose a date and time. The post publishes at that time (Direct Post), or lands in your TikTok drafts if you want to add sounds and effects first. Social0 supports 10 networks, so the same upload can also go to Instagram Reels and YouTube Shorts.",
     benefits: [
       {
         title: "Videos and photo posts",
@@ -245,7 +245,7 @@ export const FEATURES: FeaturePage[] = [
           "Publish automatically at the scheduled time, or have Social0 deliver the video to your TikTok inbox so you finish it with sounds and effects in the app.",
       },
       {
-        title: "One upload, nine networks",
+        title: "One upload, ten networks",
         description:
           "Add Instagram Reels, YouTube Shorts and others to the same post, with a different caption for each. One calendar shows the whole queue.",
       },
@@ -655,7 +655,7 @@ export const FEATURES: FeaturePage[] = [
       {
         title: "9+ platforms",
         description:
-          "X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest.",
+          "X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Mastodon, and Pinterest.",
       },
       {
         title: "Parallel publish",

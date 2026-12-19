@@ -39,7 +39,7 @@ const PILLS_BY_MODE: Record<LandingMode, Pill[]> = {
   ],
   normal: [
     {
-      label: "Publish to 9 platforms in one click",
+      label: "Publish to 10 platforms in one click",
       Icon: Share2,
       iconBg: "bg-sky-500",
       pill: "border-sky-300 dark:border-sky-400/40",

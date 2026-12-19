@@ -3,7 +3,7 @@ import type { BlogPost } from "../blog-types";
 export const n8nSocialMediaAutomation: BlogPost = {
   slug: "n8n-social-media-automation",
   category: "AI & automation",
-  metaTitle: "n8n Social Media Automation: Post to 9 Networks from One Workflow",
+  metaTitle: "n8n Social Media Automation: Post to 10 Networks from One Workflow",
   metaDescription:
     "Build an n8n workflow that posts and schedules to X, LinkedIn, Instagram, TikTok and more with one HTTP Request node, from Google Sheets, RSS or an AI step.",
   keywords: [
@@ -147,7 +147,7 @@ export const n8nSocialMediaAutomation: BlogPost = {
     },
     {
       type: "cta",
-      text: "Get an API key and post to 9 networks from n8n. Free plan includes the API, no credit card.",
+      text: "Get an API key and post to 10 networks from n8n. Free plan includes the API, no credit card.",
       href: "/tools/api",
       label: "See the Social0 API",
     },

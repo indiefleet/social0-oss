@@ -315,7 +315,7 @@ export function DowngradeDialog({
 // Cancel: feedback → confirm
 
 const CANCEL_LOSSES = [
-  "Multi-platform posting (9 platforms)",
+  "Multi-platform posting (10 platforms)",
   "Content scheduling",
   "Bulk scheduling tools",
   "Auto-repost & Auto-plug",

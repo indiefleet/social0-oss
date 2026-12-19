@@ -3,7 +3,7 @@ import { firstSentence } from "@/lib/first-sentence";
 
 /** Shared hero for every free tool: headline, one-line promise (full intro stays in the bot HTML), trust row. */
 export function ToolHero({ title, intro, local = false }: { title: ReactNode; intro: string; local?: boolean }) {
-  const trust = ["Free, no account", local ? "Runs in your browser, nothing uploaded" : "Works on any device", "Schedule to 9 networks"];
+  const trust = ["Free, no account", local ? "Runs in your browser, nothing uploaded" : "Works on any device", "Schedule to 10 networks"];
   return (
     <header className="flex flex-col items-center gap-4 text-center">
       <span className="rounded-full border border-emerald-600/30 bg-emerald-500/10 px-3 py-1 text-[12px] font-semibold text-emerald-700 dark:text-emerald-400">

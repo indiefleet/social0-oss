@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { ctaClick } from "@/lib/databull";
 
 const NETWORKS =
-  "X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky and Pinterest";
+  "X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Mastodon and Pinterest";
 
 type PricingCardsProps = {
   signedIn?: boolean;

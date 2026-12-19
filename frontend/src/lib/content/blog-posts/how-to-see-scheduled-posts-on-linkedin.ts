@@ -96,7 +96,7 @@ export const howToSeeScheduledPostsOnLinkedin: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "LinkedIn's list only covers LinkedIn. If you also post to X, Instagram or Threads, a scheduler with one calendar saves you checking four apps. Social0 shows every scheduled post across 9 networks in one [calendar](/tools/calendar).",
+      text: "LinkedIn's list only covers LinkedIn. If you also post to X, Instagram or Threads, a scheduler with one calendar saves you checking four apps. Social0 shows every scheduled post across 10 networks in one [calendar](/tools/calendar).",
     },
     {
       type: "cta",

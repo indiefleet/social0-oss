@@ -16,7 +16,7 @@ export const managingMultipleSocialAccounts: BlogPost = {
   ],
   title: "Managing multiple social media accounts without losing the thread",
   excerpt:
-    "With several clients across nine networks each, the bottleneck is never creativity — it's handoffs, approvals, and remembering which account you're posting from. A workflow that holds up.",
+    "With several clients across ten networks each, the bottleneck is never creativity — it's handoffs, approvals, and remembering which account you're posting from. A workflow that holds up.",
   datePublished: "2026-09-20",
   readingMinutes: 10,
   body: [

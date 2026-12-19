@@ -99,7 +99,7 @@ export const COMPARE_ROWS: CompareRow[] = [
     AGENCY_ONLY,
   ),
   f(
-    "All 9 platforms",
+    "All 10 platforms",
     "X, LinkedIn, Instagram, Facebook Pages, Threads, TikTok, YouTube & Shorts, Pinterest, and Bluesky.",
     ALL,
   ),

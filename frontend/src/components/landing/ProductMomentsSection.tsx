@@ -322,7 +322,7 @@ export function ProductMomentsSection({
             <>
               One post.{" "}
               <span className="text-emerald-600 dark:text-emerald-400">
-                Nine platforms.
+                Ten platforms.
               </span>
             </>
           }
@@ -332,7 +332,7 @@ export function ProductMomentsSection({
             href: startHref,
           }}
           secondary={{
-            label: "See all 9 platforms",
+            label: "See all 10 platforms",
             href: hashHref(pathname, "#platforms"),
           }}
           visual={

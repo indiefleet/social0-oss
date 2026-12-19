@@ -96,8 +96,8 @@ function Shell({ t, keywords, guide, children }: { t: StandaloneTool; keywords: 
           </div>
         </section>
         <aside className="flex flex-col items-start gap-2 rounded-2xl border border-emerald-600/30 bg-emerald-500/5 p-5">
-          <h2 className="font-serif text-[22px] font-bold">Post it to 9 networks from one place</h2>
-          <p className="text-[14px] text-muted-foreground">Social0 schedules Instagram, TikTok, X, LinkedIn, YouTube, Facebook, Threads, Pinterest and Bluesky, with API, MCP and CLI on every plan. Free for 3 accounts.</p>
+          <h2 className="font-serif text-[22px] font-bold">Post it to 10 networks from one place</h2>
+          <p className="text-[14px] text-muted-foreground">Social0 schedules Instagram, TikTok, X, LinkedIn, YouTube, Facebook, Threads, Pinterest, Bluesky and Mastodon, with API, MCP and CLI on every plan. Free for 3 accounts.</p>
           <Link href="/pricing" className={primary} onClick={() => databullGoal("free_tool_cta", { tool: t.slug, where: "footer" })}>See pricing and start free</Link>
         </aside>
       </div>

@@ -16,7 +16,7 @@ export default function AboutPage() {
         <p className="text-base text-muted-foreground mb-10">
           Social0 is a social media scheduler with a REST API, MCP server and
           CLI that lets creators, agencies and AI agents publish one post to
-          nine networks from one place.
+          ten networks from one place.
         </p>
 
         <div className="prose prose-zinc dark:prose-invert max-w-none space-y-8 text-base leading-relaxed">
@@ -28,7 +28,7 @@ export default function AboutPage() {
               Social0 is a social media scheduler for creators, founders, and
               AI agents. Compose a post once and publish or schedule it to X
               (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages,
-              Threads, Bluesky, and Pinterest. The same publish pipeline powers
+              Threads, Bluesky, Mastodon, and Pinterest. The same publish pipeline powers
               the dashboard, the hosted MCP server, the REST API, and the{" "}
               <code>social0</code> CLI, so a human and an agent can share one
               set of connected accounts.
@@ -40,7 +40,7 @@ export default function AboutPage() {
               Who uses Social0
             </h2>
             <p>
-              People who outgrew posting from nine native apps, teams that want
+              People who outgrew posting from ten native apps, teams that want
               a shared calendar without an enterprise sales call, and agents
               that need a real API instead of a browser. A free plan is
               available with no credit card. Paid tiers add accounts, bulk
@@ -85,7 +85,7 @@ export default function AboutPage() {
               Social0 is built and run by Abhishek BR, an independent developer
               in India who writes the code, answers support and ships updates
               himself. He started it to post his own work everywhere without
-              opening nine apps, and to let his AI agents do the same. You can
+              opening ten apps, and to let his AI agents do the same. You can
               find his other work on{" "}
               <a href="https://github.com/Abhishek-B-R" className={linkClass}>
                 GitHub

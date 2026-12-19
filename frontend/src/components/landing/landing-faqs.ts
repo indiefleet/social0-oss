@@ -29,7 +29,7 @@ export const landingFaqs: LandingFaq[] = [
     question:
       "Why pay for Social0 when my agent could use a free tool router or call the platform APIs directly?",
     answer:
-      "The API call is the easy part. Each network needs its own approved app, OAuth that keeps working, and its own rules for media and posting. Social0 already has those apps and posts to nine networks with scheduling, queues, one-click retry when a platform fails, analytics, and a comments and DMs inbox where the network allows it, all behind one REST API, MCP server, and CLI. Free covers 3 accounts and 10 posts, so you can try it before paying.",
+      "The API call is the easy part. Each network needs its own approved app, OAuth that keeps working, and its own rules for media and posting. Social0 already has those apps and posts to ten networks with scheduling, queues, one-click retry when a platform fails, analytics, and a comments and DMs inbox where the network allows it, all behind one REST API, MCP server, and CLI. Free covers 3 accounts and 10 posts, so you can try it before paying.",
     agent: true,
   },
   {
@@ -40,7 +40,7 @@ export const landingFaqs: LandingFaq[] = [
   {
     question: "What platforms does Social0 support?",
     answer:
-      "Nine platforms today: Twitter/X, Instagram, LinkedIn, YouTube, TikTok, Facebook, Threads, Bluesky, and Pinterest — for instant publish and scheduling. See the Platforms section on this page for the full list. Want another network? Email support@social0.app.",
+      "Ten platforms today: Twitter/X, Instagram, LinkedIn, YouTube, TikTok, Facebook, Threads, Bluesky, Mastodon, and Pinterest — for instant publish and scheduling. See the Platforms section on this page for the full list. Want another network? Email support@social0.app.",
   },
   {
     question: "Is there a free plan?",

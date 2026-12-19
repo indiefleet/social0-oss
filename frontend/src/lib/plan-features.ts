@@ -13,7 +13,7 @@ const freePosts = getPlanLimits("free").maxFreePosts;
 
 /** Shared milk lines — repeated per card (not one bundled “API, MCP & CLI” row). */
 export const CORE_PUBLISH = [
-  "All 9 platforms",
+  "All 10 platforms",
   "Text, image & video posts",
   "Threads (multi-post)",
   "Collections & carousels",
@@ -90,7 +90,7 @@ export const ONBOARDING_PLAN_HIGHLIGHTS = {
   creator: [
     `Up to ${CREATOR_ACCOUNTS} connected accounts`,
     "Unlimited posts and scheduling",
-    "All 9 networks",
+    "All 10 networks",
     "Bulk tools, auto-repost & auto-plug",
     "REST API, MCP & CLI (1,000 requests / hour)",
   ],

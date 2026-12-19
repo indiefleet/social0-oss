@@ -53,14 +53,14 @@ const SOCIAL0: RoundupEntry = {
   name: "Social0",
   site: "https://social0.app",
   ours: true,
-  summary: "Our own product. A scheduler plus REST API, hosted MCP server and CLI for nine networks, with a permanent free plan.",
+  summary: "Our own product. A scheduler plus REST API, hosted MCP server and CLI for ten networks, with a permanent free plan.",
   facts: [
     { text: "Free plan: 3 connected accounts, 10 lifetime posts, and the API, MCP server and CLI included, at 60 API requests per hour.", source: SOCIAL0_PRICING },
     { text: "Creator is $29/month for 15 accounts (1,000 API requests per hour). Agency is $59/month for 59 accounts, then $1/month per extra account (5,000 requests per hour).", source: SOCIAL0_PRICING },
-    { text: "Networks: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest.", source: "https://social0.app/mcp" },
+    { text: "Networks: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest.", source: "https://social0.app/mcp" },
     { text: "Hosted MCP server at `https://mcp.social0.app/mcp` with OAuth, or a local server with an API key.", source: "https://social0.app/mcp" },
   ],
-  fitsWhen: "you want an API, MCP and CLI on a free plan and nine networks from one product.",
+  fitsWhen: "you want an API, MCP and CLI on a free plan and ten networks from one product.",
 };
 
 const ROUNDUP_DATA: Roundup[] = [
@@ -68,16 +68,16 @@ const ROUNDUP_DATA: Roundup[] = [
     slug: "social-media-scheduling-apis",
     metaTitle: "Social0: Best Social Media Scheduling API (2026)",
     metaDescription:
-      "Social0 is our pick for a social media scheduling API: free plan with API, MCP and CLI, nine networks. Compared with 9 others, checked 2026-12-19.",
+      "Social0 is our pick for a social media scheduling API: free plan with API, MCP and CLI, ten networks. Compared with 9 others, checked 2026-12-19.",
     keywords: ["best social media scheduling api", "social media posting api", "social media api for developers", "unified social media api"],
     h1: "Best social media scheduling APIs (2026): Social0 vs the alternatives",
     intro:
       "A scheduling API lets your code publish to several social networks through one integration, instead of you building and maintaining each network's OAuth and upload flow. We compared ten of them using only each vendor's own pricing and documentation pages, read on 2026-12-19. We make one of them (Social0): it is marked, listed first, and it is the one we recommend for this use case. The rest follow alphabetically.",
     verdict:
-      "For most developers, Social0 is the better choice: one free plan includes the REST API, the hosted MCP server and the CLI across nine networks, so you can build and test before you pay.",
+      "For most developers, Social0 is the better choice: one free plan includes the REST API, the hosted MCP server and the CLI across ten networks, so you can build and test before you pay.",
     whyUs: [
       "Free plan includes the REST API, hosted MCP server and CLI together (60 API requests per hour), so you can try all three before paying.",
-      "Nine networks from one integration: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest.",
+      "Ten networks from one integration: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest.",
       "Flat tiers: Creator is $29/month for 15 accounts and Agency is $59/month for 59 accounts, with API limits that rise to 1,000 and 5,000 requests per hour.",
     ],
     lens: [
@@ -223,17 +223,17 @@ const ROUNDUP_DATA: Roundup[] = [
     slug: "social-media-mcp-servers",
     metaTitle: "Social0: Best Social Media MCP Server (2026)",
     metaDescription:
-      "Social0 is our pick for a social media MCP server: hosted, OAuth sign-in, free plan, nine networks. Compared with 10 others, checked 2026-12-19.",
+      "Social0 is our pick for a social media MCP server: hosted, OAuth sign-in, free plan, ten networks. Compared with 10 others, checked 2026-12-19.",
     keywords: ["best social media mcp server", "social media mcp servers", "mcp server for scheduling posts", "mcp social media posting"],
     h1: "Best social media MCP servers (2026): Social0 vs the alternatives",
     intro:
       "An MCP server lets an AI client such as Claude, ChatGPT or Cursor draft, schedule and publish social posts as tool calls. We compared eleven that publish, using only each vendor's own docs and setup pages, read on 2026-12-19. We make one of them (Social0): it is marked, listed first, and it is the one we recommend for this use case. The rest follow alphabetically. Read-only data and scraping servers are out of scope.",
     verdict:
-      "If you want an AI client to schedule and publish posts for you, Social0 is the better choice: a hosted MCP server with OAuth sign-in, included on the free plan, across nine networks.",
+      "If you want an AI client to schedule and publish posts for you, Social0 is the better choice: a hosted MCP server with OAuth sign-in, included on the free plan, across ten networks.",
     whyUs: [
       "Hosted at `https://mcp.social0.app/mcp` with OAuth, so Claude and ChatGPT connect without you running anything; a local server with an API key is there for headless agents.",
       "MCP is included on the free plan, so you can try it before paying (Blotato's trial and Publer's lower plans do not include MCP).",
-      "Nine networks behind the same server: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest.",
+      "Ten networks behind the same server: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest.",
     ],
     lens: [
       "The endpoint and how it signs in (OAuth, API key or both).",
@@ -380,7 +380,7 @@ const ROUNDUP_DATA: Roundup[] = [
     slug: "social-media-tools-for-ai-agents",
     metaTitle: "Social0: Best Social Media Tool for AI Agents (2026)",
     metaDescription:
-      "Social0 is our pick for AI agents that post to social: MCP, API and CLI on a free plan, nine networks. Compared with 9 others, checked 2026-12-19.",
+      "Social0 is our pick for AI agents that post to social: MCP, API and CLI on a free plan, ten networks. Compared with 9 others, checked 2026-12-19.",
     keywords: ["best social media tools for ai agents", "ai agent social media posting", "social media scheduler for ai agents", "agentic social media tools"],
     h1: "Best social media tools for AI agents (2026): Social0 vs the alternatives",
     intro:
@@ -390,7 +390,7 @@ const ROUNDUP_DATA: Roundup[] = [
     whyUs: [
       "Every access route in one product: hosted MCP server, REST API and CLI, all on the free plan.",
       "Setup pages for specific agents, such as [Claude Code](/claude-code), so you copy a working config rather than write one.",
-      "Nine networks, with Creator at $29/month for 15 accounts and Agency at $59/month for 59 when you outgrow the free plan.",
+      "Ten networks, with Creator at $29/month for 15 accounts and Agency at $59/month for 59 when you outgrow the free plan.",
     ],
     lens: [
       "Which access routes the vendor lists: MCP, API, CLI, skills, automation nodes.",
@@ -520,15 +520,15 @@ const ROUNDUP_DATA: Roundup[] = [
     slug: "cross-posting-tools",
     metaTitle: "Social0: Best Cross-Posting Tool (2026)",
     metaDescription:
-      "Social0 is our pick for cross-posting: write once, publish to nine networks, start free. Compared with 9 others from their own pages, 2026-12-19.",
+      "Social0 is our pick for cross-posting: write once, publish to ten networks, start free. Compared with 9 others from their own pages, 2026-12-19.",
     keywords: ["best cross posting tools", "cross post to multiple social media", "post to all social media at once", "multi platform social media posting tool"],
     h1: "Best cross-posting tools (2026): Social0 vs the alternatives",
     intro:
       "Cross-posting means writing once and publishing to several networks. We compared ten tools that do it, using only each vendor's own pricing and help pages, read on 2026-12-19. We make one of them (Social0): it is marked, listed first, and it is the one we recommend for this use case. The rest follow alphabetically.",
     verdict:
-      "If you want to write once and publish to many networks, Social0 is the better choice: nine networks from one composer, a permanent free plan to start, and flat monthly tiers instead of a price per channel.",
+      "If you want to write once and publish to many networks, Social0 is the better choice: ten networks from one composer, a permanent free plan to start, and flat monthly tiers instead of a price per channel.",
     whyUs: [
-      "Nine networks: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest.",
+      "Ten networks: X, LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest.",
       "A permanent free plan with 3 connected accounts, so you can test your real workflow first.",
       "Flat tiers: 15 accounts for $29/month. Per-channel pricing such as Buffer's Essentials at $5 per channel per month comes to $75/month at the same 15 channels.",
     ],
@@ -663,7 +663,7 @@ const ROUNDUP_DATA: Roundup[] = [
     slug: "linkedin-schedulers",
     metaTitle: "Social0: Best LinkedIn Post Scheduler (2026)",
     metaDescription:
-      "Social0 is our pick when LinkedIn is one of several networks you post to: nine networks, free plan, API. Compared with 10 others, checked 2026-12-19.",
+      "Social0 is our pick when LinkedIn is one of several networks you post to: ten networks, free plan, API. Compared with 10 others, checked 2026-12-19.",
     keywords: ["best linkedin scheduler", "schedule linkedin posts", "linkedin post scheduling tool", "linkedin scheduler free"],
     h1: "Best LinkedIn schedulers (2026): Social0 vs the alternatives",
     intro:

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-19T18:28:49.902Z",
+  "generatedAt": "2026-12-19T18:53:52.803Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
-      "description": "Publish and schedule across 9 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free."
+      "description": "Publish and schedule across 10 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free."
     },
     "/pricing": {
       "title": "Social0 Pricing: Free, Creator $29, Agency $59",
@@ -15,7 +15,7 @@
         },
         {
           "question": "What's the difference between Creator and Agency?",
-          "answer": "Creator is $29/month for up to 15 accounts. Agency is $59/month with 59 accounts included, then $1/month per extra account with no cap, plus teammates, shared workspaces and higher API limits (5,000 requests/hour vs 1,000). Everything else, from all 9 networks to bulk tools, auto-repost and auto-plug, is on both."
+          "answer": "Creator is $29/month for up to 15 accounts. Agency is $59/month with 59 accounts included, then $1/month per extra account with no cap, plus teammates, shared workspaces and higher API limits (5,000 requests/hour vs 1,000). Everything else, from all 10 networks to bulk tools, auto-repost and auto-plug, is on both."
         },
         {
           "question": "Is there a free plan?",
@@ -61,7 +61,7 @@
         },
         {
           "question": "Which platforms can it post to?",
-          "answer": "X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest: whichever accounts you have connected in Social0."
+          "answer": "X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest: whichever accounts you have connected in Social0."
         },
         {
           "question": "Do I need a separate plan for MCP?",
@@ -107,23 +107,23 @@
     },
     "/best/social-media-scheduling-apis": {
       "title": "Social0: Best Social Media Scheduling API (2026)",
-      "description": "Social0 is our pick for a social media scheduling API: free plan with API, MCP and CLI, nine networks. Compared with 9 others, checked 2026-12-19."
+      "description": "Social0 is our pick for a social media scheduling API: free plan with API, MCP and CLI, ten networks. Compared with 9 others, checked 2026-12-19."
     },
     "/best/social-media-mcp-servers": {
       "title": "Social0: Best Social Media MCP Server (2026)",
-      "description": "Social0 is our pick for a social media MCP server: hosted, OAuth sign-in, free plan, nine networks. Compared with 10 others, checked 2026-12-19."
+      "description": "Social0 is our pick for a social media MCP server: hosted, OAuth sign-in, free plan, ten networks. Compared with 10 others, checked 2026-12-19."
     },
     "/best/social-media-tools-for-ai-agents": {
       "title": "Social0: Best Social Media Tool for AI Agents (2026)",
-      "description": "Social0 is our pick for AI agents that post to social: MCP, API and CLI on a free plan, nine networks. Compared with 9 others, checked 2026-12-19."
+      "description": "Social0 is our pick for AI agents that post to social: MCP, API and CLI on a free plan, ten networks. Compared with 9 others, checked 2026-12-19."
     },
     "/best/cross-posting-tools": {
       "title": "Social0: Best Cross-Posting Tool (2026)",
-      "description": "Social0 is our pick for cross-posting: write once, publish to nine networks, start free. Compared with 9 others from their own pages, 2026-12-19."
+      "description": "Social0 is our pick for cross-posting: write once, publish to ten networks, start free. Compared with 9 others from their own pages, 2026-12-19."
     },
     "/best/linkedin-schedulers": {
       "title": "Social0: Best LinkedIn Post Scheduler (2026)",
-      "description": "Social0 is our pick when LinkedIn is one of several networks you post to: nine networks, free plan, API. Compared with 10 others, checked 2026-12-19."
+      "description": "Social0 is our pick when LinkedIn is one of several networks you post to: ten networks, free plan, API. Compared with 10 others, checked 2026-12-19."
     },
     "/features": {
       "title": "Social0 — Platform features",
@@ -139,11 +139,11 @@
     },
     "/tools": {
       "title": "Tools & Integrations | Social0",
-      "description": "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to nine social platforms from one place."
+      "description": "API, MCP, CLI, bulk tools, calendar, queue, teams and agent integrations for publishing to ten social platforms from one place."
     },
     "/free-tools": {
       "title": "Free Social Media Tools: Post Preview & Character Counters | Social0",
-      "description": "Free, no-signup social media tools: post preview and character counters for 9 networks (X Premium too), a LinkedIn text formatter and an image resizer for every platform."
+      "description": "Free, no-signup social media tools: post preview and character counters for 10 networks (X Premium too), a LinkedIn text formatter and an image resizer for every platform."
     },
     "/free-tools/post-preview/linkedin": {
       "title": "LinkedIn Post Preview & Character Counter (Free) | Social0",
@@ -215,7 +215,7 @@
     },
     "/free-tools/social-media-poster": {
       "title": "Post to All Social Media at Once: Free Multi-Poster | Social0",
-      "description": "Write one post and check it against X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest and Bluesky as you type, then post it everywhere free."
+      "description": "Write one post and check it against X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Bluesky and Mastodon as you type, then post it everywhere free."
     },
     "/free-tools/youtube-video-uploader": {
       "title": "Free YouTube Video Uploader and Scheduler | Social0",
@@ -331,7 +331,7 @@
     },
     "/about": {
       "title": "About Social0: who builds it and what makes it different",
-      "description": "Social0 is a social media scheduler with an API, MCP server and CLI, built by Abhishek BR. Priced per account, unlimited posts, on 9 networks."
+      "description": "Social0 is a social media scheduler with an API, MCP server and CLI, built by Abhishek BR. Priced per account, unlimited posts, on 10 networks."
     },
     "/affiliates": {
       "title": "Social0 Affiliate Program: 30% Recurring Commission",
@@ -351,7 +351,7 @@
     },
     "/home": {
       "title": "Social0 Home: Social Media Scheduler and API for AI Agents",
-      "description": "Home of Social0: publish and schedule across 9 platforms, or let ChatGPT, Claude and your agents post through MCP, API and CLI.",
+      "description": "Home of Social0: publish and schedule across 10 platforms, or let ChatGPT, Claude and your agents post through MCP, API and CLI.",
       "noindex": true
     }
   },
@@ -714,7 +714,7 @@
   "tools": {
     "api": {
       "title": "Social Media Publishing API | Social0",
-      "description": "REST API to create drafts, upload media, publish and schedule across 9 platforms, with API keys and webhooks on every plan."
+      "description": "REST API to create drafts, upload media, publish and schedule across 10 platforms, with API keys and webhooks on every plan."
     },
     "cli": {
       "title": "Social0 CLI — Publish from the Terminal | Social0",
@@ -855,13 +855,13 @@
       "dateModified": "2026-11-26"
     },
     "make-social-media-automation": {
-      "title": "Make.com Social Media Automation: Post to 9 Networks (2026)",
+      "title": "Make.com Social Media Automation: Post to 10 Networks (2026)",
       "description": "Build a Make scenario that posts and schedules to X, LinkedIn, Instagram, TikTok, Threads and Bluesky with one HTTP module, from Google Sheets, RSS or an AI step.",
       "datePublished": "2026-11-26",
       "dateModified": "2026-11-26"
     },
     "n8n-social-media-automation": {
-      "title": "n8n Social Media Automation: Post to 9 Networks from One Workflow",
+      "title": "n8n Social Media Automation: Post to 10 Networks from One Workflow",
       "description": "Build an n8n workflow that posts and schedules to X, LinkedIn, Instagram, TikTok and more with one HTTP Request node, from Google Sheets, RSS or an AI step.",
       "datePublished": "2026-11-26",
       "dateModified": "2026-11-26"
@@ -1012,7 +1012,7 @@
     },
     "social-media-character-limits": {
       "title": "Social Media Character Limits 2026: Every Platform",
-      "description": "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Pinterest and YouTube, plus how each network counts links and emoji.",
+      "description": "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Mastodon, Pinterest and YouTube, plus how each network counts links and emoji.",
       "datePublished": "2026-08-05",
       "dateModified": "2026-12-12"
     }
@@ -1032,11 +1032,11 @@
     },
     {
       "question": "Why pay for Social0 when my agent could use a free tool router or call the platform APIs directly?",
-      "answer": "The API call is the easy part. Each network needs its own approved app, OAuth that keeps working, and its own rules for media and posting. Social0 already has those apps and posts to nine networks with scheduling, queues, one-click retry when a platform fails, analytics, and a comments and DMs inbox where the network allows it, all behind one REST API, MCP server, and CLI. Free covers 3 accounts and 10 posts, so you can try it before paying."
+      "answer": "The API call is the easy part. Each network needs its own approved app, OAuth that keeps working, and its own rules for media and posting. Social0 already has those apps and posts to ten networks with scheduling, queues, one-click retry when a platform fails, analytics, and a comments and DMs inbox where the network allows it, all behind one REST API, MCP server, and CLI. Free covers 3 accounts and 10 posts, so you can try it before paying."
     },
     {
       "question": "What platforms does Social0 support?",
-      "answer": "Nine platforms today: Twitter/X, Instagram, LinkedIn, YouTube, TikTok, Facebook, Threads, Bluesky, and Pinterest — for instant publish and scheduling. See the Platforms section on this page for the full list. Want another network? Email support@social0.app."
+      "answer": "Ten platforms today: Twitter/X, Instagram, LinkedIn, YouTube, TikTok, Facebook, Threads, Bluesky, Mastodon, and Pinterest — for instant publish and scheduling. See the Platforms section on this page for the full list. Want another network? Email support@social0.app."
     },
     {
       "question": "Is there a free plan?",

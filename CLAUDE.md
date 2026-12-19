@@ -120,7 +120,7 @@ UI / RPC publish.* / POST /api/publish
 | `backend/shared/src/lib/cf-publish-client.ts` | HMAC enqueue to CF |
 | `cloudflare/publish-worker/src/process-platform.ts` | Edge job runner (imports server publish modules) |
 
-**Platforms (9):** LinkedIn, Instagram, YouTube, Pinterest, TikTok, X (`twitter_x`), Threads, Bluesky, Facebook Pages. LinkedIn + X still partly inline in `execute-publish.ts`: new networks go in `publish-platforms/`. X, TikTok and Bluesky default to the API process, not the CF worker (see §2).
+**Platforms (10):** LinkedIn, Instagram, YouTube, Pinterest, TikTok, X (`twitter_x`), Threads, Bluesky, Mastodon, Facebook Pages. LinkedIn + X still partly inline in `execute-publish.ts`: new networks go in `publish-platforms/`. X, TikTok and Bluesky default to the API process, not the CF worker (see §2).
 
 **Content types:** text, image, video, threads, collection. Built in the composer and `/dashboard/create/:type`.
 

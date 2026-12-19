@@ -124,7 +124,7 @@ function buildCopy(
     case "free_posts":
       return {
         title: `You've used your ${freePosts} free posts`,
-        line: `Free includes ${freePosts} posts. ${nxt ?? CREATOR} gives you unlimited posts on all 9 platforms${extras}. Drafts still save.`,
+        line: `Free includes ${freePosts} posts. ${nxt ?? CREATOR} gives you unlimited posts on all 10 platforms${extras}. Drafts still save.`,
         feature: "Unlimited posts",
       };
     case "bulk_tools":

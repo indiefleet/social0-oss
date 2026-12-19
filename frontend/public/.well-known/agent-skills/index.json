@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "social0-publish",
-      "description": "Publish and schedule social posts to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, and Pinterest via Social0 MCP, API, or CLI."
+      "description": "Publish and schedule social posts to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Mastodon, and Pinterest via Social0 MCP, API, or CLI."
     },
     {
       "name": "social0-accounts",

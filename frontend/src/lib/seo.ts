@@ -199,7 +199,7 @@ export function buildSoftwareApplicationJsonLd() {
     operatingSystem: "Web",
     url: siteUrl,
     description:
-      "Multi-platform social media scheduler with AI agent support. Compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, and Pinterest — via dashboard, MCP, API, or CLI.",
+      "Multi-platform social media scheduler with AI agent support. Compose once and publish to X, LinkedIn, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Mastodon, and Pinterest — via dashboard, MCP, API, or CLI.",
     offers: {
       "@type": "Offer",
       priceCurrency: "USD",
@@ -220,7 +220,7 @@ export const homePageTitle =
   "Social0: Social Media Scheduler and API for AI Agents";
 
 export const homePageDescription =
-  "Publish and schedule across 9 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free.";
+  "Publish and schedule across 10 platforms from one dashboard — or let ChatGPT, Claude, and your agents ship via MCP, API, and CLI. Start free.";
 
 /**
  * /home is the noindex, canonical-to-/ copy of the landing page, but crawlers
@@ -231,7 +231,7 @@ export const homeAppPageTitle =
   "Social0 Home: Social Media Scheduler and API for AI Agents";
 
 export const homeAppPageDescription =
-  "Home of Social0: publish and schedule across 9 platforms, or let ChatGPT, Claude and your agents post through MCP, API and CLI.";
+  "Home of Social0: publish and schedule across 10 platforms, or let ChatGPT, Claude and your agents post through MCP, API and CLI.";
 
 export function buildHomeMetadata(path: "/" | "/home" = "/"): PageMetadata {
   const url = absoluteUrl(path);
@@ -262,7 +262,7 @@ export function buildHomeMetadata(path: "/" | "/home" = "/"): PageMetadata {
     openGraph: {
       title: homePageTitle,
       description:
-        "One dashboard for 9 platforms — plus MCP, API, and CLI so your AI agents can publish too.",
+        "One dashboard for 10 platforms — plus MCP, API, and CLI so your AI agents can publish too.",
       url,
       siteName: "Social0",
       type: "website",
@@ -279,7 +279,7 @@ export function buildHomeMetadata(path: "/" | "/home" = "/"): PageMetadata {
       card: "summary_large_image",
       title: homePageTitle,
       description:
-        "One dashboard for 9 platforms — plus MCP, API, and CLI so your AI agents can publish too.",
+        "One dashboard for 10 platforms — plus MCP, API, and CLI so your AI agents can publish too.",
       images: [absoluteUrl("/og-image.jpg")],
       creator: "@social0_app",
     },

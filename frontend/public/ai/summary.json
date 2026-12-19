@@ -1,7 +1,7 @@
 {
   "name": "Social0",
   "url": "https://social0.app",
-  "description": "Multi-platform social media scheduler for creators, founders, and AI agents. Compose once and publish or schedule to 9 networks from one dashboard, or through MCP, the REST API, and the CLI.",
+  "description": "Multi-platform social media scheduler for creators, founders, and AI agents. Compose once and publish or schedule to 10 networks from one dashboard, or through MCP, the REST API, and the CLI.",
   "category": "Social media scheduling software",
   "platforms": [
     "X (Twitter)",
@@ -18,5 +18,5 @@
   "docs": "https://docs.social0.app",
   "llms": "https://social0.app/llms.txt",
   "contact": "support@social0.app",
-  "updated": "2026-12-19T18:09:36.363Z"
+  "updated": "2026-12-19T18:53:52.803Z"
 }

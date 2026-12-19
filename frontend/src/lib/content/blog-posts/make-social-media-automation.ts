@@ -3,7 +3,7 @@ import type { BlogPost } from "../blog-types";
 export const makeSocialMediaAutomation: BlogPost = {
   slug: "make-social-media-automation",
   category: "AI & automation",
-  metaTitle: "Make.com Social Media Automation: Post to 9 Networks (2026)",
+  metaTitle: "Make.com Social Media Automation: Post to 10 Networks (2026)",
   metaDescription:
     "Build a Make scenario that posts and schedules to X, LinkedIn, Instagram, TikTok, Threads and Bluesky with one HTTP module, from Google Sheets, RSS or an AI step.",
   keywords: [
@@ -83,7 +83,7 @@ export const makeSocialMediaAutomation: BlogPost = {
     {
       type: "callout",
       title: "Add a review step for AI posts",
-      text: "If an AI module writes the text, send it to Slack or email first and only post after someone approves it. A scenario that posts unreviewed AI text to nine networks can embarrass you nine times at once.",
+      text: "If an AI module writes the text, send it to Slack or email first and only post after someone approves it. A scenario that posts unreviewed AI text to ten networks can embarrass you nine times at once.",
     },
     {
       type: "heading",
@@ -103,7 +103,7 @@ export const makeSocialMediaAutomation: BlogPost = {
     },
     {
       type: "cta",
-      text: "Post to 9 networks from one Make module. The API is on every plan, including Free.",
+      text: "Post to 10 networks from one Make module. The API is on every plan, including Free.",
       href: "/tools/api",
       label: "See the Social0 API",
     },

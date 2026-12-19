@@ -323,7 +323,7 @@ Here's the setup I use every Monday:
 
 1. Write 5 posts in one doc
 2. Paste each into Social0
-3. Pick 9 networks, hit schedule
+3. Pick 10 networks, hit schedule
 
 No copy-pasting into 9 apps. No missed days.
 

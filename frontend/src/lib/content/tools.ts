@@ -24,7 +24,7 @@ export const TOOLS: ToolPage[] = [
     label: "API",
     metaTitle: "Social Media Publishing API | Social0",
     metaDescription:
-      "REST API to create drafts, upload media, publish and schedule across 9 platforms, with API keys and webhooks on every plan.",
+      "REST API to create drafts, upload media, publish and schedule across 10 platforms, with API keys and webhooks on every plan.",
     keywords: [
       "social media api",
       "publish api",
@@ -648,7 +648,7 @@ export const TOOLS: ToolPage[] = [
         description: "Drafts, media, schedule, and status — not just caption generation.",
       },
       {
-        title: "Same 9 platforms",
+        title: "Same 10 platforms",
         description: "Whatever you connected in the dashboard is available to the agent.",
       },
     ],

@@ -178,7 +178,7 @@ export const socialMediaEngagementRate: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "The practical constraint is that per-platform native analytics all define this differently, so pulling a consistent number across nine networks by hand is tedious and error-prone. Social0's [analytics](/features/social-media-calendar) reports views, likes, comments, and engagement for the posts you published through it, across every connected account — with the same definition applied everywhere, which is the part that makes the trend line trustworthy.",
+      text: "The practical constraint is that per-platform native analytics all define this differently, so pulling a consistent number across ten networks by hand is tedious and error-prone. Social0's [analytics](/features/social-media-calendar) reports views, likes, comments, and engagement for the posts you published through it, across every connected account — with the same definition applied everywhere, which is the part that makes the trend line trustworthy.",
     },
     {
       type: "cta",

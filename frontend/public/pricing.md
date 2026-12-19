@@ -27,7 +27,7 @@ Starter, Growth, Pro and Max are no longer offered to new customers. Existing su
 
 ### Every paid plan (Creator and Agency)
 
-- All 9 networks: X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, and Pinterest
+- All 10 networks: X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon, and Pinterest
 - Unlimited posts and scheduling
 - Content types: text, image, video, threads, collections
 - Calendar, drafts, and posting queue

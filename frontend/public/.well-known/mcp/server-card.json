@@ -1,6 +1,6 @@
 {
   "name": "Social0 MCP",
-  "description": "Publish and schedule to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, and Pinterest from Claude, ChatGPT, Cursor, or any MCP host.",
+  "description": "Publish and schedule to Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky, Mastodon, and Pinterest from Claude, ChatGPT, Cursor, or any MCP host.",
   "version": "0.4.2",
   "serverUrl": "https://mcp.social0.app/mcp",
   "documentationUrl": "https://docs.social0.app/docs/integrations/mcp",

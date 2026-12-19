@@ -7,7 +7,7 @@
 **Compose once. Publish everywhere.**
 
 A multi-platform social scheduler with live analytics, a unified inbox, and automation built in.
-One composer publishes to nine networks in parallel, and everything the dashboard can do is also
+One composer publishes to ten networks in parallel, and everything the dashboard can do is also
 available over a REST API, a CLI, and an MCP server for AI agents.
 
 [**social0.app**](https://social0.app) · [Docs](https://docs.social0.app) · [API reference](https://api.social0.app/openapi.json) · [MCP](https://mcp.social0.app)
@@ -18,7 +18,7 @@ available over a REST API, a CLI, and an MCP server for AI agents.
 ![Fastify](https://img.shields.io/badge/Fastify-5-000000)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Pages%20%C2%B7%20R2-f38020)
 
-**142,000 lines of TypeScript · 423 tests · 49 migrations · 9 networks · live at social0.app, first commit February 2026**
+**142,000 lines of TypeScript · 423 tests · 49 migrations · 10 networks · live at social0.app, first commit February 2026**
 
 </div>
 

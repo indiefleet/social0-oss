@@ -106,7 +106,7 @@ export const zapierSocialMediaAutomation: BlogPost = {
     },
     {
       type: "cta",
-      text: "Post to 9 networks from one Zap. The API is on every Social0 plan, including Free.",
+      text: "Post to 10 networks from one Zap. The API is on every Social0 plan, including Free.",
       href: "/tools/api",
       label: "See the Social0 API",
     },

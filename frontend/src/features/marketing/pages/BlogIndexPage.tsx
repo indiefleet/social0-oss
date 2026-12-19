@@ -61,7 +61,7 @@ export default function BlogIndexPage() {
             Blog
           </p>
           <h1 className="max-w-3xl font-serif text-[clamp(32px,5vw,48px)] leading-tight tracking-tight text-[#333C4D] dark:text-white">
-            Notes on publishing to nine networks at once
+            Notes on publishing to ten networks at once
           </h1>
           <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
             Platform specs we keep current because our own composer enforces

@@ -109,7 +109,7 @@ Also: Better Auth `/api/auth/*`, billing `/api/billing/*`, connect, media, team,
 | BullMQ publish fallback | ✅ |
 | Publish now + SSE | ✅ |
 | Schedule + cron dispatch | ✅ |
-| Better Auth + 9 platforms | ✅ |
+| Better Auth + 10 platforms | ✅ |
 | Analytics + inbox (live platform APIs) | ✅ (`LIVE_PLATFORMS` in `lib/live-platforms.ts`) |
 | Billing (Dodo) + webhook | ✅ |
 | Teams / workspaces | ✅ |

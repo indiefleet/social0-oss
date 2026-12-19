@@ -78,7 +78,7 @@ const EXTRA_MONTHLY = `$${formatMoney(AGENCY_EXTRA_ACCOUNT_PRICE.monthly)}`;
 /** Shared by both sellable plans. */
 const CORE_FEATURES = [
   "Unlimited posts and scheduling",
-  "All 9 networks",
+  "All 10 networks",
   "Calendar, drafts & posting queue",
   "Threads, carousels & per-platform captions",
   "REST API, hosted MCP & CLI",
@@ -119,7 +119,7 @@ export const PLAN_HIGHLIGHTS: Record<
     lead: "Everything you need to post everywhere",
     items: [
       `Up to ${CREATOR_ACCOUNTS} connected accounts`,
-      "Unlimited posts on all 9 networks",
+      "Unlimited posts on all 10 networks",
       "Bulk tools, auto-repost & auto-plug",
       "REST API, MCP & CLI (1,000 requests / hour)",
     ],

@@ -199,7 +199,7 @@ export const connectSocialAccountsTroubleshooting: BlogPost = {
     },
     {
       type: "cta",
-      text: "Connect nine networks with official OAuth and visible token health.",
+      text: "Connect ten networks with official OAuth and visible token health.",
       href: "/features",
       label: "See supported platforms",
     },

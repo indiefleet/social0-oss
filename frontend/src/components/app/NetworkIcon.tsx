@@ -4,7 +4,7 @@ import { networkLabel } from "./network";
 import { deliveryTone, type DeliveryTone } from "./status";
 
 type NetworkIconProps = {
-  /** Platform id: linkedin, facebook, bluesky, youtube, pinterest, instagram, tiktok, twitter_x, threads. */
+  /** Platform id: linkedin, facebook, bluesky, youtube, pinterest, instagram, tiktok, twitter_x, threads, mastodon. */
   network: string;
   size?: number;
   className?: string;
@@ -12,7 +12,7 @@ type NetworkIconProps = {
   label?: string;
 };
 
-/** Brand glyph for one of the 9 networks (wraps PlatformIcon, adds a label). */
+/** Brand glyph for one of the 10 networks (wraps PlatformIcon, adds a label). */
 export function NetworkIcon({
   network,
   size = 16,

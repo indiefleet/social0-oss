@@ -63,7 +63,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
       "post to twitter from claude code",
       "social media MCP server claude code",
     ],
-    heroHeadline: "Post from Claude Code: one command, nine networks",
+    heroHeadline: "Post from Claude Code: one command, ten networks",
     heroSubheadline:
       "Add the Social0 MCP server with a single `claude mcp add` line, or let Claude Code run the `social0` CLI. It reads your git log and changelog, you approve the text, Social0 schedules it.",
     blocks: [
@@ -157,7 +157,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
       {
         question: "Which social networks can Claude Code post to through Social0?",
         answer:
-          "X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky and Pinterest, for the accounts you connected in the dashboard.",
+          "X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon and Pinterest, for the accounts you connected in the dashboard.",
       },
     ],
     related: [
@@ -182,7 +182,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
     ],
     heroHeadline: "Social media MCP for Cursor: paste one config, sign in, post",
     heroSubheadline:
-      "Add Social0 to `.cursor/mcp.json`, approve it in the browser, and Cursor's agent can draft, schedule and publish to nine networks while it has your repo in context.",
+      "Add Social0 to `.cursor/mcp.json`, approve it in the browser, and Cursor's agent can draft, schedule and publish to ten networks while it has your repo in context.",
     blocks: [
       {
         label: "Remote MCP: add to ~/.cursor/mcp.json (all projects) or .cursor/mcp.json (one project)",
@@ -355,7 +355,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
     ],
     heroHeadline: "Post from the Codex CLI with Social0 MCP",
     heroSubheadline:
-      "Register Social0 with `codex mcp add`, sign in once, and Codex can schedule and publish to nine networks, or run the `social0` CLI from its shell.",
+      "Register Social0 with `codex mcp add`, sign in once, and Codex can schedule and publish to ten networks, or run the `social0` CLI from its shell.",
     blocks: [
       {
         label: "Option A: remote MCP (OAuth)",
@@ -454,7 +454,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
     ],
     heroHeadline: "Post from Gemini CLI with Social0 MCP",
     heroSubheadline:
-      "Register Social0 with `gemini mcp add`, authenticate once with `/mcp auth`, and Gemini CLI can draft, schedule and publish to nine networks, or run the `social0` CLI from its shell.",
+      "Register Social0 with `gemini mcp add`, authenticate once with `/mcp auth`, and Gemini CLI can draft, schedule and publish to ten networks, or run the `social0` CLI from its shell.",
     blocks: [
       {
         label: "Option A: remote MCP (OAuth)",
@@ -651,7 +651,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
     ],
     heroHeadline: "Post from Grok through the xAI API",
     heroSubheadline:
-      "xAI's API can attach a remote MCP server to a Grok request. Point it at Social0 with an API key and Grok can draft, schedule and publish to nine networks.",
+      "xAI's API can attach a remote MCP server to a Grok request. Point it at Social0 with an API key and Grok can draft, schedule and publish to ten networks.",
     blocks: [
       {
         label: "xAI Responses API with the Social0 MCP server",
@@ -734,7 +734,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
     ],
     heroHeadline: "Post from Hermes Agent with Social0 MCP",
     heroSubheadline:
-      "Register Social0 with `hermes mcp add`, sign in with OAuth, and Hermes Agent can schedule and publish to nine networks, or run the `social0` CLI from its shell.",
+      "Register Social0 with `hermes mcp add`, sign in with OAuth, and Hermes Agent can schedule and publish to ten networks, or run the `social0` CLI from its shell.",
     blocks: [
       {
         label: "Option A: remote MCP (OAuth)",
@@ -830,7 +830,7 @@ export const AGENT_SETUPS: AgentSetup[] = [
     ],
     heroHeadline: "Post from OpenClaw with Social0",
     heroSubheadline:
-      "Save Social0 as an OpenClaw MCP server and sign in with OAuth, or install the Social0 skill. Either way OpenClaw can draft, schedule and publish to nine networks.",
+      "Save Social0 as an OpenClaw MCP server and sign in with OAuth, or install the Social0 skill. Either way OpenClaw can draft, schedule and publish to ten networks.",
     blocks: [
       {
         label: "Option A: remote MCP (OAuth)",

@@ -1,6 +1,6 @@
 # Social0 agent instructions
 
-Social0 publishes and schedules social posts across X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, and Pinterest.
+Social0 publishes and schedules social posts across X (Twitter), LinkedIn, Instagram, TikTok, YouTube, Facebook Pages, Threads, Bluesky, Mastodon, and Pinterest.
 
 ## When to use this
 

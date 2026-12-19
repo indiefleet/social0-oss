@@ -332,16 +332,16 @@ export const SOCIAL_MEDIA_POSTER: StandaloneTool = {
   name: "Post to All Social Media at Once",
   metaTitle: "Post to All Social Media at Once: Free Multi-Poster | Social0",
   metaDescription:
-    "Write one post and check it against X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest and Bluesky as you type, then post it everywhere free.",
+    "Write one post and check it against X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Bluesky and Mastodon as you type, then post it everywhere free.",
   intro:
-    "Write your post once and see right away which of the 9 networks it fits: X's 280 characters, Bluesky's 300, Threads' 500 and the rest. When it fits, press Post and Social0 publishes it to every network you picked, now or on a schedule.",
+    "Write your post once and see right away which of the 10 networks it fits: X's 280 characters, Bluesky's 300, Threads' 500 and the rest. When it fits, press Post and Social0 publishes it to every network you picked, now or on a schedule.",
   howTo: [
     "Write or paste your post. Each network's tile turns red if it's too long there.",
     "Tap a tile to leave that network out, or shorten the post until everything fits.",
     "Press Post. Social0 opens the post as a draft; connect your accounts once and publish or schedule it.",
   ],
   notes: [
-    "Limits: X 280, Bluesky 300, Threads 500, Pinterest 500, Instagram 2,200, LinkedIn 3,000, TikTok 4,000, YouTube 5,000, Facebook 63,206.",
+    "Limits: X 280, Bluesky 300, Threads 500, Pinterest 500, Mastodon 500, Instagram 2,200, LinkedIn 3,000, TikTok 4,000, YouTube 5,000, Facebook 63,206.",
     "Instagram, TikTok and YouTube need a photo or video; add it in Social0 before you post.",
     FREE_PLAN,
   ],
@@ -349,7 +349,7 @@ export const SOCIAL_MEDIA_POSTER: StandaloneTool = {
     {
       question: "How do I post to all social media at once?",
       answer:
-        "Use a scheduler that connects to every network. Write the post here, check it fits everywhere, then press Post: Social0 publishes it to X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest and Bluesky in one go.",
+        "Use a scheduler that connects to every network. Write the post here, check it fits everywhere, then press Post: Social0 publishes it to X, LinkedIn, Instagram, Facebook, Threads, TikTok, YouTube, Pinterest, Bluesky and Mastodon in one go.",
     },
     {
       question: "Is it free?",
@@ -676,7 +676,7 @@ export const BEST_TIME: StandaloneTool = {
     {
       question: "How do I post at the right time without being online?",
       answer:
-        "Schedule it. Social0 posts at the exact time you pick in any time zone to up to 9 networks, free for 3 accounts.",
+        "Schedule it. Social0 posts at the exact time you pick in any time zone to up to 10 networks, free for 3 accounts.",
     },
   ],
 };
