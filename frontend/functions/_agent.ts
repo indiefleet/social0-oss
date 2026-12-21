@@ -290,7 +290,7 @@ export function mcpCrawlerHtml(opts: CrawlerOpts = {}): string {
     <li>Suggest which platforms fit a caption and media.</li>
   </ul>
   <p>Tools: list_accounts, create_draft, update_draft, delete_draft, publish_post, publish_now, schedule_post, schedule_content, upload_media, get_publish_status, list_posts, get_post, suggest_best_platforms.</p>${faqHtml(opts.faqs)}
-  <p>MCP, the REST API and the CLI are on every plan, including Free. <a href="${SITE}/pricing">Pricing</a> · <a href="https://docs.social0.app/docs/integrations/mcp">MCP docs</a> · <a href="${SITE}/developers">Developers</a> · <a href="${SITE}/">Social0</a></p>
+  <p>MCP, the REST API and the CLI are on every plan, including Free. <a href="${SITE}/pricing">Pricing</a> · <a href="https://docs.social0.app/docs/integrations/mcp">MCP docs</a> · <a href="https://glama.ai/mcp/connectors/io.github.Abhishek-B-R/social0-mcp">Listed on Glama</a> · <a href="${SITE}/developers">Developers</a> · <a href="${SITE}/">Social0</a></p>
 </article>`;
 }
 
