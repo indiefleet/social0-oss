@@ -8,6 +8,7 @@ const { store, mocks } = vi.hoisted(() => ({
   store: {
     settings: new Map<string, SettingsRow>(),
     live: new Map<string, Record<string, unknown>>(),
+    payments: new Map<string, Record<string, unknown>>(),
   },
   mocks: {
     setSubscription: vi.fn(),
@@ -44,6 +45,13 @@ vi.mock("standardwebhooks", () => ({
 }));
 vi.mock("dodopayments", () => ({
   default: class {
+    payments = {
+      retrieve: async (id: string) => {
+        const p = store.payments.get(id);
+        if (!p) throw Object.assign(new Error("not found"), { status: 404 });
+        return p;
+      },
+    };
     subscriptions = {
       retrieve: async (id: string) => {
         const sub = store.live.get(id);
@@ -158,9 +166,10 @@ describe("dodo webhook → referral commissions", () => {
     expect(mocks.record).toHaveBeenCalledWith(expect.objectContaining({ payment_id: "pay_1" }));
   });
 
-  it.each(["refund.succeeded", "dispute.lost", "dispute.accepted"])(
+  it.each(["refund.succeeded", "dispute.lost", "dispute.accepted", "dispute.expired"])(
     "reverses the commission on %s",
     async (type) => {
+      store.payments.set("pay_1", { subscription_id: null });
       const res = await deliver(type, { payment_id: "pay_1", refund_id: "ref_1" });
       expect(res.status).toBe(200);
       expect(mocks.reverse).toHaveBeenCalledWith("pay_1");
@@ -177,5 +186,57 @@ describe("dodo webhook → referral commissions", () => {
     mocks.record.mockRejectedValueOnce(new Error("db down"));
     const res = await deliver("payment.succeeded", { payment_id: "pay_2", status: "succeeded" });
     expect(res.status).toBe(500);
+  });
+
+  describe("plan end on refund / dispute", () => {
+    beforeEach(() => {
+      store.settings.clear();
+      store.payments.clear();
+      store.settings.set("user_1", { subscriptionId: "sub_1", subscriptionTier: "pro" });
+      // A renewal charge: another billing email, no user id, only the subscription.
+      store.payments.set("pay_r", { subscription_id: "sub_1", customer: { email: "other@example.com" } });
+      mocks.forceCancel.mockResolvedValue({ ok: true });
+    });
+
+    it.each(["refund.succeeded", "dispute.lost", "dispute.accepted", "dispute.expired"])(
+      "ends the plan on %s",
+      async (type) => {
+        const res = await deliver(type, { payment_id: "pay_r", is_partial: false });
+        expect(res.status).toBe(200);
+        expect(mocks.setSubscription).toHaveBeenCalledWith(
+          "user_1",
+          expect.objectContaining({ tier: "free", subscriptionId: null }),
+        );
+        expect(mocks.forceCancel).toHaveBeenCalledWith("sub_1");
+      },
+    );
+
+    it.each(["dispute.opened", "dispute.won", "dispute.challenged"])(
+      "keeps the plan on %s",
+      async (type) => {
+        await deliver(type, { payment_id: "pay_r" });
+        expect(mocks.setSubscription).not.toHaveBeenCalled();
+      },
+    );
+
+    it("keeps the plan on a partial refund", async () => {
+      const res = await deliver("refund.succeeded", { payment_id: "pay_r", is_partial: true });
+      expect(res.status).toBe(200);
+      expect(mocks.setSubscription).not.toHaveBeenCalled();
+    });
+
+    it("returns 5xx for a payment Dodo does not know, so it is retried", async () => {
+      const res = await deliver("refund.succeeded", { payment_id: "pay_missing" });
+      expect(res.status).toBe(500);
+      expect(mocks.setSubscription).not.toHaveBeenCalled();
+    });
+
+    it("does not touch the plan when the refunded subscription is not the stored one", async () => {
+      store.payments.set("pay_dup", { subscription_id: "sub_dup" });
+      const res = await deliver("refund.succeeded", { payment_id: "pay_dup" });
+      expect(res.status).toBe(200);
+      expect(mocks.setSubscription).not.toHaveBeenCalled();
+      expect(mocks.forceCancel).toHaveBeenCalledWith("sub_dup");
+    });
   });
 });

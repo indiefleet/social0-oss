@@ -996,12 +996,84 @@ export async function reconcileLapsedSubscriptions(): Promise<{
   return { checked: rows.length, changed, failed };
 }
 
-/** Money back to the customer: a refund, or a chargeback the merchant lost. */
+/**
+ * Money back to the customer: a refund, or a chargeback the merchant lost
+ * (accepted, expired unanswered, or lost). dispute.opened / challenged / won
+ * return nothing, so they are not here.
+ */
 const REFERRAL_REVERSAL_EVENTS = new Set([
   "refund.succeeded",
   "dispute.lost",
   "dispute.accepted",
+  "dispute.expired",
 ]);
+
+/**
+ * End the paid plan behind a refunded or lost payment. The event carries only
+ * the payment id (renewals can also carry another billing email), so the
+ * subscription comes from Dodo and the user from the stored subscription_id.
+ *
+ * Fails safe: a partial refund, an unreadable payment or a missing API key
+ * keep access. An unknown payment throws (5xx, Dodo retries) instead of being
+ * acked and lost.
+ */
+async function handlePaymentReversed(
+  eventType: string,
+  data: { payment_id?: string | null; is_partial?: boolean | null },
+): Promise<void> {
+  const paymentId = data.payment_id;
+  if (!paymentId) return;
+  if (eventType === "refund.succeeded" && data.is_partial) {
+    console.log("[dodo webhook] Partial refund: plan kept", { paymentId });
+    return;
+  }
+  if (!apiKey) {
+    console.error("[dodo webhook] Refund/dispute not applied: no API key", {
+      paymentId,
+    });
+    return;
+  }
+  const client = new DodoPayments({ bearerToken: apiKey, environment });
+  // 404 or any other error throws on purpose: the retry may find the payment.
+  const payment = await client.payments.retrieve(paymentId);
+  const subscriptionId = payment.subscription_id ?? null;
+  if (!subscriptionId) {
+    console.warn("[dodo webhook] Reversed payment has no subscription", {
+      paymentId,
+    });
+    return;
+  }
+
+  const owner = await db.query.userSettings.findFirst({
+    where: eq(userSettings.subscriptionId, subscriptionId),
+    columns: { userId: true },
+  });
+  // Stop further billing whether or not this is the user's current plan: a
+  // refunded charge must not keep renewing, and a later "active" event for it
+  // re-reads Dodo and sees it cancelled.
+  const cancelled = await forceCancelDodoSubscription(subscriptionId);
+  if (!cancelled.ok) {
+    console.error("[dodo webhook] Could not cancel refunded subscription", {
+      subscriptionId,
+      message: cancelled.message,
+    });
+  }
+  if (!owner) {
+    console.log("[dodo webhook] Reversed payment is not a current plan", {
+      paymentId,
+      subscriptionId,
+    });
+    return;
+  }
+  await handleSubscriptionCancelledOrExpired({
+    data: { subscription_id: subscriptionId, status: "expired" },
+  });
+  console.log("[dodo webhook] Plan ended after refund/dispute", {
+    eventType,
+    paymentId,
+    subscriptionId,
+  });
+}
 
 export async function handleDodoWebhook(request: Request) {
   if (!webhookSecret) {
@@ -1066,9 +1138,12 @@ export async function handleDodoWebhook(request: Request) {
       await handlePaymentSucceeded({ data });
       await recordReferralCommission(data as DodoPaymentData);
     } else if (REFERRAL_REVERSAL_EVENTS.has(eventType) && data) {
-      await reverseReferralCommission(
-        (data as { payment_id?: string | null }).payment_id,
-      );
+      const reversed = data as {
+        payment_id?: string | null;
+        is_partial?: boolean | null;
+      };
+      await reverseReferralCommission(reversed.payment_id);
+      await handlePaymentReversed(eventType, reversed);
     } else if (eventType === "payment.failed" && data) {
       await handlePaymentFailed({ data });
     } else if (SUBSCRIPTION_EVENTS.has(eventType) && data) {
