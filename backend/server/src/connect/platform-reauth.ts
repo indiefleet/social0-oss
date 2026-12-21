@@ -95,6 +95,10 @@ export async function platformReauth(
   // retry" on a post come back to that post instead of Accounts.
   const returnTo = sanitizeReturnToPath(req.parsedUrl.searchParams.get("returnTo"));
   if (returnTo) reauthUrl.searchParams.set("returnTo", returnTo);
+  // X: the explicit "Switch back to Social0's X app" (see platform-start).
+  if (req.parsedUrl.searchParams.get("xApp") === "social0") {
+    reauthUrl.searchParams.set("xApp", "social0");
+  }
 
   return RouteResponse.redirect(reauthUrl);
 }

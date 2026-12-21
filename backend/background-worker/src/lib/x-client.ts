@@ -23,11 +23,16 @@ export function requestTimeoutPlugin(timeoutMs: number): ITwitterApiClientPlugin
   };
 }
 
-/** OAuth 1.0a user client for the crons, with the request timeout applied. */
-export function createXUserClient(tokens: TwitterApiTokens): TwitterApi {
-  return new TwitterApi(tokens, {
-    plugins: [requestTimeoutPlugin(X_REQUEST_TIMEOUT_MS)],
-  });
+/**
+ * User client for the crons, with the request timeout applied: OAuth 1.0a
+ * tokens (Social0's app) or an OAuth 2.0 bearer user token (the owner's own
+ * X app, from `resolveXAuth`).
+ */
+export function createXUserClient(tokens: TwitterApiTokens | string): TwitterApi {
+  const settings = { plugins: [requestTimeoutPlugin(X_REQUEST_TIMEOUT_MS)] };
+  return typeof tokens === "string"
+    ? new TwitterApi(tokens, settings)
+    : new TwitterApi(tokens, settings);
 }
 
 export type XErrorKind =

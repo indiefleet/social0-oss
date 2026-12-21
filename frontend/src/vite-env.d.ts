@@ -9,6 +9,8 @@ interface ImportMetaEnv {
   readonly VITE_CANNY_BOARD_TOKEN?: string;
   readonly VITE_APP_BUILD_ID?: string;
   readonly VITE_VEMETRIC_TOKEN?: string;
+  /** "true" shows "Use your own X app" (Agency). Server flag: X_BYOK_ENABLED. */
+  readonly VITE_X_BYOK_ENABLED?: string;
 }
 
 interface ImportMeta {

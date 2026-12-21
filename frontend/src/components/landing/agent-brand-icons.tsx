@@ -1,4 +1,6 @@
 import { useId } from "react";
+import hermesAgentIcon from "@/assets/brand/hermes-agent.png";
+import museIcon from "@/assets/brand/muse.png";
 
 /** Official-style brand marks for agent landing surfaces. */
 
@@ -124,4 +126,55 @@ export function McpIcon({ className }: { className?: string }) {
       <path fill="currentColor" d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245" />
     </svg>
   );
+}
+
+/** Claude Code's pixel mascot (Clawd), as drawn in the Claude Code terminal. */
+export function ClaudeCodeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 -4 18 18" xmlns="http://www.w3.org/2000/svg" className={className} shapeRendering="crispEdges" aria-hidden>
+      <g fill="#d97757">
+        <rect x="3" y="0" width="12" height="2" />
+        <rect x="3" y="2" width="2" height="2" />
+        <rect x="6" y="2" width="6" height="2" />
+        <rect x="13" y="2" width="2" height="2" />
+        <rect x="1" y="4" width="16" height="2" />
+        <rect x="3" y="6" width="12" height="2" />
+        <rect x="4" y="8" width="1" height="2" />
+        <rect x="6" y="8" width="1" height="2" />
+        <rect x="11" y="8" width="1" height="2" />
+        <rect x="13" y="8" width="1" height="2" />
+      </g>
+    </svg>
+  );
+}
+
+/** xAI's Grok Bot character: a round body with two eyes looking up and right. Follows the text color. */
+export function GrokBotIcon({ className }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg viewBox="-96 621 862 862" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden>
+      <mask id={`gb-${id}`}>
+        <circle cx="335" cy="1052" r="431" fill="#fff" />
+        <path
+          fill="#000"
+          d="M268 988C240 945 240 880 290 838C335 800 420 795 470 860C495 893 480 937 432 937C410 937 393 927 382 911C376 902 360 906 362 920C380 945 375 985 345 1000C320 1012 285 1008 268 988Z"
+        />
+        <path
+          fill="#000"
+          d="M512 845C485 800 475 750 510 727C560 700 640 760 665 805C678 830 670 850 655 852C637 853 618 842 603 822C597 813 586 802 588 815C600 835 605 865 578 875C555 882 528 870 512 845Z"
+        />
+      </mask>
+      <circle cx="335" cy="1052" r="431" fill="currentColor" mask={`url(#gb-${id})`} />
+    </svg>
+  );
+}
+
+/** Nous Research's Hermes Agent app icon. */
+export function HermesIcon({ className }: { className?: string }) {
+  return <img src={hermesAgentIcon} alt="" className={`rounded-[3px] ${className ?? ""}`} />;
+}
+
+/** Meta's Muse app icon. */
+export function MuseIcon({ className }: { className?: string }) {
+  return <img src={museIcon} alt="" className={`rounded-[3px] ${className ?? ""}`} />;
 }

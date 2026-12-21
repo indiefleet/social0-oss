@@ -135,6 +135,44 @@ export const legalAcceptances = pgTable("legal_acceptances", {
   userAgent: text("user_agent"),
 });
 
+// ===== X APP CREDENTIALS (bring your own X key, Agency) =====
+/** Status of a user's own X app. Anything but `active` stops every X call through it. */
+export const X_APP_CREDENTIAL_STATUSES = ["active", "invalid", "no_credits", "revoked"] as const;
+export type XAppCredentialStatus = (typeof X_APP_CREDENTIAL_STATUSES)[number];
+
+/**
+ * A user's own X developer app (OAuth 2.0 confidential client). Client id and
+ * secret are `encryptToken`-ed with the row id as AAD and never leave the
+ * server; only `key_last4` (of the client id) is shown. X accounts connected
+ * through it point here via `connected_accounts.x_app_credential_id`.
+ * Migration 0062.
+ */
+export const xAppCredentials = pgTable(
+  "x_app_credentials",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: text("user_id")
+      .references(() => user.id, { onDelete: "cascade" })
+      .notNull(),
+    label: text("label").notNull(),
+    authMode: text("auth_mode").$type<"oauth2">().default("oauth2").notNull(),
+    encryptedClientId: text("encrypted_client_id").notNull(),
+    encryptedClientSecret: text("encrypted_client_secret").notNull(),
+    keyLast4: text("key_last4").notNull(),
+    status: text("status").$type<XAppCredentialStatus>().default("active").notNull(),
+    lastVerifiedAt: timestamp("last_verified_at"),
+    lastError: text("last_error"),
+    /** The non-active status the owner was last emailed about (once per change). */
+    statusNotified: text("status_notified"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => ({
+    /** One X app per user. */
+    userUnique: uniqueIndex("x_app_credentials_user_id_uidx").on(table.userId),
+  }),
+);
+
 // ===== CONNECTED ACCOUNTS =====
 export const connectedAccounts = pgTable("connected_accounts", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -159,6 +197,15 @@ export const connectedAccounts = pgTable("connected_accounts", {
   platformMetadata: jsonb("platform_metadata").$type<Record<string, unknown>>(),
   isTwitterPremium: boolean("is_twitter_premium").default(false),
   platformAccountType: text("platform_account_type").default("personal"), // 'personal' | 'company' (e.g. LinkedIn company pages)
+  /**
+   * X only. Null = Social0's own X app (OAuth 1.0a: access token + secret in
+   * the two token columns). Set = the owner's own X app (OAuth 2.0: access +
+   * refresh token, `tokenExpiresAt` = access token expiry). Never fall back
+   * from one to the other: see `resolveXAuth`. Migration 0062.
+   */
+  // No action (checked at statement end): deleting the app with accounts on it
+  // still fails, but a user delete cascading to both tables does not.
+  xAppCredentialId: uuid("x_app_credential_id").references(() => xAppCredentials.id),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

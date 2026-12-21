@@ -17,6 +17,14 @@ import { retryBookingWrite } from "../lib/retry-booking-write.js";
 import { chargeXSpend, refundXSpend } from "@social0/shared/lib/x-spend";
 import { hasXLink } from "@social0/shared/lib/x-link";
 import { classifyXError, createXUserClient } from "../lib/x-client.js";
+import {
+  isXAuthError,
+  isXByokAccount,
+  noteXByokApiFailure,
+  resolveXAuth,
+  takeXByokWrite,
+  type XAuth,
+} from "@social0/shared/lib/x-auth";
 
 /**
  * Plugs checked per run. Every watching plug costs one X read per run, so an
@@ -97,7 +105,8 @@ export async function runAutoplugCron() {
   const appSecret = env.TWITTER_CONSUMER_SECRET;
 
   // Operator misconfiguration, not the users' plugs: hold every plug where it
-  // is until the app credentials are back. Failing them here failed every
+  // is until the app credentials are back. (Plugs on an owner's own X app
+  // are held too: the check stays exactly as it was for everyone else.) Failing them here failed every
   // watching plug within a few runs, and restoring the keys brought none back
   // (only `watching` plugs are scanned). Checked before the stamp below, so
   // the plugs also keep their place in the rotation.
@@ -131,6 +140,8 @@ export async function runAutoplugCron() {
       userId: connectedAccounts.userId,
       encryptedAccessToken: connectedAccounts.encryptedAccessToken,
       encryptedRefreshToken: connectedAccounts.encryptedRefreshToken,
+      tokenExpiresAt: connectedAccounts.tokenExpiresAt,
+      xAppCredentialId: connectedAccounts.xAppCredentialId,
       platformUserId: connectedAccounts.platformUserId,
       isActive: connectedAccounts.isActive,
     })
@@ -200,42 +211,73 @@ export async function runAutoplugCron() {
       continue;
     }
 
-    let accessToken: string;
+    // The owner's own X app (OAuth 2.0): never Social0's app, never its
+    // budget. An app that is out of credits / invalid, or X not answering the
+    // refresh, holds the plug; an account that must reconnect fails it.
+    let xAuth: XAuth | null = null;
+    if (isXByokAccount(account)) {
+      try {
+        xAuth = await resolveXAuth(account);
+      } catch (e) {
+        const hold =
+          isXAuthError(e) &&
+          (e.code === "credential_inactive" || e.code === "refresh_unavailable");
+        console.warn(
+          "[cron/autoplug] own X app unavailable for plug",
+          plug.id,
+          isXAuthError(e) ? e.code : "error",
+        );
+        if (!hold) {
+          await db
+            .update(autoPlugs)
+            .set({ status: "failed", updatedAt: now })
+            .where(eq(autoPlugs.id, plug.id));
+        }
+        continue;
+      }
+    }
+
+    // Social0's app (OAuth 1.0a): token + secret, exactly as before.
+    let accessToken = "";
     let accessSecret: string | null = null;
-    try {
-      accessToken = decryptToken(
-        account.encryptedAccessToken,
-        plug.connectedAccountId,
-      );
-      if (account.encryptedRefreshToken) {
-        accessSecret = decryptToken(
-          account.encryptedRefreshToken,
+    if (!xAuth) {
+      try {
+        accessToken = decryptToken(
+          account.encryptedAccessToken,
           plug.connectedAccountId,
         );
+        if (account.encryptedRefreshToken) {
+          accessSecret = decryptToken(
+            account.encryptedRefreshToken,
+            plug.connectedAccountId,
+          );
+        }
+      } catch (e) {
+        console.error("[cron/autoplug] Decrypt token failed:", e);
+        await db
+          .update(autoPlugs)
+          .set({ status: "failed", updatedAt: now })
+          .where(eq(autoPlugs.id, plug.id));
+        continue;
       }
-    } catch (e) {
-      console.error("[cron/autoplug] Decrypt token failed:", e);
-      await db
-        .update(autoPlugs)
-        .set({ status: "failed", updatedAt: now })
-        .where(eq(autoPlugs.id, plug.id));
-      continue;
+
+      if (!accessSecret) {
+        await db
+          .update(autoPlugs)
+          .set({ status: "failed", updatedAt: now })
+          .where(eq(autoPlugs.id, plug.id));
+        continue;
+      }
     }
 
-    if (!accessSecret) {
-      await db
-        .update(autoPlugs)
-        .set({ status: "failed", updatedAt: now })
-        .where(eq(autoPlugs.id, plug.id));
-      continue;
-    }
-
-    const client = createXUserClient({
-      appKey,
-      appSecret,
-      accessToken,
-      accessSecret,
-    });
+    const client = xAuth
+      ? createXUserClient(xAuth.accessToken)
+      : createXUserClient({
+          appKey,
+          appSecret,
+          accessToken,
+          accessSecret: accessSecret!,
+        });
 
     // Read the tweet. A failed read changed nothing on X, so anything X or the
     // network might recover from leaves the plug watching for the next run;
@@ -266,6 +308,7 @@ export async function runAutoplugCron() {
       count = plug.metricType === "retweets" ? retweetCount : likeCount;
     } catch (e) {
       logXError("read", plug.id, plug.platformPostId, e);
+      await noteXByokApiFailure(xAuth, e);
       const kind = classifyXError(e);
       if (kind === "rate_limited") {
         // The limit is per user token: the account's other plugs would only
@@ -299,16 +342,26 @@ export async function runAutoplugCron() {
 
     // The reply is an X post (a link makes it 13x dearer): book it on the
     // owner's hidden X budget. Over budget = hold the plug, retry next run.
+    // On the owner's own X app X bills them: only the BYOK safety cap.
     const spendKind = hasXLink(plug.plugComment) ? "linkPost" : "post";
-    const spend = await chargeXSpend({
-      userId: account.userId,
-      tier: tierByUser.get(account.userId),
-      kind: spendKind,
-    });
-    if (!spend.ok) {
-      console.warn("[cron/autoplug] X budget refused the plug reply", plug.id, spend.reason);
-      await releaseCronWork(claimKey);
-      continue;
+    if (xAuth) {
+      const capped = await takeXByokWrite(account.userId);
+      if (capped) {
+        console.warn("[cron/autoplug] own X app daily write cap refused the plug reply", plug.id);
+        await releaseCronWork(claimKey);
+        continue;
+      }
+    } else {
+      const spend = await chargeXSpend({
+        userId: account.userId,
+        tier: tierByUser.get(account.userId),
+        kind: spendKind,
+      });
+      if (!spend.ok) {
+        console.warn("[cron/autoplug] X budget refused the plug reply", plug.id, spend.reason);
+        await releaseCronWork(claimKey);
+        continue;
+      }
     }
 
     let plugTweetId: string | null;
@@ -320,9 +373,10 @@ export async function runAutoplugCron() {
       plugTweetId = replyRes.data?.id ?? null;
     } catch (e) {
       logXError("reply", plug.id, plug.platformPostId, e);
+      await noteXByokApiFailure(xAuth, e);
       const kind = classifyXError(e);
       // Only a clean 429 is known not to have posted; anything else may have.
-      if (kind === "rate_limited") {
+      if (kind === "rate_limited" && !xAuth) {
         await refundXSpend({ userId: account.userId, kind: spendKind });
       }
       // X refused with a 429: no reply was created, so retry on a later run

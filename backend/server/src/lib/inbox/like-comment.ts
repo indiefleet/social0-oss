@@ -3,6 +3,7 @@
  */
 
 import { TwitterApi } from "twitter-api-v2";
+import { noteXByokApiFailure, xOAuth2UserClient, type XAuth } from "../x-auth.js";
 import { env } from "../env.js";
 import { jsonGet } from "../http-json.js";
 import { blueskySession, blueskySessionAfter401 } from "./bluesky-session.js";
@@ -12,6 +13,8 @@ export type LikeCommentInput = {
   commentId: string;
   accessToken: string;
   accessSecret?: string | null;
+  /** X: resolved credentials; OAuth 2.0 = the owner's own X app. */
+  xAuth?: XAuth;
   platformUserId: string;
   accountId?: string;
   accountHandle?: string | null;
@@ -47,18 +50,21 @@ async function likeFacebook(input: LikeCommentInput): Promise<LikeCommentResult>
 }
 
 async function likeTwitter(input: LikeCommentInput): Promise<LikeCommentResult> {
+  const ownAppClient = xOAuth2UserClient(input.xAuth);
   const appKey = env.TWITTER_CONSUMER_KEY;
   const appSecret = env.TWITTER_CONSUMER_SECRET;
-  if (!appKey || !appSecret || !input.accessSecret) {
+  if (!ownAppClient && (!appKey || !appSecret || !input.accessSecret)) {
     return fail("X credentials incomplete. Reconnect the account.");
   }
   try {
-    const client = new TwitterApi({
-      appKey,
-      appSecret,
-      accessToken: input.accessToken,
-      accessSecret: input.accessSecret,
-    });
+    const client =
+      ownAppClient ??
+      new TwitterApi({
+        appKey: appKey!,
+        appSecret: appSecret!,
+        accessToken: input.accessToken,
+        accessSecret: input.accessSecret!,
+      });
     if (input.unlike) {
       await client.v2.unlike(input.platformUserId, input.commentId);
     } else {
@@ -66,8 +72,9 @@ async function likeTwitter(input: LikeCommentInput): Promise<LikeCommentResult> 
     }
     return { ok: true };
   } catch (e) {
+    const byokMessage = await noteXByokApiFailure(input.xAuth, e);
     return fail(
-      e instanceof Error ? e.message : `X ${verb(input.unlike)} failed`,
+      byokMessage ?? (e instanceof Error ? e.message : `X ${verb(input.unlike)} failed`),
     );
   }
 }

@@ -17,6 +17,14 @@ import { chargeXSpend, refundXSpend } from "@social0/shared/lib/x-spend";
 import { hasXLink } from "@social0/shared/lib/x-link";
 import { classifyXError, createXUserClient } from "../lib/x-client.js";
 import {
+  isXAuthError,
+  isXByokAccount,
+  noteXByokApiFailure,
+  resolveXAuth,
+  takeXByokWrite,
+  type XAuth,
+} from "@social0/shared/lib/x-auth";
+import {
   claimCronWork,
   releaseCronWork,
   holdCronWork,
@@ -318,6 +326,9 @@ export async function runRepostCron() {
             connectedAccountId: postPublications.connectedAccountId,
             encryptedAccessToken: connectedAccounts.encryptedAccessToken,
             encryptedRefreshToken: connectedAccounts.encryptedRefreshToken,
+            tokenExpiresAt: connectedAccounts.tokenExpiresAt,
+            xAppCredentialId: connectedAccounts.xAppCredentialId,
+            accountUserId: connectedAccounts.userId,
             platformUserId: connectedAccounts.platformUserId,
             accountIsActive: connectedAccounts.isActive,
             accountInPostWorkspace: sql<boolean>`${connectedAccounts.workspaceId} is not distinct from ${posts.workspaceId}`,
@@ -482,38 +493,74 @@ export async function runRepostCron() {
         encryptedRefreshToken,
         platformUserId,
       } = xPub;
-      let accessToken: string;
-      let accessSecret: string | null = null;
-      try {
-        accessToken = decryptToken(
-          xPub.encryptedAccessToken,
-          connectedAccountId,
-        );
-        if (encryptedRefreshToken) {
-          accessSecret = decryptToken(
+
+      // The owner's own X app (OAuth 2.0): never Social0's app or budget. An
+      // app out of credits / invalid, or X not answering the refresh, leaves
+      // the event pending for a later run; a reconnect is a permanent failure.
+      let xAuth: XAuth | null = null;
+      if (isXByokAccount(xPub)) {
+        try {
+          xAuth = await resolveXAuth({
+            id: connectedAccountId,
+            userId: xPub.accountUserId,
+            encryptedAccessToken: xPub.encryptedAccessToken,
             encryptedRefreshToken,
+            tokenExpiresAt: xPub.tokenExpiresAt,
+            xAppCredentialId: xPub.xAppCredentialId,
+          });
+        } catch (e) {
+          console.warn(
+            "[cron/resurface] own X app unavailable",
+            ev.eventId,
+            isXAuthError(e) ? e.code : "error",
+          );
+          if (
+            isXAuthError(e) &&
+            (e.code === "credential_inactive" || e.code === "refresh_unavailable")
+          ) {
+            continue;
+          }
+          await failRun("permanent");
+          continue;
+        }
+      }
+
+      let accessToken = "";
+      let accessSecret: string | null = null;
+      if (!xAuth) {
+        try {
+          accessToken = decryptToken(
+            xPub.encryptedAccessToken,
             connectedAccountId,
           );
+          if (encryptedRefreshToken) {
+            accessSecret = decryptToken(
+              encryptedRefreshToken,
+              connectedAccountId,
+            );
+          }
+        } catch (e) {
+          console.error("[cron/resurface] Decrypt token failed:", e);
+          await failRun("permanent");
+          continue;
         }
-      } catch (e) {
-        console.error("[cron/resurface] Decrypt token failed:", e);
-        await failRun("permanent");
-        continue;
       }
 
       const userId = platformUserId ?? "";
-      if (!accessSecret || !userId) {
+      if ((!xAuth && !accessSecret) || !userId) {
         await failRun("permanent");
         continue;
       }
 
       // Timed out per request: a stalled X call must not hold the scheduler.
-      const client = createXUserClient({
-        appKey,
-        appSecret,
-        accessToken,
-        accessSecret,
-      });
+      const client = xAuth
+        ? createXUserClient(xAuth.accessToken)
+        : createXUserClient({
+            appKey,
+            appSecret,
+            accessToken,
+            accessSecret: accessSecret!,
+          });
 
       // Last gate before anything reaches X. Everything above is a read or an
       // idempotent terminal mark, so claiming here keeps the exclusive window
@@ -535,15 +582,25 @@ export async function runRepostCron() {
       // plain post: both go on the owner's hidden X budget. Over budget =
       // leave the event pending (nothing reached X) and retry next run.
       const spendKind = hasComment && hasXLink(hasComment) ? "linkPost" : "post";
-      const spend = await chargeXSpend({
-        userId: scheduleUserId,
-        tier: tierByUser.get(scheduleUserId),
-        kind: spendKind,
-      });
-      if (!spend.ok) {
-        console.warn("[cron/resurface] X budget refused the repost", ev.eventId, spend.reason);
-        await releaseCronWork(resurfaceEventClaimKey(ev.eventId));
-        continue;
+      if (xAuth) {
+        // X bills the owner's own app: only the BYOK safety cap applies.
+        const capped = await takeXByokWrite(scheduleUserId);
+        if (capped) {
+          console.warn("[cron/resurface] own X app daily write cap refused the repost", ev.eventId);
+          await releaseCronWork(resurfaceEventClaimKey(ev.eventId));
+          continue;
+        }
+      } else {
+        const spend = await chargeXSpend({
+          userId: scheduleUserId,
+          tier: tierByUser.get(scheduleUserId),
+          kind: spendKind,
+        });
+        if (!spend.ok) {
+          console.warn("[cron/resurface] X budget refused the repost", ev.eventId, spend.reason);
+          await releaseCronWork(resurfaceEventClaimKey(ev.eventId));
+          continue;
+        }
       }
       try {
         const previousPlugId = prevDoneByScheduleId.get(schedule.id) ?? null;
@@ -573,7 +630,8 @@ export async function runRepostCron() {
         }
       } catch (e) {
         console.error("[cron/resurface] Twitter API error:", e);
-        if (classifyXError(e) === "rate_limited") {
+        await noteXByokApiFailure(xAuth, e);
+        if (classifyXError(e) === "rate_limited" && !xAuth) {
           await refundXSpend({ userId: scheduleUserId, kind: spendKind });
         }
         const kind = hasComment

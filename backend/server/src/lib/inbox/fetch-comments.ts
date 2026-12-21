@@ -6,6 +6,7 @@
  */
 
 import { TwitterApi, type TweetV2 } from "twitter-api-v2";
+import { noteXByokApiFailure, xOAuth2UserClient, type XAuth } from "../x-auth.js";
 import { env } from "../env.js";
 import { extractHttpStatus } from "../twitter-errors.js";
 import {
@@ -53,6 +54,8 @@ export type CommentFetchInput = {
   platformUserId: string;
   accessToken: string;
   accessSecret?: string | null;
+  /** X: resolved credentials; OAuth 2.0 = the owner's own X app. */
+  xAuth?: XAuth;
   accountId: string;
   accountLabel: string | null;
   postId: string;
@@ -737,23 +740,27 @@ export async function fetchTwitterCommentsBatch(
 ): Promise<Record<string, CommentFetchResult>> {
   const out: Record<string, CommentFetchResult> = {};
   if (!inputs.length) return out;
-  const appKey = env.TWITTER_CONSUMER_KEY;
-  const appSecret = env.TWITTER_CONSUMER_SECRET;
   const first = inputs[0]!;
-  if (!appKey || !appSecret || !first.accessSecret) {
-    for (const input of inputs) {
-      out[input.publicationId] = err(
-        "Twitter credentials incomplete. Reconnect the X account.",
-      );
+  // The owner's own X app (OAuth 2.0 bearer); otherwise Social0's app as before.
+  let client = xOAuth2UserClient(first.xAuth);
+  if (!client) {
+    const appKey = env.TWITTER_CONSUMER_KEY;
+    const appSecret = env.TWITTER_CONSUMER_SECRET;
+    if (!appKey || !appSecret || !first.accessSecret) {
+      for (const input of inputs) {
+        out[input.publicationId] = err(
+          "Twitter credentials incomplete. Reconnect the X account.",
+        );
+      }
+      return out;
     }
-    return out;
+    client = new TwitterApi({
+      appKey,
+      appSecret,
+      accessToken: first.accessToken,
+      accessSecret: first.accessSecret,
+    });
   }
-  const client = new TwitterApi({
-    appKey,
-    appSecret,
-    accessToken: first.accessToken,
-    accessSecret: first.accessSecret,
-  });
   const sevenDayMs = 7 * 24 * 60 * 60 * 1000;
   const edgeSlackMs = 2 * 60 * 1000;
   const windowMs = first.since ? Date.now() - Date.parse(first.since) : Infinity;
@@ -848,7 +855,9 @@ export async function fetchTwitterCommentsBatch(
         }
         continue;
       }
-      const msg = e instanceof Error ? e.message : "X replies failed";
+      // Own X app out of credits / suspended: say so (and stop the app).
+      const byokMessage = await noteXByokApiFailure(first.xAuth, e);
+      const msg = byokMessage ?? (e instanceof Error ? e.message : "X replies failed");
       for (const input of chunk) {
         out[input.publicationId] = err(msg);
       }

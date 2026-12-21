@@ -3,6 +3,8 @@ import { decryptToken } from "@social0/shared";
 import { db } from "../db/index.js";
 import { connectedAccounts } from "../db/schema.js";
 import { revokeTokenOnPlatform } from "./revoke-token.js";
+import { revokeXOAuth2Token } from "@social0/shared/lib/x-oauth2";
+import { loadXAppClient } from "./x-auth.js";
 
 type DisconnectedAccount = {
   id: string;
@@ -108,6 +110,10 @@ export async function revokeAccountGrant(
   options: RevokeOptions = {},
 ): Promise<void> {
   try {
+    if (account.platform === "twitter_x") {
+      await revokeOwnXAppGrant(account);
+      return;
+    }
     if (account.platform !== "linkedin" && account.platform !== "youtube") {
       // Every other network is a no-op in revokeTokenOnPlatform.
       return;
@@ -121,4 +127,27 @@ export async function revokeAccountGrant(
   } catch (err) {
     console.warn("[revoke] grant check failed for", account.platform, err);
   }
+}
+
+/**
+ * X on its owner's own app (OAuth 2.0): revoke the refresh token with that
+ * app's client so the grant does not outlive the account. Its tokens belong
+ * to this row alone. Social0's own X app (OAuth 1.0a) has no revoke.
+ */
+async function revokeOwnXAppGrant(account: DisconnectedAccount): Promise<void> {
+  const [row] = await db
+    .select({ xAppCredentialId: connectedAccounts.xAppCredentialId })
+    .from(connectedAccounts)
+    .where(eq(connectedAccounts.id, account.id))
+    .limit(1);
+  if (!row?.xAppCredentialId) return;
+  const credential = await loadXAppClient(row.xAppCredentialId, account.userId).catch(() => null);
+  const refreshToken = tryDecrypt(account.encryptedRefreshToken, account.id);
+  if (!credential || !refreshToken) return;
+  const ok = await revokeXOAuth2Token({
+    client: credential.client,
+    token: refreshToken,
+    tokenTypeHint: "refresh_token",
+  });
+  if (!ok) console.warn("[revoke] X own-app revoke failed for", account.id);
 }

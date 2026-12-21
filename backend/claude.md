@@ -184,6 +184,7 @@ not newer than the last applied `created_at`), then `npm run db:migrate`.
 - New REST from old patterns: `handlers/` + `routes/api/`.
 - Publish-now: `trackingId` + `jobProgress.initJob()` before enqueue.
 - Prefer `publishLog` on publish paths.
+- X auth goes through `resolveXAuth(account)` (`@social0/shared/lib/x-auth`). An account with `connected_accounts.x_app_credential_id` set posts through the owner's own X app (Agency "bring your own key", OAuth 2.0, flag `X_BYOK_ENABLED`); it throws when that app is missing or not active and never falls back to Social0's app. Those accounts skip the link cap, X spend and the global X cap, and take `takeXByokWrite` (300 writes/day per user) instead. Keys are set only through the session-only `/api/x-app/credentials` routes, never through `/v1` or MCP.
 
 ---
 

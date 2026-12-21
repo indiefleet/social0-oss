@@ -43,6 +43,8 @@ export { NEVER_EXPIRES_PLATFORMS } from "../constants/platforms.js";
 
 export type AccountForHealthCheck = {
   id: string;
+  /** Owner; needed for X accounts on their owner's own X app. */
+  userId?: string;
   platform: string;
   platformUserId?: string | null;
   encryptedAccessToken: string;
@@ -51,7 +53,46 @@ export type AccountForHealthCheck = {
   lastSyncedAt: Date | null;
   tokenStatus: string | null;
   platformMetadata?: Record<string, unknown> | null;
+  /** X only: set = the owner's own X app (OAuth 2.0). See x-auth.ts. */
+  xAppCredentialId?: string | null;
 };
+
+type ByokHealth = "active" | "expired" | "unchanged";
+
+/**
+ * Health of an X account on its owner's own app: renew its OAuth 2.0 token
+ * through `resolveXAuth` (the token endpoint, not a billed X read). X refusing
+ * the refresh token = reconnect; an app that is invalid / out of credits /
+ * revoked shows on the app itself, so the account is left as it is.
+ */
+async function checkXByokHealth(account: AccountForHealthCheck): Promise<ByokHealth> {
+  if (!account.userId || !account.xAppCredentialId) return "unchanged";
+  const { resolveXAuth, isXAuthError } = await import("./x-auth.js");
+  try {
+    // Marked expired (X refused the token or its refresh token, or the app's
+    // client id changed): the stored expiry may still look fresh, so only a
+    // refresh X accepts may bring it back to active.
+    await resolveXAuth(
+      {
+        id: account.id,
+        userId: account.userId,
+        encryptedAccessToken: account.encryptedAccessToken,
+        encryptedRefreshToken: account.encryptedRefreshToken,
+        tokenExpiresAt: account.tokenExpiresAt,
+        xAppCredentialId: account.xAppCredentialId,
+      },
+      { forceRefresh: account.tokenStatus === "expired" },
+    );
+    return "active";
+  } catch (err) {
+    if (isXAuthError(err) && err.code === "reconnect_required") return "expired";
+    console.warn("[token-health] own X app check failed", {
+      accountId: account.id,
+      error: err instanceof Error ? err.message : String(err),
+    });
+    return "unchanged";
+  }
+}
 
 /** Instagram via Facebook Page stores a Page token, not an Instagram Login token. */
 export function isInstagramFacebookPageAccount(
@@ -296,6 +337,14 @@ export async function runTokenHealthCheck(
     if (i > 0) await sleep(DELAY_MS);
 
     const account = accounts[i];
+    // X on Social0's app (OAuth 1.0a) never expires and is skipped as before;
+    // X on the owner's own app carries a refreshable OAuth 2.0 token.
+    if (account.platform === "twitter_x" && account.xAppCredentialId) {
+      const health = await checkXByokHealth(account);
+      if (health === "active") toMarkActive.push(account.id);
+      else if (health === "expired") toMarkExpired.push(account.id);
+      continue;
+    }
     if (!PLATFORMS_WITH_EXPIRING_TOKENS.has(account.platform)) {
       continue;
     }
@@ -437,6 +486,7 @@ export async function runTokenHealthCheckForUser(
   const accounts = await db
     .select({
       id: connectedAccounts.id,
+      userId: connectedAccounts.userId,
       platform: connectedAccounts.platform,
       platformUserId: connectedAccounts.platformUserId,
       encryptedAccessToken: connectedAccounts.encryptedAccessToken,
@@ -445,6 +495,7 @@ export async function runTokenHealthCheckForUser(
       lastSyncedAt: connectedAccounts.lastSyncedAt,
       tokenStatus: connectedAccounts.tokenStatus,
       platformMetadata: connectedAccounts.platformMetadata,
+      xAppCredentialId: connectedAccounts.xAppCredentialId,
     })
     .from(connectedAccounts)
     .where(

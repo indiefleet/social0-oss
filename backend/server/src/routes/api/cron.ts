@@ -15,6 +15,7 @@ import { reconcileAgencyExtraAccounts } from "../../lib/extra-accounts.js";
 import { runChurnEmails } from "../../lib/churn-email.js";
 import { runLifecycleEmails, runLifecyclePack } from "../../lib/lifecycle-emails.js";
 import { runXLinkCapEmails } from "../../lib/x-link-cap-email.js";
+import { runXAppStatusEmails } from "../../lib/x-app-status-email.js";
 import { runXSpendAlerts } from "../../lib/x-spend-alert.js";
 import { runRetentionPrune } from "../../lib/retention-prune.js";
 import { runReconnectAlerts } from "../../lib/reconnect-alert.js";
@@ -290,6 +291,9 @@ export async function registerCronRoutes(app: FastifyInstance) {
     void runXLinkCapEmails()
       .then((r) => console.log("[cron/x-link-cap-email] done", r))
       .catch((e: unknown) => console.error("[cron/x-link-cap-email] failed", String(e)));
+    void runXAppStatusEmails()
+      .then((r) => console.log("[cron/x-app-status-email] done", r))
+      .catch((e: unknown) => console.error("[cron/x-app-status-email] failed", String(e)));
     return reply.status(202).send({ accepted: true });
   });
 

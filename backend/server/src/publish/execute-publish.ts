@@ -41,6 +41,12 @@ import {
 import { chargeXSpend, refundXSpend } from "@social0/shared/lib/x-spend";
 import { takeXWrite } from "../lib/spend-caps.js";
 import {
+  isXByokAccount,
+  resolveXAuth,
+  takeXByokWrite,
+  type XAuth,
+} from "../lib/x-auth.js";
+import {
   countXLinkPosts,
   hasXLink,
   xLinkCapMessage,
@@ -297,6 +303,7 @@ export async function executePublish(
       tokenStatus: connectedAccounts.tokenStatus,
       platformMetadata: connectedAccounts.platformMetadata,
       isTwitterPremium: connectedAccounts.isTwitterPremium,
+      xAppCredentialId: connectedAccounts.xAppCredentialId,
       accountIsActive: connectedAccounts.isActive,
       publicationIdle: idlePublicationSql,
     })
@@ -686,9 +693,21 @@ export async function executePublish(
       return;
     }
 
-    // Time-based expiry fail-fast only for non-refreshable platforms.
+    // Time-based expiry fail-fast only for non-refreshable platforms. An X
+    // account on its owner's own app carries a 2 hour OAuth 2.0 token that
+    // `resolveXAuth` renews below.
+    const xByok = pub.platform === "twitter_x" && isXByokAccount(pub);
+    const xByokAccount = () => ({
+      id: pub.connectedAccountId,
+      userId: post.userId,
+      encryptedAccessToken: pub.encryptedAccessToken,
+      encryptedRefreshToken: pub.encryptedRefreshToken,
+      tokenExpiresAt: pub.tokenExpiresAt,
+      xAppCredentialId: pub.xAppCredentialId,
+    });
     if (
       !supportsAutoRefresh &&
+      !xByok &&
       pub.tokenExpiresAt &&
       new Date(pub.tokenExpiresAt) < new Date()
     ) {
@@ -712,7 +731,22 @@ export async function executePublish(
 
     // Twitter OAuth 1.0a: require access secret as well
     let accessSecret: string | null = null;
-    if (pub.platform === "twitter_x") {
+    // X credentials for this publication (Social0's app or the owner's own).
+    let xAuth: XAuth | null = null;
+    if (xByok) {
+      // Own X app: OAuth 2.0, refreshed here. Never falls back to Social0's
+      // app; a missing / non-active app fails the publication with its reason.
+      try {
+        xAuth = await resolveXAuth(xByokAccount());
+      } catch (e) {
+        publishLog.error("[executePublish] Own X app credentials unavailable:", e);
+        await failPublication(
+          pub,
+          e instanceof Error ? e.message : "Your X app is not available.",
+        );
+        return;
+      }
+    } else if (pub.platform === "twitter_x") {
       if (!pub.encryptedRefreshToken) {
         await db
           .update(postPublications)
@@ -744,6 +778,7 @@ export async function executePublish(
         await failPublication(pub, err);
         return;
       }
+      xAuth = { mode: "oauth1", accessToken, accessSecret };
     }
 
     const baseContent = contentForNonTwitter ?? post.finalContent ?? "";
@@ -992,10 +1027,11 @@ export async function executePublish(
       });
       return;
     } else if (pub.platform === "twitter_x") {
-      // Handle X/Twitter publishing (OAuth 1.0a: access token + access secret)
+      // Handle X/Twitter publishing: OAuth 1.0a (Social0's app: access token
+      // + access secret) or OAuth 2.0 (the owner's own app, resolved above).
       const appKey = process.env.TWITTER_CONSUMER_KEY;
       const appSecret = process.env.TWITTER_CONSUMER_SECRET;
-      if (!appKey || !appSecret || !accessSecret) {
+      if (!xAuth || (xAuth.mode === "oauth1" && (!appKey || !appSecret || !accessSecret))) {
         await db
           .update(postPublications)
           .set({
@@ -1040,7 +1076,24 @@ export async function executePublish(
       };
       // Always use fetch + OAuth 1.0a — twitter-api-v2 uses Node https.request,
       // which throws `[unenv] https.request is not implemented yet!` on CF Workers.
+      let auth: XAuth = xAuth;
       const sendTweet = async (payload: CreateTwitterTweetPayload) => {
+        if (auth.mode === "oauth2") {
+          // X bills the owner's own app: no Social0 X caps or budget, only
+          // the per-owner safety cap.
+          const byokCapped = await takeXByokWrite(post.userId);
+          if (byokCapped) throw new Error(byokCapped);
+          try {
+            return await sendTweetToX(payload);
+          } catch (e) {
+            // X refused a token it has not expired yet (app access revoked):
+            // renew once and retry; a dead refresh token marks the account
+            // for reconnect and throws that message instead.
+            if ((e as { status?: unknown } | null)?.status !== 401) throw e;
+            auth = await resolveXAuth(xByokAccount(), { forceRefresh: true });
+            return sendTweetToX(payload);
+          }
+        }
         const capped = await takeXWrite(post.userId);
         if (capped) throw new Error(capped);
         // Hidden X dollar budget (user per month, everyone per day): book the
@@ -1058,14 +1111,14 @@ export async function executePublish(
       };
       const sendTweetToX = async (payload: CreateTwitterTweetPayload) => {
         if (!xPostSettings) {
-          return createTwitterTweetFetch(payload, accessToken, accessSecret);
+          return createTwitterTweetFetch(payload, auth);
         }
         // Who can reply applies to the first post; thread parts are replies.
         if (xPostSettings.replySettings && !payload.reply) {
           payload = { ...payload, reply_settings: xPostSettings.replySettings };
         }
         if (!xPostSettings.madeWithAi && !xPostSettings.paidPartnership) {
-          return createTwitterTweetFetch(payload, accessToken, accessSecret);
+          return createTwitterTweetFetch(payload, auth);
         }
         const payloadWithFlags: CreateTwitterTweetPayload = {
           ...payload,
@@ -1073,15 +1126,11 @@ export async function executePublish(
           ...(xPostSettings.paidPartnership ? { paid_partnership: true } : {}),
         };
         try {
-          return await createTwitterTweetFetch(
-            payloadWithFlags,
-            accessToken,
-            accessSecret,
-          );
+          return await createTwitterTweetFetch(payloadWithFlags, auth);
         } catch (error) {
           if (!isUnsupportedXFlagError(error)) throw error;
           // Graceful fallback if the connected app tier does not support these fields yet.
-          return createTwitterTweetFetch(payload, accessToken, accessSecret);
+          return createTwitterTweetFetch(payload, auth);
         }
       };
       const tweetUrl = (tweetId: string) =>
@@ -1141,8 +1190,10 @@ export async function executePublish(
 
       // Backstop for posts queued before the cap, and for racing submits:
       // fail (never strip the link) once this month's published link posts hit
-      // the plan's limit. Same failure path as any other error.
+      // the plan's limit. Same failure path as any other error. Not for an
+      // account on its owner's own X app: X bills them, so no link cap.
       if (
+        auth.mode === "oauth1" &&
         [resolvedContent, ...(twitterThreadMeta?.parts.map((p) => p.text) ?? [])].some(
           hasXLink,
         )
@@ -1264,8 +1315,8 @@ export async function executePublish(
             throw new Error("Media has no URL. Re-upload and try again.");
 
           const twitterMediaId = media.mimeType?.startsWith("video/")
-            ? await uploadTwitterVideo(url, accessToken, accessSecret!)
-            : await uploadTwitterImage(url, accessToken, accessSecret!);
+            ? await uploadTwitterVideo(url, auth)
+            : await uploadTwitterImage(url, auth);
 
           twitterMediaIdByDbId.set(dbId, twitterMediaId);
           return twitterMediaId;
@@ -1430,8 +1481,8 @@ export async function executePublish(
         for (const m of ordered) {
           try {
             const twitterMediaId = m.mimeType.startsWith("video/")
-              ? await uploadTwitterVideo(m.url, accessToken, accessSecret)
-              : await uploadTwitterImage(m.url, accessToken, accessSecret);
+              ? await uploadTwitterVideo(m.url, auth)
+              : await uploadTwitterImage(m.url, auth);
             mediaIds.push(twitterMediaId);
           } catch (e) {
             publishLog.error("[executePublish] Twitter media upload failed:", e);

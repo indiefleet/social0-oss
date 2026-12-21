@@ -1,14 +1,28 @@
 import { Bot, Terminal } from "lucide-react";
 import { AI_CLIENTS } from "@/lib/content/ai-clients";
-import { ChatGptIcon, ClaudeIcon, CursorIcon, GeminiIcon, GrokIcon, McpIcon, OpenClawIcon } from "@/components/landing/agent-brand-icons";
+import {
+  ChatGptIcon,
+  ClaudeCodeIcon,
+  ClaudeIcon,
+  CursorIcon,
+  GeminiIcon,
+  GrokBotIcon,
+  GrokIcon,
+  HermesIcon,
+  McpIcon,
+  MuseIcon,
+  OpenClawIcon,
+} from "@/components/landing/agent-brand-icons";
 
 const ICONS: Record<string, (p: { className?: string }) => React.ReactNode> = {
   claude: ClaudeIcon,
-  "claude-code": ClaudeIcon,
+  "claude-code": ClaudeCodeIcon,
   chatgpt: ChatGptIcon,
   codex: ChatGptIcon,
   grok: GrokIcon,
-  grokbot: GrokIcon,
+  grokbot: GrokBotIcon,
+  hermes: HermesIcon,
+  muse: MuseIcon,
   cursor: CursorIcon,
   gemini: GeminiIcon,
   "any-mcp": McpIcon,

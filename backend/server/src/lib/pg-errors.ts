@@ -20,3 +20,8 @@ export function isUniqueViolation(err: unknown, constraint?: string): boolean {
   if (pg?.code !== "23505") return false;
   return constraint === undefined || pg.constraint === constraint;
 }
+
+/** True for a foreign key violation (23503), e.g. deleting a row still referenced. */
+export function isForeignKeyViolation(err: unknown): boolean {
+  return pgError(err)?.code === "23503";
+}

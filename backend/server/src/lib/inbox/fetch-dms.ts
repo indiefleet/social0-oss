@@ -4,6 +4,7 @@
  */
 
 import { TwitterApi } from "twitter-api-v2";
+import { xOAuth2UserClient, type XAuth } from "../x-auth.js";
 import { env } from "../env.js";
 import { jsonGet } from "../http-json.js";
 import { graphApiError, isGraphPermissionError } from "../graph-api-errors.js";
@@ -55,6 +56,8 @@ export type DmAccount = {
   profileImageUrl?: string | null;
   accessToken: string;
   accessSecret?: string | null;
+  /** X: resolved credentials; OAuth 2.0 = the owner's own X app. */
+  xAuth?: XAuth;
 };
 
 export type DmListFetchResult = {
@@ -759,6 +762,8 @@ async function resolveTwitterPeer(
 }
 
 function twitterClient(account: DmAccount): TwitterApi | null {
+  const ownAppClient = xOAuth2UserClient(account.xAuth);
+  if (ownAppClient) return ownAppClient;
   const appKey = env.TWITTER_CONSUMER_KEY;
   const appSecret = env.TWITTER_CONSUMER_SECRET;
   if (!appKey || !appSecret || !account.accessSecret) return null;

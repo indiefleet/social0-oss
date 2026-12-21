@@ -41,6 +41,9 @@ const envSchema = z
     GOOGLE_BUSINESS_ENABLED: z.string().optional(),
     TWITTER_CONSUMER_KEY: z.string().optional(),
     TWITTER_CONSUMER_SECRET: z.string().optional(),
+    /** Bring your own X app (Agency). Off unless exactly "true". See lib/x-byok-flag.ts. */
+    X_BYOK_ENABLED: z.string().optional(),
+    X_BYOK_DAILY_WRITE_CAP: z.string().optional(),
     THREADS_CLIENT_ID: z.string().optional(),
     THREADS_CLIENT_SECRET: z.string().optional(),
     PINTEREST_CLIENT_ID: z.string().optional(),

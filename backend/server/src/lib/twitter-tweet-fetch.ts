@@ -4,7 +4,13 @@
  */
 import { fetchCreate } from "./publish-platforms/helpers.js";
 import { parseTwitterError } from "./twitter-errors.js";
-import { twitterOAuthHeader } from "./twitter-oauth1.js";
+import {
+  XApiHttpError,
+  asXAuth,
+  noteXByokApiFailure,
+  xRequestHeaders,
+  type XAuth,
+} from "./x-auth.js";
 
 const TWEETS_URL = "https://api.twitter.com/2/tweets";
 
@@ -27,20 +33,18 @@ export type CreateTwitterTweetResult = {
 };
 
 /**
- * Create a tweet (or reply) with OAuth 1.0a user context.
+ * Create a tweet (or reply) as the user: OAuth 1.0a (Social0's app; a raw
+ * token + secret pair still works) or the OAuth 2.0 token of the owner's own
+ * X app (`resolveXAuth`).
  * Worker-safe: uses fetch, not Node https.request.
  */
 export async function createTwitterTweetFetch(
   payload: CreateTwitterTweetPayload,
-  accessToken: string,
-  accessSecret: string,
+  authOrToken: XAuth | string,
+  accessSecret?: string,
 ): Promise<CreateTwitterTweetResult> {
-  const authHeader = twitterOAuthHeader({
-    url: TWEETS_URL,
-    method: "POST",
-    accessToken,
-    accessSecret,
-  });
+  const auth = asXAuth(authOrToken, accessSecret);
+  const authHeader = xRequestHeaders(auth, { url: TWEETS_URL, method: "POST" });
 
   const res = await fetchCreate(TWEETS_URL, {
     method: "POST",
@@ -53,7 +57,16 @@ export async function createTwitterTweetFetch(
 
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
-    throw new Error(parseTwitterError(data, res.status));
+    // Own X app only: out of credits / app suspended says so, and stops the app.
+    const byokMessage =
+      auth.mode === "oauth2"
+        ? await noteXByokApiFailure(auth, new XApiHttpError("", res.status, data))
+        : null;
+    // Own X app: status kept so the caller can tell a refused token (401) apart.
+    throw Object.assign(
+      new Error(byokMessage ?? parseTwitterError(data, res.status)),
+      auth.mode === "oauth2" ? { status: res.status } : {},
+    );
   }
 
   // A 2xx means the tweet exists. Never throw from here on: the caller would

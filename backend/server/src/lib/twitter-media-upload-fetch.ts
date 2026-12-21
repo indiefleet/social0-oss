@@ -1,9 +1,19 @@
 /**
- * X/Twitter v1.1 media upload via fetch + OAuth 1.0a.
+ * X/Twitter media upload via fetch.
+ * - OAuth 1.0a (Social0's app): v1.1 upload.twitter.com, unchanged.
+ * - OAuth 2.0 (the owner's own X app): the v2 endpoints, which take a user
+ *   bearer token with the `media.write` scope (docs.x.com x-api/media).
  * CF Workers cannot use twitter-api-v2 uploadMedia (Node https.request / unenv).
  */
 import { parseTwitterError } from "./twitter-errors.js";
 import { twitterOAuthHeader } from "./twitter-oauth1.js";
+import {
+  XApiHttpError,
+  asXAuth,
+  noteXByokApiFailure,
+  type XAuth,
+  type XAuthOAuth2,
+} from "./x-auth.js";
 
 const UPLOAD_URL = "https://upload.twitter.com/1.1/media/upload.json";
 const CHUNK_SIZE = 5 * 1024 * 1024;
@@ -140,9 +150,12 @@ async function waitForVideoProcessing(
 export async function uploadTwitterImageFetch(
   imageBuffer: Buffer,
   mimeType: string,
-  accessToken: string,
-  accessSecret: string,
+  authOrToken: XAuth | string,
+  secret?: string,
 ): Promise<string> {
+  const auth = asXAuth(authOrToken, secret);
+  if (auth.mode === "oauth2") return uploadImageV2(imageBuffer, mimeType, auth);
+  const { accessToken, accessSecret } = auth;
   void mimeType;
   const data = await postUrlEncoded(
     { media_data: imageBuffer.toString("base64") },
@@ -156,9 +169,12 @@ export async function uploadTwitterImageFetch(
 export async function uploadTwitterVideoFetch(
   videoBuffer: Buffer,
   mimeType: string,
-  accessToken: string,
-  accessSecret: string,
+  authOrToken: XAuth | string,
+  secret?: string,
 ): Promise<string> {
+  const auth = asXAuth(authOrToken, secret);
+  if (auth.mode === "oauth2") return uploadVideoV2(videoBuffer, mimeType, auth);
+  const { accessToken, accessSecret } = auth;
   const init = await postUrlEncoded(
     {
       command: "INIT",
@@ -190,4 +206,121 @@ export async function uploadTwitterVideoFetch(
     readProcessingInfo(finalized),
   );
   return mediaId;
+}
+
+// ── v2 media upload (OAuth 2.0 user token) ─────────────────────────────────
+
+const V2_UPLOAD_URL = "https://api.x.com/2/media/upload";
+/** JSON (base64) APPEND segments are capped at 4 MB of media by X. */
+const V2_CHUNK_SIZE = 4 * 1024 * 1024;
+/** Bound every call: a hung socket must not hold a publish. */
+const V2_TIMEOUT_MS = 60_000;
+
+async function v2Request(
+  auth: XAuthOAuth2,
+  url: string,
+  init: { method: "GET" | "POST"; json?: Record<string, unknown> },
+): Promise<Record<string, unknown>> {
+  const res = await fetch(url, {
+    method: init.method,
+    headers: {
+      Authorization: `Bearer ${auth.accessToken}`,
+      ...(init.json ? { "Content-Type": "application/json" } : {}),
+    },
+    ...(init.json ? { body: JSON.stringify(init.json) } : {}),
+    signal: AbortSignal.timeout(V2_TIMEOUT_MS),
+  });
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok) {
+    const byokMessage = await noteXByokApiFailure(auth, new XApiHttpError("", res.status, data));
+    throw new Error(byokMessage ?? parseTwitterError(data, res.status));
+  }
+  return data;
+}
+
+function v2Data(body: Record<string, unknown>): Record<string, unknown> {
+  const d = body.data;
+  return d && typeof d === "object" ? (d as Record<string, unknown>) : {};
+}
+
+function v2MediaId(body: Record<string, unknown>): string {
+  const id = v2Data(body).id;
+  if (typeof id !== "string" || !id) {
+    throw new Error("Twitter upload response missing media id");
+  }
+  return id;
+}
+
+async function uploadImageV2(buffer: Buffer, mimeType: string, auth: XAuthOAuth2): Promise<string> {
+  const isGif = mimeType.toLowerCase().startsWith("image/gif");
+  const body = await v2Request(auth, V2_UPLOAD_URL, {
+    method: "POST",
+    json: {
+      media: buffer.toString("base64"),
+      media_category: isGif ? "tweet_gif" : "tweet_image",
+    },
+  });
+  const id = v2MediaId(body);
+  // Animated GIFs are processed like video.
+  await waitForV2Processing(auth, id, readProcessingInfo(v2Data(body)));
+  return id;
+}
+
+async function uploadVideoV2(buffer: Buffer, mimeType: string, auth: XAuthOAuth2): Promise<string> {
+  const init = await v2Request(auth, `${V2_UPLOAD_URL}/initialize`, {
+    method: "POST",
+    json: {
+      media_type: mimeType,
+      total_bytes: buffer.length,
+      media_category: "tweet_video",
+    },
+  });
+  // Docs: initialize answers the upload session id (append / finalize take
+  // it); finalize answers the media id the post must carry.
+  const id = v2MediaId(init);
+  let segment = 0;
+  for (let offset = 0; offset < buffer.length; offset += V2_CHUNK_SIZE) {
+    const chunk = buffer.subarray(offset, offset + V2_CHUNK_SIZE);
+    await v2Request(auth, `${V2_UPLOAD_URL}/${encodeURIComponent(id)}/append`, {
+      method: "POST",
+      json: { media: Buffer.from(chunk).toString("base64"), segment_index: segment },
+    });
+    segment++;
+  }
+  const finalized = await v2Request(auth, `${V2_UPLOAD_URL}/${encodeURIComponent(id)}/finalize`, {
+    method: "POST",
+  });
+  const finalId = v2Data(finalized).id;
+  const mediaId = typeof finalId === "string" && finalId ? finalId : id;
+  await waitForV2Processing(auth, mediaId, readProcessingInfo(v2Data(finalized)));
+  return mediaId;
+}
+
+async function waitForV2Processing(
+  auth: XAuthOAuth2,
+  mediaId: string,
+  initial?: ProcessingInfo,
+): Promise<void> {
+  let info = initial;
+  let attempts = 0;
+  while (info?.state === "pending" || info?.state === "in_progress") {
+    if (attempts >= 60) {
+      throw new Error("Video processing timeout - video is still being processed");
+    }
+    const waitMs = (info.check_after_secs ?? 3) * 1000;
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+    const status = await v2Request(
+      auth,
+      `${V2_UPLOAD_URL}?command=STATUS&media_id=${encodeURIComponent(mediaId)}`,
+      { method: "GET" },
+    );
+    info = readProcessingInfo(v2Data(status));
+    if (info?.state === "failed") {
+      throw new Error(`Video processing failed: ${info.error?.message ?? "Unknown error"}`);
+    }
+    attempts++;
+  }
+  if (info?.state === "failed") {
+    throw new Error(`Video processing failed: ${info.error?.message ?? "Unknown error"}`);
+  }
 }

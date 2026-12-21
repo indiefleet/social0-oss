@@ -1,6 +1,7 @@
 /** Send a DM on the originating platform. */
 
 import { TwitterApi } from "twitter-api-v2";
+import { noteXByokApiFailure, xOAuth2UserClient, type XAuth } from "../x-auth.js";
 import { env } from "../env.js";
 import { jsonPost } from "../http-json.js";
 import { fetchAllowedMedia } from "../media-fetch.js";
@@ -28,6 +29,8 @@ export type DmReplyInput = {
   mediaMimeType?: string | null;
   accessToken: string;
   accessSecret?: string | null;
+  /** X: resolved credentials; OAuth 2.0 = the owner's own X app. */
+  xAuth?: XAuth;
   platformUserId: string;
   accountId?: string;
   accountHandle?: string | null;
@@ -181,24 +184,32 @@ async function replyInstagram(input: DmReplyInput): Promise<DmReplyResult> {
 }
 
 async function replyTwitter(input: DmReplyInput): Promise<DmReplyResult> {
+  const ownAppClient = xOAuth2UserClient(input.xAuth);
   const appKey = env.TWITTER_CONSUMER_KEY;
   const appSecret = env.TWITTER_CONSUMER_SECRET;
-  if (!appKey || !appSecret || !input.accessSecret) {
+  if (!ownAppClient && (!appKey || !appSecret || !input.accessSecret)) {
     return fail("X credentials incomplete. Reconnect the account.");
   }
   if (!input.conversationId && !input.peerId) {
     return fail("Missing recipient for this X conversation.");
   }
   try {
-    const client = new TwitterApi({
-      appKey,
-      appSecret,
-      accessToken: input.accessToken,
-      accessSecret: input.accessSecret,
-    });
+    const client =
+      ownAppClient ??
+      new TwitterApi({
+        appKey: appKey!,
+        appSecret: appSecret!,
+        accessToken: input.accessToken,
+        accessSecret: input.accessSecret!,
+      });
     const body: { text?: string; attachments?: Array<{ media_id: string }> } = {};
     if (input.text.trim()) body.text = input.text.trim();
-    if (input.mediaUrl && input.mediaMimeType && input.accessSecret) {
+    if (input.mediaUrl && input.mediaMimeType && input.xAuth?.mode === "oauth2") {
+      const mediaId = input.mediaMimeType.startsWith("video/")
+        ? await uploadTwitterVideo(input.mediaUrl, input.xAuth)
+        : await uploadTwitterImage(input.mediaUrl, input.xAuth);
+      body.attachments = [{ media_id: mediaId }];
+    } else if (input.mediaUrl && input.mediaMimeType && input.accessSecret) {
       const mediaId = input.mediaMimeType.startsWith("video/")
         ? await uploadTwitterVideo(input.mediaUrl, input.accessToken, input.accessSecret)
         : await uploadTwitterImage(input.mediaUrl, input.accessToken, input.accessSecret);
@@ -213,7 +224,8 @@ async function replyTwitter(input: DmReplyInput): Promise<DmReplyResult> {
     const id = (raw as { data?: { dm_event_id?: string } })?.data?.dm_event_id;
     return { ok: true, messageId: id };
   } catch (e) {
-    return fail(e instanceof Error ? e.message : "X DM failed");
+    const byokMessage = await noteXByokApiFailure(input.xAuth, e);
+    return fail(byokMessage ?? (e instanceof Error ? e.message : "X DM failed"));
   }
 }
 

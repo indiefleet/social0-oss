@@ -1,4 +1,4 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import { db } from "../db/index.js";
 import {
   connectedAccounts,
@@ -75,6 +75,8 @@ export async function runXLinkCapEmails(now = new Date()): Promise<{
     .where(
       and(
         eq(connectedAccounts.platform, "twitter_x"),
+        // Own X app accounts are not capped, so they never trigger this email.
+        isNull(connectedAccounts.xAppCredentialId),
         sql`(
           (${postPublications.status} = 'published' and ${postPublications.publishedAt} >= ${start} and ${postPublications.publishedAt} < ${end})
           or (${postPublications.status} in ('pending','publishing') and ${posts.status} in ('scheduled','publishing') and ${posts.scheduledAt} >= ${start} and ${posts.scheduledAt} < ${end})

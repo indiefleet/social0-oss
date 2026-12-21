@@ -17,6 +17,7 @@ import {
   teamMembers,
   legalAcceptances,
   captionSnippets,
+  xAppCredentials,
 } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { headers, cookies } from "../lib/http/request-cookies.js";
@@ -458,6 +459,8 @@ export async function deleteAccount(
     // Per account, so their pending publications fail now instead of the cron
     // finding them after the user row is anonymized.
     for (const row of accounts) await deleteConnectedAccount(row.id);
+    // Own X app keys (encrypted client secret); after the accounts, which reference them.
+    await db.delete(xAppCredentials).where(eq(xAppCredentials.userId, userId));
     await db.delete(apiKeys).where(eq(apiKeys.userId, userId));
     forgetApiKeysForUser(userId);
     await db

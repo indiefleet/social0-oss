@@ -12,6 +12,10 @@ import {
   slidingWindowLimiter,
 } from "./ratelimit.js";
 import { getSubscriptionForUser } from "./subscription.js";
+import { eq } from "drizzle-orm";
+import { db } from "../db/index.js";
+import { connectedAccounts } from "../db/schema.js";
+import { isXByokAccount, takeXByokWrite } from "./x-auth.js";
 
 /** [tokens per 24 h, redis prefix, key: the user or one shared counter] */
 type Budget = [number, string, string];
@@ -59,6 +63,24 @@ export async function takeXWrite(userId: string): Promise<string | null> {
     [fromEnv("X_DAILY_WRITE_CAP", 500), "rl:spend:x_all", "all"],
   ]);
   return ok ? null : "Daily limit for posting to X reached. Try again tomorrow.";
+}
+
+/**
+ * `takeXWrite` for a write on one X account: an account on its owner's own X
+ * app (BYOK) is billed by X to its owner, so it skips Social0's caps and
+ * takes the per-owner BYOK safety cap instead. Null when allowed.
+ */
+export async function takeXWriteForAccount(
+  userId: string,
+  accountId: string,
+): Promise<string | null> {
+  const [row] = await db
+    .select({ xAppCredentialId: connectedAccounts.xAppCredentialId })
+    .from(connectedAccounts)
+    .where(eq(connectedAccounts.id, accountId))
+    .limit(1);
+  if (row && isXByokAccount(row)) return takeXByokWrite(userId);
+  return takeXWrite(userId);
 }
 
 /** Storage for a new upload, counted in MB. Paid plans keep the hourly count limit only. */

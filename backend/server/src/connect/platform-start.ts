@@ -71,12 +71,16 @@ export async function platformStart(
   const accountIdParam = req.parsedUrl.searchParams.get("accountId");
   let isReauth = false;
   let reauthAccountId: string | undefined;
+  let reauthXAppCredentialId: string | null = null;
   if (reauthParam === "1" && accountIdParam) {
     const { connectionScopeCondition } = await import(
       "../lib/workspace/context.js"
     );
     const [account] = await db
-      .select({ id: connectedAccounts.id })
+      .select({
+        id: connectedAccounts.id,
+        xAppCredentialId: connectedAccounts.xAppCredentialId,
+      })
       .from(connectedAccounts)
       .where(
         and(
@@ -91,7 +95,29 @@ export async function platformStart(
     if (account) {
       isReauth = true;
       reauthAccountId = accountIdParam;
+      reauthXAppCredentialId = account.xAppCredentialId ?? null;
     }
+  }
+
+  // An X account on its owner's own X app reconnects through that app (OAuth
+  // 2.0): every generic "Reconnect" link lands here, and signing in through
+  // Social0's app would quietly move the account off theirs. Only the
+  // explicit "Switch back to Social0's X app" sends `xApp=social0`.
+  if (
+    platform === "twitter_x" &&
+    isReauth &&
+    reauthAccountId &&
+    reauthXAppCredentialId &&
+    req.parsedUrl.searchParams.get("xApp") !== "social0"
+  ) {
+    const params = new URLSearchParams({
+      credentialId: reauthXAppCredentialId,
+      accountId: reauthAccountId,
+    });
+    if (returnToForConnect) params.set("returnTo", returnToForConnect);
+    return RouteResponse.redirect(
+      `${getConnectCallbackBaseUrl()}/api/connect/twitter_x/oauth2?${params.toString()}`,
+    );
   }
 
   // Twitter/X: OAuth 1.0a flow (separate from standard OAuth 2.0)

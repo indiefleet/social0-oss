@@ -77,6 +77,14 @@
     "./lib/x-link": {
       "types": "./dist/lib/x-link.d.ts",
       "import": "./dist/lib/x-link.js"
+    },
+    "./lib/x-auth": {
+      "types": "./dist/lib/x-auth.d.ts",
+      "import": "./dist/lib/x-auth.js"
+    },
+    "./lib/x-oauth2": {
+      "types": "./dist/lib/x-oauth2.d.ts",
+      "import": "./dist/lib/x-oauth2.js"
     }
   },
   "scripts": {

@@ -19,7 +19,8 @@ import { requireWorkspaceSession } from "../lib/workspace/session.js";
 import type { WorkspacePermission } from "../lib/workspace/permissions.js";
 import { rpcHttpError } from "../lib/rpc-http-error.js";
 import { resolveAccountAccess } from "../lib/account-access.js";
-import { takeXWrite } from "../lib/spend-caps.js";
+import { takeXWriteForAccount } from "../lib/spend-caps.js";
+import type { XAuth } from "../lib/x-auth.js";
 import { createAccountAccessResolver } from "../lib/account-access-memo.js";
 import { listActiveConnectedAccounts } from "../lib/connected-accounts.js";
 import { mapPool } from "../lib/map-pool.js";
@@ -455,6 +456,7 @@ function commentFetchInputForMutation(
   row: CommentMutationPub,
   accessToken: string,
   accessSecret: string | null | undefined,
+  xAuth?: XAuth,
 ): CommentFetchInput {
   return {
     platform: row.platform,
@@ -463,6 +465,7 @@ function commentFetchInputForMutation(
     platformUserId: row.platformUserId ?? "",
     accessToken,
     accessSecret,
+    xAuth,
     accountId: row.accountId,
     accountLabel: row.platformUsername,
     postId: row.postId,
@@ -478,12 +481,13 @@ async function assertCommentOnPublication(
   commentId: string,
   accessToken: string,
   accessSecret: string | null | undefined,
+  xAuth?: XAuth,
 ): ReturnType<typeof verifyCommentOnPublication> {
   if (!row.platformPostId?.trim()) {
     return { ok: false, error: "Publication has no platform post id." };
   }
   return verifyCommentOnPublication(
-    commentFetchInputForMutation(row, accessToken, accessSecret),
+    commentFetchInputForMutation(row, accessToken, accessSecret, xAuth),
     commentId,
   );
 }
@@ -609,6 +613,7 @@ export async function listInboxCommentsForScope(
       row: PubRow,
       accessToken: string,
       accessSecret: string | null | undefined,
+      xAuth?: XAuth,
     ): CommentFetchInput => ({
       platform: row.account!.platform,
       platformPostId: row.platformPostId!,
@@ -616,6 +621,7 @@ export async function listInboxCommentsForScope(
       platformUserId: row.account!.platformUserId,
       accessToken,
       accessSecret,
+      xAuth,
       accountId: row.account!.id,
       accountLabel: row.account!.platformUsername,
       postId: row.postId,
@@ -656,13 +662,13 @@ export async function listInboxCommentsForScope(
             fresh,
             stash: X_COMMENT_BATCH_STASH,
             fetch: async () => {
-              const { accessToken, accessSecret } = await resolveAccess(account);
+              const { accessToken, accessSecret, xAuth } = await resolveAccess(account);
               // X Recent Search only looks back 7 days, so fetch that whole
               // window once (day-aligned) and filter by the picked range after
               // the cache. Switching 7D/2W/4W then never spends X quota again.
               return fetchTwitterCommentsBatch(
                 rows.map((r) => ({
-                  ...fetchInputFor(r, accessToken, accessSecret),
+                  ...fetchInputFor(r, accessToken, accessSecret, xAuth),
                   since: xWindowStart.toISOString(),
                 })),
               );
@@ -704,9 +710,9 @@ export async function listInboxCommentsForScope(
               fresh,
               stash: publicationCommentsStash(row.publicationId),
               fetch: async () => {
-                const { accessToken, accessSecret } = await resolveAccess(account);
+                const { accessToken, accessSecret, xAuth } = await resolveAccess(account);
                 return fetchPublicationComments(
-                  fetchInputFor(row, accessToken, accessSecret),
+                  fetchInputFor(row, accessToken, accessSecret, xAuth),
                 );
               },
             });
@@ -928,17 +934,18 @@ export async function replyToInboxCommentForScope(
   ]);
   if (wasJustSent(dedupeKey)) return { ok: false, error: DUPLICATE_REPLY_ERROR };
   if (row.platform === "twitter_x") {
-    const capped = await takeXWrite(ctx.resourceUserId);
+    const capped = await takeXWriteForAccount(ctx.resourceUserId, row.accountId);
     if (capped) return { ok: false, error: capped };
   }
 
   try {
-    const { accessToken, accessSecret } = await resolveAccountAccess(account);
+    const { accessToken, accessSecret, xAuth } = await resolveAccountAccess(account);
     const bound = await assertCommentOnPublication(
       row,
       input.commentId,
       accessToken,
       accessSecret,
+      xAuth,
     );
     if (!bound.ok) return bound;
     let mediaUrl: string | null = null;
@@ -963,6 +970,7 @@ export async function replyToInboxCommentForScope(
       mediaMimeType,
       accessToken,
       accessSecret,
+      xAuth,
       accountId: row.accountId,
       platformUserId: row.platformUserId ?? "me",
       platformPostId: row.platformPostId ?? undefined,
@@ -1015,7 +1023,7 @@ export async function likeInboxCommentForScope(
   }
 
   if (row.platform === "twitter_x") {
-    const capped = await takeXWrite(ctx.resourceUserId);
+    const capped = await takeXWriteForAccount(ctx.resourceUserId, row.accountId);
     if (capped) return { ok: false, error: capped };
   }
 
@@ -1030,12 +1038,13 @@ export async function likeInboxCommentForScope(
   };
 
   try {
-    const { accessToken, accessSecret } = await resolveAccountAccess(account);
+    const { accessToken, accessSecret, xAuth } = await resolveAccountAccess(account);
     const bound = await assertCommentOnPublication(
       row,
       input.commentId,
       accessToken,
       accessSecret,
+      xAuth,
     );
     if (!bound.ok) return bound;
     return await likeCommentOnPlatform({
@@ -1043,6 +1052,7 @@ export async function likeInboxCommentForScope(
       commentId: input.commentId,
       accessToken,
       accessSecret,
+      xAuth,
       platformUserId: row.platformUserId ?? "me",
       accountId: row.accountId,
       accountHandle: row.platformUsername,
@@ -1099,12 +1109,13 @@ export async function hideInboxCommentForScope(
   };
 
   try {
-    const { accessToken, accessSecret } = await resolveAccountAccess(account);
+    const { accessToken, accessSecret, xAuth } = await resolveAccountAccess(account);
     const bound = await assertCommentOnPublication(
       row,
       input.commentId,
       accessToken,
       accessSecret,
+      xAuth,
     );
     if (!bound.ok) return bound;
     const hidden = await hideCommentOnPlatform({
@@ -1237,7 +1248,7 @@ export async function listInboxDmsForScope(
           stash: DM_LIST_STASH,
           // Tokens only on a cache miss (see createAccountAccessResolver).
           fetch: async () => {
-            const { accessToken, accessSecret } = await resolveAccountAccess(row);
+            const { accessToken, accessSecret, xAuth } = await resolveAccountAccess(row);
             return fetchAccountDms(
               {
                 id: row.id,
@@ -1248,6 +1259,7 @@ export async function listInboxDmsForScope(
                 profileImageUrl: row.profileImageUrl,
                 accessToken,
                 accessSecret,
+                xAuth,
               },
               fetchPlan.fetchSince,
               new Date(),
@@ -1471,7 +1483,7 @@ export async function getInboxDmThreadForScope(
         fresh,
         // Tokens only on a cache miss (see createAccountAccessResolver).
         fetch: async () => {
-          const { accessToken, accessSecret } = await resolveAccountAccess(row);
+          const { accessToken, accessSecret, xAuth } = await resolveAccountAccess(row);
           return fetchDmMessages(
             {
               id: row.id,
@@ -1482,6 +1494,7 @@ export async function getInboxDmThreadForScope(
               profileImageUrl: row.profileImageUrl,
               accessToken,
               accessSecret,
+              xAuth,
             },
             input.conversationId as string,
             peerId,
@@ -1605,12 +1618,12 @@ export async function replyToInboxDmForScope(
   ]);
   if (wasJustSent(dedupeKey)) return { ok: false, error: DUPLICATE_REPLY_ERROR };
   if (row.platform === "twitter_x") {
-    const capped = await takeXWrite(ctx.resourceUserId);
+    const capped = await takeXWriteForAccount(ctx.resourceUserId, row.id);
     if (capped) return { ok: false, error: capped };
   }
 
   try {
-    const { accessToken, accessSecret } = await resolveAccountAccess(row);
+    const { accessToken, accessSecret, xAuth } = await resolveAccountAccess(row);
     const bound = await verifyDmConversationOnAccount(
       {
         id: row.id,
@@ -1621,6 +1634,7 @@ export async function replyToInboxDmForScope(
         profileImageUrl: row.profileImageUrl,
         accessToken,
         accessSecret,
+        xAuth,
       },
       input.conversationId,
     );
@@ -1649,6 +1663,7 @@ export async function replyToInboxDmForScope(
       mediaMimeType,
       accessToken,
       accessSecret,
+      xAuth,
       platformUserId: row.platformUserId,
       accountId: row.id,
       accountHandle: row.platformUsername,

@@ -22,6 +22,7 @@ import {
   type NetworkId,
 } from "./accounts-model";
 import { connectBluesky } from "./use-account-details";
+import { OwnXAppPanel } from "./OwnXAppPanel";
 
 export type ConnectLimit = {
   current: number;
@@ -163,6 +164,8 @@ function ConnectFlow({
       initialBlueskyHandle={initialBlueskyHandle}
       onClose={() => onOpenChange(false)}
       onConnected={onConnected}
+      canAccessBilling={canAccessBilling}
+      billingHref={billingHref}
     />
   );
 }
@@ -228,6 +231,8 @@ function NetworkStep({
   initialBlueskyHandle,
   onClose,
   onConnected,
+  canAccessBilling,
+  billingHref,
 }: {
   network: NetworkId;
   onBack: (() => void) | null;
@@ -236,6 +241,8 @@ function NetworkStep({
   initialBlueskyHandle?: string;
   onClose: () => void;
   onConnected?: () => void;
+  canAccessBilling: boolean;
+  billingHref: string;
 }) {
   const name = networkLabel(network);
   const [redirecting, setRedirecting] = useState(false);
@@ -343,6 +350,16 @@ function NetworkStep({
         </div>
       ) : null}
       <WhatWeDo />
+      {network === "twitter_x" && !requireAuth ? (
+        // Agency: connect through the user's own X app instead (OAuth 2.0).
+        <OwnXAppPanel
+          accountId={null}
+          canManage
+          canAccessBilling={canAccessBilling}
+          billingHref={billingHref}
+          returnTo={returnTo}
+        />
+      ) : null}
       <StepActions
         onCancel={onClose}
         redirecting={redirecting}

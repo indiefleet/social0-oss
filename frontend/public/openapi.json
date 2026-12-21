@@ -368,6 +368,18 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "x_app": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "own",
+              "social0",
+              null
+            ],
+            "description": "X accounts only (null for other networks). Read-only: own = posts through the owner's own X developer app (set up in the dashboard); social0 = through Social0's X app. X app keys can never be read or set through the API."
           }
         }
       },

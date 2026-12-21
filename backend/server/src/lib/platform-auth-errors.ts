@@ -82,6 +82,15 @@ function xErrorCodes(e: unknown): number[] {
  * Accepts a thrown error, a `{ status }`-shaped response, or a plain message.
  */
 export function isPlatformAuthError(e: unknown, status?: number): boolean {
+  // `resolveXAuth`: X refused the refresh token of an account on its owner's
+  // own X app. Duck-typed so this module stays free of the db import.
+  if (
+    e instanceof Error &&
+    e.name === "XAuthError" &&
+    (e as { code?: unknown }).code === "reconnect_required"
+  ) {
+    return true;
+  }
   const code = status ?? statusOf(e);
   if (code === 401) return true;
   if (xErrorCodes(e).some((c) => X_AUTH_ERROR_CODES.has(c))) return true;

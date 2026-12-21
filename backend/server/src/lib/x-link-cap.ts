@@ -1,4 +1,4 @@
-import { and, eq, inArray, like, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, eq, inArray, isNull, like, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { connectedAccounts, postPublications, posts } from "../db/schema.js";
 import { getSubscriptionForUser } from "./subscription.js";
@@ -12,6 +12,11 @@ import { getSubscriptionForUser } from "./subscription.js";
  * per UTC calendar month. A post counts once per X account whose text (caption,
  * per-account caption, any thread part) holds a URL. Counted when published,
  * and, at submit time, also while scheduled for that month.
+ *
+ * X accounts on their owner's own X app (`x_app_credential_id` set) are not
+ * counted or capped: X bills that app, not Social0. Counting follows the
+ * account's current app, so a post sent through the owner's app and the
+ * account later switched back to Social0's app counts from then on.
  */
 export const X_LINK_POST_LIMITS = { agency: 150, other: 50 } as const;
 /** In-app notice starts here (not before). */
@@ -128,6 +133,9 @@ export async function countXLinkPosts(
           eq(connectedAccounts.platform, "twitter_x"),
           like(postPublications.platformPostUrl, "%twitter.com/%"),
         ),
+        // Accounts on their owner's own X app never count (left join: a
+        // disconnected account reads null and still counts, as before).
+        isNull(connectedAccounts.xAppCredentialId),
         inMonth(start, end, !!opts.publishedOnly),
         // Cheap pre-filter; the exact URL check runs below.
         or(
@@ -177,6 +185,8 @@ export async function xLinkCapError(input: {
       and(
         inArray(connectedAccounts.id, ids),
         eq(connectedAccounts.platform, "twitter_x"),
+        // On their owner's own X app: no link cap.
+        isNull(connectedAccounts.xAppCredentialId),
       ),
     );
   const newLinkPosts = xAccounts.filter((a) =>

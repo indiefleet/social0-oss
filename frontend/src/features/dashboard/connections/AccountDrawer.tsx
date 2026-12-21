@@ -19,6 +19,7 @@ import {
 } from "./accounts-model";
 import { refreshXPremium, useAccountPublicationCount } from "./use-account-details";
 import { PinterestBoardSetting } from "./PinterestBoardSetting";
+import { OwnXAppPanel } from "./OwnXAppPanel";
 import { updateConnectionAvatar } from "@/api/settings";
 import { AvatarEditor } from "@/features/dashboard/settings/sections/AvatarEditor";
 
@@ -322,6 +323,14 @@ function AccountDrawerBody({
               ) : null}
             </div>
           ) : null}
+          <OwnXAppPanel
+            accountId={account.id}
+            canManage={canManage}
+            canAccessBilling={canAccessBilling}
+            billingHref={billingHref}
+            returnTo={`/dashboard/connections?account=${encodeURIComponent(account.id)}`}
+            social0ReconnectHref={`${account.reconnectHref}${account.reconnectHref.includes("?") ? "&" : "?"}xApp=social0`}
+          />
         </Section>
       ) : null}
 

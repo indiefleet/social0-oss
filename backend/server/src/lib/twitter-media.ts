@@ -17,6 +17,7 @@ import {
   uploadTwitterImageFetch,
   uploadTwitterVideoFetch,
 } from "@/lib/twitter-media-upload-fetch";
+import { asXAuth, type XAuth } from "@/lib/x-auth";
 
 function getTwitterClient(accessToken: string, accessSecret: string): TwitterApi {
   const appKey = process.env.TWITTER_CONSUMER_KEY;
@@ -55,14 +56,16 @@ export async function prepareTwitterImage(
 }
 
 /**
- * Upload an image to X/Twitter and return the media_id
- * Uses OAuth 1.0a User Context (access token + access secret).
+ * Upload an image to X/Twitter and return the media_id.
+ * OAuth 1.0a user context (a raw token + secret pair, or `XAuth`), or the
+ * OAuth 2.0 token of the owner's own X app (always the fetch / v2 path).
  */
 export async function uploadTwitterImage(
   imageUrl: string,
-  accessToken: string,
-  accessSecret: string,
+  authOrToken: XAuth | string,
+  secret?: string,
 ): Promise<string> {
+  const auth = asXAuth(authOrToken, secret);
   const imageRes = await fetchAllowedMedia(imageUrl);
   if (!imageRes.ok) {
     throw new Error(`Failed to fetch image from storage: ${imageRes.statusText}`);
@@ -73,14 +76,9 @@ export async function uploadTwitterImage(
     imageRes.headers.get("content-type"),
   );
 
-  if (isPublishWorkerRuntime()) {
+  if (isPublishWorkerRuntime() || auth.mode === "oauth2") {
     try {
-      return await uploadTwitterImageFetch(
-        imageBuffer,
-        contentType,
-        accessToken,
-        accessSecret,
-      );
+      return await uploadTwitterImageFetch(imageBuffer, contentType, auth);
     } catch (e) {
       throw new Error(formatTwitterMediaError(e, "Twitter image upload"), {
         cause: e,
@@ -88,7 +86,7 @@ export async function uploadTwitterImage(
     }
   }
 
-  const client = getTwitterClient(accessToken, accessSecret);
+  const client = getTwitterClient(auth.accessToken, auth.accessSecret);
 
   try {
     const mediaId = await client.v1.uploadMedia(imageBuffer, {
@@ -103,14 +101,16 @@ export async function uploadTwitterImage(
 }
 
 /**
- * Upload a video to X/Twitter and return the media_id
- * Uses OAuth 1.0a User Context. Videos may require chunked upload for files > 5MB.
+ * Upload a video to X/Twitter and return the media_id.
+ * OAuth 1.0a or the owner's own X app (OAuth 2.0, v2 chunked upload), as for
+ * images. Videos may require chunked upload for files > 5MB.
  */
 export async function uploadTwitterVideo(
   videoUrl: string,
-  accessToken: string,
-  accessSecret: string,
+  authOrToken: XAuth | string,
+  secret?: string,
 ): Promise<string> {
+  const auth = asXAuth(authOrToken, secret);
   // Buffered whole below: refuse what cannot fit the 128 MB worker isolate
   // (an OOM there kills the job and the post ends "interrupted").
   const tooLarge = bufferedMediaTooLargeError(await getMediaByteSize(videoUrl), "X");
@@ -135,16 +135,11 @@ export async function uploadTwitterVideo(
   const videoBuffer = Buffer.from(await videoRes.arrayBuffer());
   const contentType = videoRes.headers.get("content-type") || "video/mp4";
 
-  if (isPublishWorkerRuntime()) {
+  if (isPublishWorkerRuntime() || auth.mode === "oauth2") {
     let lastError: unknown;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        return await uploadTwitterVideoFetch(
-          videoBuffer,
-          contentType,
-          accessToken,
-          accessSecret,
-        );
+        return await uploadTwitterVideoFetch(videoBuffer, contentType, auth);
       } catch (e) {
         lastError = e;
         if (attempt < 2) {
@@ -157,7 +152,7 @@ export async function uploadTwitterVideo(
     });
   }
 
-  const client = getTwitterClient(accessToken, accessSecret);
+  const client = getTwitterClient(auth.accessToken, auth.accessSecret);
 
   try {
     let mediaId: string | undefined;

@@ -1,6 +1,7 @@
 /** Post a reply to a comment on the originating platform. */
 
 import { TwitterApi } from "twitter-api-v2";
+import { noteXByokApiFailure, xOAuth2UserClient, type XAuth } from "../x-auth.js";
 import { env } from "../env.js";
 import { fetchAllowedMedia } from "../media-fetch.js";
 import { jsonGet } from "../http-json.js";
@@ -17,6 +18,8 @@ export type ReplyInput = {
   mediaMimeType?: string | null;
   accessToken: string;
   accessSecret?: string | null;
+  /** X: resolved credentials; OAuth 2.0 = the owner's own X app. */
+  xAuth?: XAuth;
   accountId?: string;
   platformUserId: string;
   /** Bluesky original post URI (thread root). */
@@ -161,18 +164,24 @@ async function replyYouTube(input: ReplyInput): Promise<ReplyResult> {
 }
 
 async function replyTwitter(input: ReplyInput): Promise<ReplyResult> {
+  const ownAppClient = xOAuth2UserClient(input.xAuth);
   const appKey = env.TWITTER_CONSUMER_KEY;
   const appSecret = env.TWITTER_CONSUMER_SECRET;
-  if (!appKey || !appSecret || !input.accessSecret) {
+  if (!ownAppClient && (!appKey || !appSecret || !input.accessSecret)) {
     return fail("Twitter credentials incomplete. Reconnect the X account.");
   }
   try {
-    const client = new TwitterApi({
-      appKey,
-      appSecret,
-      accessToken: input.accessToken,
-      accessSecret: input.accessSecret,
-    });
+    const client =
+      ownAppClient ??
+      new TwitterApi({
+        appKey: appKey!,
+        appSecret: appSecret!,
+        accessToken: input.accessToken,
+        accessSecret: input.accessSecret!,
+      });
+    const mediaAuth: XAuth = input.xAuth?.mode === "oauth2"
+      ? input.xAuth
+      : { mode: "oauth1", accessToken: input.accessToken, accessSecret: input.accessSecret! };
     const body: {
       text?: string;
       reply: { in_reply_to_tweet_id: string };
@@ -181,15 +190,16 @@ async function replyTwitter(input: ReplyInput): Promise<ReplyResult> {
     if (input.text.trim()) body.text = input.text.trim();
     if (input.mediaUrl && input.mediaMimeType) {
       const mediaId = input.mediaMimeType.startsWith("video/")
-        ? await uploadTwitterVideo(input.mediaUrl, input.accessToken, input.accessSecret)
-        : await uploadTwitterImage(input.mediaUrl, input.accessToken, input.accessSecret);
+        ? await uploadTwitterVideo(input.mediaUrl, mediaAuth)
+        : await uploadTwitterImage(input.mediaUrl, mediaAuth);
       body.media = { media_ids: [mediaId] };
     }
     if (!body.text && !body.media) return fail("Reply cannot be empty.");
     const created = await client.v2.tweet(body);
     return { ok: true, replyId: created.data.id };
   } catch (e) {
-    return fail(e instanceof Error ? e.message : "X reply failed");
+    const byokMessage = await noteXByokApiFailure(input.xAuth, e);
+    return fail(byokMessage ?? (e instanceof Error ? e.message : "X reply failed"));
   }
 }
 

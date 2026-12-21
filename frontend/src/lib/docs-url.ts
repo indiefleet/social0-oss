@@ -15,6 +15,7 @@ const docs = (path: string): string => `${DOCS_BASE_URL}/docs/${path}`;
 
 export const DOCS_DASHBOARD_URL = docs("dashboard");
 export const DOCS_CONNECTIONS_URL = docs("dashboard/connections");
+export const DOCS_X_OWN_APP_URL = docs("dashboard/connections/x/own-app");
 export const DOCS_BULK_TOOLS_IMAGE_URL = docs("dashboard/bulk-tools/image");
 export const DOCS_BULK_TOOLS_VIDEO_URL = docs("dashboard/bulk-tools/video");
 

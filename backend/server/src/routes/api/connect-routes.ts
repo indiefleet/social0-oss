@@ -25,6 +25,7 @@ import { refreshTwitterPremium } from "../../connect/refresh-twitter-premium.js"
 import { platformStart } from "../../connect/platform-start.js";
 import { platformCallback } from "../../connect/platform-callback.js";
 import { platformReauth } from "../../connect/platform-reauth.js";
+import { xOAuth2Callback, xOAuth2Start } from "../../connect/x-oauth2.js";
 
 export async function registerConnectRoutes(app: FastifyInstance) {
   app.get("/connect/instagram-facebook", async (req, reply) => {
@@ -77,6 +78,16 @@ export async function registerConnectRoutes(app: FastifyInstance) {
 
   app.get("/connect/mastodon/callback", async (req, reply) => {
     await runRouteHandler(req, reply, mastodonCallback);
+  });
+
+  // X through the owner's own X app (OAuth 2.0 + PKCE, Agency, X_BYOK_ENABLED).
+  // Callback URI the user adds to their X app: /api/connect/twitter_x/oauth2/callback
+  app.get("/connect/twitter_x/oauth2", async (req, reply) => {
+    await runRouteHandler(req, reply, xOAuth2Start);
+  });
+
+  app.get("/connect/twitter_x/oauth2/callback", async (req, reply) => {
+    await runRouteHandler(req, reply, xOAuth2Callback);
   });
 
   app.post("/connect/refresh-tokens", async (req, reply) => {

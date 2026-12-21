@@ -27,6 +27,7 @@ export function startTokenWorker(
       const accounts = await db
         .select({
           id: connectedAccounts.id,
+          userId: connectedAccounts.userId,
           platform: connectedAccounts.platform,
           platformUserId: connectedAccounts.platformUserId,
           encryptedAccessToken: connectedAccounts.encryptedAccessToken,
@@ -35,6 +36,7 @@ export function startTokenWorker(
           lastSyncedAt: connectedAccounts.lastSyncedAt,
           tokenStatus: connectedAccounts.tokenStatus,
           platformMetadata: connectedAccounts.platformMetadata,
+          xAppCredentialId: connectedAccounts.xAppCredentialId,
         })
         .from(connectedAccounts)
         .where(

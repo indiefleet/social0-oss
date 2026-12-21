@@ -34,6 +34,7 @@ import {
 } from "../lib/youtube-token.js";
 import { mirrorProfileImageToR2, resolveProfileImageUrl } from "../lib/mirror-profile-image.js";
 import { fetchWithTimeout } from "../lib/fetch-with-timeout.js";
+import { revokeAccountGrant } from "../lib/revoke-account-grant.js";
 import { grantedScopesForConnect } from "../lib/oauth-granted-scopes.js";
 import {
   instagramMeIdentityIds,
@@ -317,6 +318,18 @@ export async function platformCallback(
         }
       }
 
+      // A plain connect of an account that posts through its owner's own X app
+      // must not move it onto Social0's app: only the explicit "Switch back"
+      // (a reconnect of that account) may.
+      if (existing?.xAppCredentialId && !secretDecrypted.reauthAccountId) {
+        return safeRedirect(
+          `/dashboard/connections?error=${encodeURIComponent(
+            "This X account is already connected through your own X app. Use Reconnect, or Switch back to Social0's X app, on that account.",
+          )}&platform=twitter_x`,
+          "/dashboard/connections",
+        );
+      }
+
       const accountId = existing?.id ?? crypto.randomUUID();
       const encryptedAccess = encryptToken(accessToken, accountId);
       const encryptedSecret = encryptToken(accessSecret, accountId);
@@ -330,6 +343,9 @@ export async function platformCallback(
       );
 
       if (existing) {
+        // Switching back from the owner's own X app: revoke that app's grant
+        // first (the row's OAuth 2.0 refresh token is overwritten below). Never throws.
+        if (existing.xAppCredentialId) await revokeAccountGrant(existing);
         await db
           .update(connectedAccounts)
           .set({
@@ -337,6 +353,10 @@ export async function platformCallback(
             encryptedRefreshToken: encryptedSecret,
             tokenExpiresAt: null,
             tokenStatus: "active",
+            // Signed in through Social0's app (OAuth 1.0a): written with the
+            // tokens, so an account switched back from its owner's own X app
+            // never holds OAuth 1.0a tokens with the OAuth 2.0 pointer.
+            xAppCredentialId: null,
             // Never replace a real id with the lookup-failed placeholder.
             platformUserId: isSyntheticPlatformUserId("twitter_x", userInfo.id)
               ? existing.platformUserId

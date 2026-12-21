@@ -679,11 +679,16 @@ async function acquireOutboundPermit(
 async function chargeXRead(accountId: string): Promise<boolean> {
   try {
     const [owner] = await db
-      .select({ userId: connectedAccounts.userId })
+      .select({
+        userId: connectedAccounts.userId,
+        xAppCredentialId: connectedAccounts.xAppCredentialId,
+      })
       .from(connectedAccounts)
       .where(eq(connectedAccounts.id, accountId))
       .limit(1);
     if (!owner) return false;
+    // On its owner's own X app, X bills them: nothing to book on Social0's budget.
+    if (owner.xAppCredentialId) return true;
     const { tier } = await getSubscriptionForUser(owner.userId);
     return (await chargeXSpend({ userId: owner.userId, tier, kind: "read" })).ok;
   } catch (err) {

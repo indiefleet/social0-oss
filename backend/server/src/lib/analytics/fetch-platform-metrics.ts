@@ -5,6 +5,7 @@
  */
 
 import { TwitterApi } from "twitter-api-v2";
+import { noteXByokApiFailure, xOAuth2UserClient, type XAuth } from "../x-auth.js";
 import { env } from "../env.js";
 import { jsonGet } from "../http-json.js";
 import {
@@ -55,6 +56,8 @@ export type PlatformFetchInput = {
   platformUserId: string;
   accessToken: string;
   accessSecret?: string | null;
+  /** X: resolved credentials (`resolveAccountAccess`); OAuth 2.0 = the owner's own X app. */
+  xAuth?: XAuth;
   /** Granted OAuth scopes string from connected_accounts.scopes */
   scopes?: string | null;
   platformAccountType?: string | null;
@@ -240,22 +243,26 @@ async function fetchTwitterBatch(
   ids: string[],
 ): Promise<Map<string, PlatformFetchResult>> {
   const out = new Map<string, PlatformFetchResult>();
-  const appKey = env.TWITTER_CONSUMER_KEY;
-  const appSecret = env.TWITTER_CONSUMER_SECRET;
-  if (!appKey || !appSecret || !input.accessSecret) {
-    fillAll(
-      out,
-      ids,
-      errResult("Twitter credentials incomplete. Reconnect the X account."),
-    );
-    return out;
+  // The owner's own X app (OAuth 2.0 bearer); otherwise Social0's app as before.
+  let client = xOAuth2UserClient(input.xAuth);
+  if (!client) {
+    const appKey = env.TWITTER_CONSUMER_KEY;
+    const appSecret = env.TWITTER_CONSUMER_SECRET;
+    if (!appKey || !appSecret || !input.accessSecret) {
+      fillAll(
+        out,
+        ids,
+        errResult("Twitter credentials incomplete. Reconnect the X account."),
+      );
+      return out;
+    }
+    client = new TwitterApi({
+      appKey,
+      appSecret,
+      accessToken: input.accessToken,
+      accessSecret: input.accessSecret,
+    });
   }
-  const client = new TwitterApi({
-    appKey,
-    appSecret,
-    accessToken: input.accessToken,
-    accessSecret: input.accessSecret,
-  });
   for (const chunk of chunked(ids, X_TWEETS_LOOKUP_MAX)) {
     try {
       const res = await raceTimeout(
@@ -293,10 +300,12 @@ async function fetchTwitterBatch(
         );
         continue;
       }
+      // Own X app out of credits / suspended: say so (and stop the app).
+      const byokMessage = await noteXByokApiFailure(input.xAuth, e);
       fillAll(
         out,
         chunk,
-        errResult(e instanceof Error ? e.message : "Twitter metrics failed"),
+        errResult(byokMessage ?? (e instanceof Error ? e.message : "Twitter metrics failed")),
       );
     }
   }

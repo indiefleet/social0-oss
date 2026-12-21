@@ -343,13 +343,14 @@ async function metricsForPub(
         // Tokens only on a miss: a warm entry needs none, and resolving
         // (YouTube: two Google tokeninfo calls) would eat the live budget.
         fetch: async () => {
-          const { accessToken, accessSecret } = await resolveAccess(account);
+          const { accessToken, accessSecret, xAuth } = await resolveAccess(account);
           return toCachedRead(await fetchPlatformPublicationMetrics({
             platform: account.platform,
             platformPostId,
             platformUserId: account.platformUserId,
             accessToken,
             accessSecret,
+            xAuth,
             scopes: account.scopes,
             platformAccountType: account.platformAccountType,
             since: window?.since,
@@ -410,13 +411,14 @@ async function metricsForAccountBatch(
       fresh,
       fetchMany: async (suffixes) => {
         // Tokens only for the misses (see metricsForPub).
-        const { accessToken, accessSecret } = await resolveAccess(account);
+        const { accessToken, accessSecret, xAuth } = await resolveAccess(account);
         const byPostId = await fetchPlatformPublicationMetricsBatch(
           {
             platform: account.platform,
             platformUserId: account.platformUserId,
             accessToken,
             accessSecret,
+            xAuth,
             scopes: account.scopes,
             platformAccountType: account.platformAccountType,
             since: window.since,

@@ -44,6 +44,7 @@ export async function v1ListAccounts(scope: V1Scope) {
       tokenExpiresAt: true,
       tokenStatus: true,
       createdAt: true,
+      xAppCredentialId: true,
     },
   });
 
@@ -56,6 +57,8 @@ export async function v1ListAccounts(scope: V1Scope) {
     token_expires_at: a.tokenExpiresAt?.toISOString() ?? null,
     token_status: a.tokenStatus,
     created_at: a.createdAt?.toISOString() ?? null,
+    // Read-only: which X app the account posts through. Never the keys.
+    x_app: a.platform === "twitter_x" ? (a.xAppCredentialId ? "own" : "social0") : null,
   }));
 }
 

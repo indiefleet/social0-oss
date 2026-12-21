@@ -218,6 +218,10 @@ export const signUpIpLimiter = slidingWindowLimiter(10, "1 h", "rl:sign_up_ip");
 // Bluesky BYOK credential validation per user (connections page).
 export const blueskyByokLimiter = slidingWindowLimiter(40, "1 h", "rl:bluesky_byok");
 
+// Own X app (BYOK) key save / rotate / retry / delete per user. Each save may
+// call X's token endpoint once, so this also bounds those probes.
+export const xAppCredentialLimiter = slidingWindowLimiter(20, "1 h", "rl:x_app_credential");
+
 // Billing sync from Dodo per user.
 export const billingSyncLimiter = slidingWindowLimiter(5, "1 m", "rl:billing_sync");
 
