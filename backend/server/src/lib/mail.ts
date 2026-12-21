@@ -56,7 +56,7 @@ type SendEmailResult = {
 };
 
 /**
- * Send transactional email via Resend.
+ * Send transactional email via Cloudflare Email Sending when CF_EMAIL_* is set, else Resend.
  * Throws on API/transport failure so callers can retry (do not treat as success).
  */
 export async function sendEmail({
@@ -67,6 +67,9 @@ export async function sendEmail({
   replyTo,
   idempotencyKey,
 }: SendEmailInput): Promise<SendEmailResult> {
+  if (env.CF_EMAIL_API_TOKEN && env.CF_EMAIL_ACCOUNT_ID) {
+    return sendViaCloudflare({ to, subject, html, text, replyTo });
+  }
   // Lazy client so CF Workers bootstrap can inject RESEND_* before first send.
   const resend = new Resend(env.RESEND_API_KEY);
   const result = await resend.emails.send(
@@ -106,4 +109,61 @@ export async function sendEmail({
       : undefined;
 
   return { id };
+}
+
+/** "Name <a@b.c>" or "a@b.c" -> { address, name? } (Cloudflare's REST shape). */
+export function parseFrom(from: string): { address: string; name?: string } {
+  const m = from.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  if (!m) return { address: from.trim() };
+  return m[1] ? { address: m[2].trim(), name: m[1].replace(/^"|"$/g, "") } : { address: m[2].trim() };
+}
+
+/**
+ * Cloudflare Email Sending (REST). No idempotency key support, so a retry after
+ * a timeout can mail twice; callers already dedupe sends via their own claims.
+ */
+async function sendViaCloudflare({
+  to,
+  subject,
+  html,
+  text,
+  replyTo,
+}: Omit<SendEmailInput, "idempotencyKey">): Promise<SendEmailResult> {
+  const res = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${env.CF_EMAIL_ACCOUNT_ID}/email/sending/send`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: parseFrom(env.RESEND_FROM_EMAIL),
+        to,
+        subject,
+        ...(html !== undefined ? { html } : {}),
+        ...(text !== undefined ? { text } : {}),
+        ...(replyTo ? { reply_to: replyTo } : {}),
+      }),
+    },
+  );
+  const body = (await res.json().catch(() => null)) as {
+    success?: boolean;
+    errors?: { code?: number; message?: string }[];
+    result?: { message_id?: string; permanent_bounces?: string[]; suppressed_recipients?: string[] } | null;
+  } | null;
+  if (!res.ok || !body?.success) {
+    const e = body?.errors?.[0];
+    throw new SendEmailError(e?.message ?? `Cloudflare email send failed (${res.status})`, {
+      statusCode: res.status,
+      // 429 maps to the same code callers already treat as a throttle.
+      code: res.status === 429 ? "rate_limit_exceeded" : e?.message ?? null,
+      retryAfterSec: parseRetryAfterSec({ "retry-after": res.headers.get("retry-after") ?? "" }),
+    });
+  }
+  const r = body.result;
+  if (r && ((r.permanent_bounces?.length ?? 0) > 0 || (r.suppressed_recipients?.length ?? 0) > 0)) {
+    throw new SendEmailError("Recipient bounced or is suppressed", { statusCode: 422, code: "recipient_rejected" });
+  }
+  return { id: r?.message_id };
 }

@@ -30,6 +30,9 @@ const envSchema = z
       .regex(/^[0-9a-f]+$/i),
     RESEND_API_KEY: z.string().min(1),
     RESEND_FROM_EMAIL: z.string(),
+    /** Cloudflare Email Sending. When both are set, mail goes through Cloudflare instead of Resend. */
+    CF_EMAIL_API_TOKEN: z.string().optional(),
+    CF_EMAIL_ACCOUNT_ID: z.string().optional(),
     LINKEDIN_CLIENT_ID: z.string().optional(),
     LINKEDIN_CLIENT_SECRET: z.string().optional(),
     INSTAGRAM_CLIENT_ID: z.string().optional(),
