@@ -48,6 +48,15 @@ export function isMcpOAuthCorsOrigin(origin: string): boolean {
 const SIGNED_PROVIDER_WEBHOOK_PATHS = new Set<string>(["/api/webhooks/dodo"]);
 
 /**
+ * Signed List-Unsubscribe link: mail providers POST it server-side (no Origin)
+ * and our own confirm page posts it from api.social0.app. No cookies are read,
+ * and the reply gets no CORS headers, so any origin may submit it.
+ */
+export function isAnyOriginPath(path: string): boolean {
+  return path === "/api/email/unsubscribe";
+}
+
+/**
  * Requests that legitimately have no Origin header in production:
  * - GET/HEAD browser navigations (OAuth callbacks, connect, email links)
  * - Cloudflare / uptime probes hitting GET /health
@@ -67,5 +76,6 @@ export function allowsMissingCorsOrigin(req: FastifyRequest): boolean {
   if (path.startsWith("/v1/")) return true;
   if (isMcpOAuthPublicPath(path)) return true;
   if (SIGNED_PROVIDER_WEBHOOK_PATHS.has(path)) return true;
+  if (isAnyOriginPath(path)) return true;
   return false;
 }

@@ -179,7 +179,19 @@ async function upsertSettings(
   if (!userId) {
     redirect("/");
   }
+  await upsertSettingsForUser(userId, values, clientTimezone);
+}
 
+/** The Settings "Automation emails" switch, for a signed List-Unsubscribe link (no session). */
+export async function setAutomationEmailsForUser(userId: string, on: boolean): Promise<void> {
+  await upsertSettingsForUser(userId, { automationEmails: on });
+}
+
+async function upsertSettingsForUser(
+  userId: string,
+  values: Partial<SettingsSnapshot>,
+  clientTimezone?: string | null,
+): Promise<void> {
   const existing = await db.query.userSettings.findFirst({
     where: eq(userSettings.userId, userId),
     columns: { userId: true },

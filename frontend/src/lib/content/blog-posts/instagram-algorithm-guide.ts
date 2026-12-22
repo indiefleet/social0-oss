@@ -3,7 +3,7 @@ import type { BlogPost } from "../blog-types";
 export const instagramAlgorithmGuide: BlogPost = {
   slug: "instagram-algorithm-guide",
   category: "Strategy",
-  metaTitle: "Instagram Algorithm 2026: How Feed, Reels and Explore Rank",
+  metaTitle: "Instagram Algorithm 2026: 4 Rankers, Sends Beat Likes",
   metaDescription:
     "What Instagram says Feed, Reels, Stories and Explore each predict (checked 2026-12-19), why sends beat likes, and the repost rule that can cut your reach.",
   keywords: [
@@ -14,7 +14,7 @@ export const instagramAlgorithmGuide: BlogPost = {
     "instagram explore algorithm",
     "instagram sends ranking signal",
   ],
-  title: "How the Instagram algorithm works in 2026",
+  title: "Instagram algorithm 2026: four separate rankers, and sends count more than likes",
   excerpt:
     "There isn't one Instagram algorithm — there are four, and they rank on different things. Here's what each surface rewards, why a DM share is worth more than a like, and the reposting rule that quietly kills accounts.",
   datePublished: "2026-09-20",
@@ -23,7 +23,7 @@ export const instagramAlgorithmGuide: BlogPost = {
   body: [
     {
       type: "paragraph",
-      text: "**Short answer:** Instagram has no single algorithm. Feed, Stories, Explore and Reels are ranked separately, and each one predicts a different set of actions: Feed looks at time spent, comments, likes, shares and profile taps, while Reels looks at reshares, full watch-through and likes. Below is what Instagram itself says, then what that means for what you post.",
+      text: "**Short answer:** the Instagram algorithm in 2026 is not one algorithm. Feed, Stories, Explore and Reels are ranked separately, and each one predicts a different set of actions: Feed looks at time spent, comments, likes, shares and profile taps, while Reels looks at reshares, full watch-through and likes. Below is what Instagram itself says, then what that means for what you post.",
     },
     {
       type: "paragraph",

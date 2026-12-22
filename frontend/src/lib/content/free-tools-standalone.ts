@@ -20,12 +20,12 @@ export const freeToolPath = (slug: string) => `/free-tools/${slug}`;
 
 export const LINKEDIN_FORMATTER: StandaloneTool = {
   slug: "linkedin-text-formatter",
-  name: "LinkedIn Text Formatter",
-  metaTitle: "LinkedIn Text Formatter: Bold, Italic, Underline (Free) | Social0",
+  name: "LinkedIn Font Generator & Text Formatter",
+  metaTitle: "LinkedIn Font Generator: Bold, Italic & Underline Text (Free)",
   metaDescription:
-    "Make bold, italic, underlined or strikethrough text and bullet lists for LinkedIn posts, with a live preview and copy button. Free, no signup.",
+    "Free LinkedIn font generator: turn text into bold, italic, underlined or strikethrough fonts and bullet lists that paste into LinkedIn posts. Live preview, no signup.",
   intro:
-    "LinkedIn posts have no bold or italic button. This formatter swaps your letters for Unicode look-alikes (𝗯𝗼𝗹𝗱, 𝘪𝘵𝘢𝘭𝘪𝘤, u̲n̲d̲e̲r̲l̲i̲n̲e̲) that LinkedIn shows as plain text, so the styling survives when you paste it. Select text, pick a style, then copy.",
+    "LinkedIn posts have no font or bold button. This generator swaps your letters for Unicode look-alikes (𝗯𝗼𝗹𝗱, 𝘪𝘵𝘢𝘭𝘪𝘤, u̲n̲d̲e̲r̲l̲i̲n̲e̲) that LinkedIn shows as plain text, so the styling survives when you paste it. Select text, pick a style, then copy.",
   howTo: [
     "Write or paste your post.",
     "Select the words you want to style and press Bold, Italic or another button. Press it again to undo.",

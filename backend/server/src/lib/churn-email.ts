@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { postPublications, posts, user, userSettings } from "@/db/schema";
 import { claim, MAX_SENDS_PER_RUN } from "@/lib/lifecycle-emails";
 import { sendEmail } from "@/lib/mail";
+import { unsubscribeHeaders } from "@/lib/unsubscribe";
 
 /**
  * "Why did you leave?" note to a customer who paid and then stopped.
@@ -189,6 +190,7 @@ export async function runChurnEmails(now = new Date()): Promise<{ sent: number; 
           text,
           replyTo: process.env.CHURN_EMAIL_REPLY_TO?.trim() || LEGAL_ENTITY.supportEmail,
           idempotencyKey: `lifecycle-${key}-${r.id}`,
+          headers: unsubscribeHeaders(r.id),
         });
         sent++;
       } catch (err) {

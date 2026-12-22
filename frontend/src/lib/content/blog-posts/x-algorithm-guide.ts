@@ -3,7 +3,7 @@ import type { BlogPost } from "../blog-types";
 export const xAlgorithmGuide: BlogPost = {
   slug: "x-algorithm-guide",
   category: "Strategy",
-  metaTitle: "Twitter (X) Algorithm 2026: How It Works, From the Code",
+  metaTitle: "Twitter Algorithm 2026: Grok Ranks Posts, 48-Hour Cutoff",
   metaDescription:
     "What changed in the Twitter (X) algorithm in 2026: the Grok-based Phoenix model, dwell time, the 48-hour cutoff and author diversity, read from X's own code.",
   keywords: [
@@ -15,7 +15,7 @@ export const xAlgorithmGuide: BlogPost = {
     "x algorithm open source",
     "x for you feed ranking",
   ],
-  title: "How the Twitter (X) algorithm works in 2026: what changed and what to post",
+  title: "Twitter (X) algorithm 2026: a Grok model ranks posts, and nothing older than 48 hours",
   excerpt:
     "X publishes the code that builds the For You feed. In 2026 it's a Grok-based model called Phoenix that predicts about two dozen actions per post, from replies and dwell time to blocks and reports. Here is what the code says, and what it means for what you post.",
   datePublished: "2026-09-20",
@@ -24,7 +24,7 @@ export const xAlgorithmGuide: BlogPost = {
   body: [
     {
       type: "paragraph",
-      text: "**Short answer:** the Twitter algorithm is now the X algorithm, and in 2026 it is a Grok-based model called Phoenix that predicts about two dozen actions per post (replies, dwell time, shares, blocks, reports) and adds them up with fixed weights. Posts older than 48 hours are never recommended. The sections below cover what that means for what you post.",
+      text: "**Short answer:** the Twitter algorithm in 2026 (now the X algorithm) is a Grok-based model called Phoenix that predicts about two dozen actions per post (replies, dwell time, shares, blocks, reports) and adds them up with fixed weights. Posts older than 48 hours are never recommended. The sections below cover what that means for what you post.",
     },
     {
       type: "callout",

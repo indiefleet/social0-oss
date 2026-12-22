@@ -3,6 +3,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { connectedAccounts, user, userSettings } from "@/db/schema";
 import { sendEmail } from "@/lib/mail";
+import { unsubscribeHeaders } from "@/lib/unsubscribe";
 import { PLATFORMS } from "@/lib/platforms";
 
 /**
@@ -95,7 +96,7 @@ export async function runReconnectAlerts(now = new Date()): Promise<{ sent: numb
         .returning({ userId: userSettings.userId });
       if (rows.length === 0) continue;
       try {
-        await sendEmail({ to: u.email, subject, html, idempotencyKey: `reconnect-${u.id}-${at.slice(0, 10)}` });
+        await sendEmail({ to: u.email, subject, html, idempotencyKey: `reconnect-${u.id}-${at.slice(0, 10)}`, headers: unsubscribeHeaders(u.id) });
         sent++;
       } catch (err) {
         await db

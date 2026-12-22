@@ -105,10 +105,11 @@ export const RESIZER_PLATFORMS: ResizerPlatform[] = [
   {
     slug: "facebook",
     name: "Facebook",
-    metaTitle: "Facebook Image Resizer: Post, Story, Cover Sizes (Free) | Social0",
+    metaTitle: "Facebook Image Resizer: Profile Picture, Post & Story Sizes",
     metaDescription:
-      "Resize images for Facebook: 1200x630 post, 1080x1080 square, 1080x1920 story and 851x315 Page cover. Crop or fit, free, nothing uploaded.",
+      "Resize a photo for Facebook: 320x320 profile picture, 1200x630 post, 1080x1080 square, 1080x1920 story and 851x315 Page cover. Crop or fit, free, nothing uploaded.",
     formats: [
+      { label: "Profile picture", w: 320, h: 320, note: "Shown as a circle at 176 x 176 on computers and 196 x 196 on phones." },
       { label: "Post / link image", w: 1200, h: 630 },
       { label: "Square post", w: 1080, h: 1080 },
       { label: "Story", w: 1080, h: 1920 },
@@ -123,6 +124,10 @@ export const RESIZER_PLATFORMS: ResizerPlatform[] = [
       {
         question: "What size is a Facebook post image?",
         answer: "1200 x 630 px for landscape posts and link images, 1080 x 1080 px for square. Stories are 1080 x 1920 px.",
+      },
+      {
+        question: "What size is a Facebook profile picture?",
+        answer: "Upload it at 320 x 320 px. Facebook crops it to a circle and shows it at 176 x 176 px on computers and 196 x 196 px on phones, so keep the face in the middle.",
       },
       privacyFaq,
     ],

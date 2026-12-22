@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { FastifyRequest } from "fastify";
 import {
   allowsMissingCorsOrigin,
+  isAnyOriginPath,
   isMcpOAuthCorsOrigin,
   isMcpOAuthPublicPath,
 } from "../lib/cors-policy.js";
@@ -23,6 +24,12 @@ describe("cors-policy MCP OAuth", () => {
     expect(allowsMissingCorsOrigin(req("POST", "/oauth/token"))).toBe(true);
     expect(allowsMissingCorsOrigin(req("POST", "/oauth/mcp/introspect"))).toBe(true);
     expect(allowsMissingCorsOrigin(req("POST", "/api/posts"))).toBe(false);
+  });
+
+  it("lets the signed List-Unsubscribe link through from anywhere", () => {
+    expect(allowsMissingCorsOrigin(req("POST", "/api/email/unsubscribe?u=a&t=b"))).toBe(true);
+    expect(isAnyOriginPath("/api/email/unsubscribe")).toBe(true);
+    expect(isAnyOriginPath("/api/email/unsubscribe/x")).toBe(false);
   });
 
   it("allows missing Origin on the signed Dodo payments webhook", () => {

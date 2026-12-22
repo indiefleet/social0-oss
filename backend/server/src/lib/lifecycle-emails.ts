@@ -8,6 +8,7 @@ import { and, eq, gte, lte, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { apiKeys, connectedAccounts, postPublications, posts, user, userSettings } from "@/db/schema";
 import { sendEmail } from "@/lib/mail";
+import { unsubscribeHeaders } from "@/lib/unsubscribe";
 import { churnEmailEnabled } from "@/lib/churn-email";
 import { PLATFORMS } from "@/lib/platforms";
 
@@ -169,7 +170,7 @@ export async function runLifecycleEmails(now = new Date()): Promise<{
     });
     try {
       // Resend dedupes this key for 24h, so an overlapping run can't double-send.
-      await sendEmail({ to: r.email, subject, html, idempotencyKey: `lifecycle-${kind}-${r.id}` });
+      await sendEmail({ to: r.email, subject, html, idempotencyKey: `lifecycle-${kind}-${r.id}`, headers: unsubscribeHeaders(r.id) });
       const mark = JSON.stringify({ [kind]: now.toISOString() });
       await db
         .insert(userSettings)
@@ -505,7 +506,7 @@ export async function runLifecyclePack(now = new Date()): Promise<{
       if (!(await claim(r.id, key, now))) continue;
       const { subject, html } = buildPackEmail(key, { ...candidate, name: r.name });
       try {
-        await sendEmail({ to: r.email, subject, html, idempotencyKey: `lifecycle-${key}-${r.id}` });
+        await sendEmail({ to: r.email, subject, html, idempotencyKey: `lifecycle-${key}-${r.id}`, headers: unsubscribeHeaders(r.id) });
         sent++;
       } catch (err) {
         await db

@@ -26,6 +26,7 @@ import { normalizeForwardedFor, trustProxySetting } from "./lib/client-ip.js";
 import { apiError, type ApiErrorCode } from "./lib/api-errors.js";
 import {
   allowsMissingCorsOrigin,
+  isAnyOriginPath,
   isMcpOAuthCorsOrigin,
   isMcpOAuthPublicPath,
 } from "./lib/cors-policy.js";
@@ -151,6 +152,10 @@ export async function buildApp() {
       const origin = req.headers.origin;
       const credentials = true;
       const path = req.url.split("?")[0] ?? "";
+      if (isAnyOriginPath(path)) {
+        callback(null, { origin: false, credentials: false });
+        return;
+      }
       if (!origin) {
         if (
           process.env.NODE_ENV !== "production" ||

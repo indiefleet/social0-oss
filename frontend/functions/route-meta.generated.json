@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:15:42.053Z",
+  "generatedAt": "2026-12-22T12:43:54.662Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -182,8 +182,8 @@
       "description": "Count your Pin description against the 500-character limit and preview it. Pin titles allow 100 characters. Free, no signup needed."
     },
     "/free-tools/linkedin-text-formatter": {
-      "title": "LinkedIn Text Formatter: Bold, Italic, Underline (Free) | Social0",
-      "description": "Make bold, italic, underlined or strikethrough text and bullet lists for LinkedIn posts, with a live preview and copy button. Free, no signup."
+      "title": "LinkedIn Font Generator: Bold, Italic & Underline Text (Free)",
+      "description": "Free LinkedIn font generator: turn text into bold, italic, underlined or strikethrough fonts and bullet lists that paste into LinkedIn posts. Live preview, no signup."
     },
     "/free-tools/instagram-grid-maker": {
       "title": "Instagram Grid Maker: Split a Photo into 3, 6, 9 or 12 Posts (Free) | Social0",
@@ -290,8 +290,8 @@
       "description": "Resize images for LinkedIn: 1200x627 link image, 1080x1080 square, 1080x1350 portrait and 1584x396 banner. Crop or fit, free, nothing uploaded."
     },
     "/free-tools/image-resizer/facebook": {
-      "title": "Facebook Image Resizer: Post, Story, Cover Sizes (Free) | Social0",
-      "description": "Resize images for Facebook: 1200x630 post, 1080x1080 square, 1080x1920 story and 851x315 Page cover. Crop or fit, free, nothing uploaded."
+      "title": "Facebook Image Resizer: Profile Picture, Post & Story Sizes",
+      "description": "Resize a photo for Facebook: 320x320 profile picture, 1200x630 post, 1080x1080 square, 1080x1920 story and 851x315 Page cover. Crop or fit, free, nothing uploaded."
     },
     "/free-tools/image-resizer/youtube": {
       "title": "YouTube Thumbnail & Banner Resizer (Free) | Social0",
@@ -901,7 +901,7 @@
       "dateModified": "2026-09-20"
     },
     "instagram-algorithm-guide": {
-      "title": "Instagram Algorithm 2026: How Feed, Reels and Explore Rank",
+      "title": "Instagram Algorithm 2026: 4 Rankers, Sends Beat Likes",
       "description": "What Instagram says Feed, Reels, Stories and Explore each predict (checked 2026-12-19), why sends beat likes, and the repost rule that can cut your reach.",
       "datePublished": "2026-09-20",
       "dateModified": "2026-12-19"
@@ -943,7 +943,7 @@
       "dateModified": "2026-09-20"
     },
     "x-algorithm-guide": {
-      "title": "Twitter (X) Algorithm 2026: How It Works, From the Code",
+      "title": "Twitter Algorithm 2026: Grok Ranks Posts, 48-Hour Cutoff",
       "description": "What changed in the Twitter (X) algorithm in 2026: the Grok-based Phoenix model, dwell time, the 48-hour cutoff and author diversity, read from X's own code.",
       "datePublished": "2026-09-20",
       "dateModified": "2026-12-12"
@@ -967,7 +967,7 @@
       "dateModified": "2026-09-20"
     },
     "instagram-api-rate-limits": {
-      "title": "Instagram API Rate Limits 2026: Publishing Cap, Error 9",
+      "title": "Instagram Rate Limit 2026: Rolling 24-Hour Cap, Error 9",
       "description": "How Instagram's API publishing limit works in 2026: the rolling 24-hour window, why Meta's docs list 25, 50 and 100, what error code 9 means, and how to build around it.",
       "datePublished": "2026-09-12",
       "dateModified": "2026-12-12"
@@ -1015,7 +1015,7 @@
       "dateModified": "2026-12-20"
     },
     "social-media-character-limits": {
-      "title": "Social Media Character Limits 2026: Every Platform",
+      "title": "Social Media Character Limits 2026: X 280, Instagram 2,200",
       "description": "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Mastodon, Pinterest and YouTube, plus how each network counts links and emoji.",
       "datePublished": "2026-08-05",
       "dateModified": "2026-12-12"

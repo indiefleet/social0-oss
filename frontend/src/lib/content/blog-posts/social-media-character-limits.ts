@@ -3,7 +3,7 @@ import type { BlogPost } from "../blog-types";
 export const socialMediaCharacterLimits: BlogPost = {
   slug: "social-media-character-limits",
   category: "Platform specs",
-  metaTitle: "Social Media Character Limits 2026: Every Platform",
+  metaTitle: "Social Media Character Limits 2026: X 280, Instagram 2,200",
   metaDescription:
     "2026 character limits for X, Instagram, TikTok, LinkedIn, Facebook, Threads, Bluesky, Mastodon, Pinterest and YouTube, plus how each network counts links and emoji.",
   keywords: [
@@ -18,7 +18,7 @@ export const socialMediaCharacterLimits: BlogPost = {
     "tiktok character limit",
     "real time social media character limits",
   ],
-  title: "Social media character limits in 2026: X, Instagram, TikTok, LinkedIn and more",
+  title: "Social media character limits 2026: X 280, Instagram 2,200, LinkedIn 3,000 and 7 more",
   excerpt:
     "X allows 280 characters, Instagram 2,200, LinkedIn 3,000 and Bluesky 300. Here is the full 2026 table for all ten networks, how each one counts a character, and how to write one caption that fits them all.",
   datePublished: "2026-08-05",
@@ -27,7 +27,7 @@ export const socialMediaCharacterLimits: BlogPost = {
   body: [
     {
       type: "paragraph",
-      text: "**Quick answer:** the character limit on X is 280 (25,000 with Premium), Bluesky 300, Threads 500, Pinterest 500, Instagram 2,200, LinkedIn 3,000, TikTok 2,200 for video captions sent through its API (4,000 for photo descriptions), YouTube 5,000, Facebook 63,206. The full table and the counting rules are below.",
+      text: "**Quick answer:** social media character limits in 2026 are X 280 characters (25,000 with Premium), Bluesky 300, Threads 500, Pinterest 500, Instagram 2,200, LinkedIn 3,000, TikTok 2,200 for video captions sent through its API (4,000 for photo descriptions), YouTube 5,000, Facebook 63,206. The full table and the counting rules are below.",
     },
     {
       type: "callout",

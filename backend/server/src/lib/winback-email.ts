@@ -1,6 +1,8 @@
 import { sendEmail } from "./mail.js";
+import { unsubscribeHeaders } from "./unsubscribe.js";
 
 export type WinbackEmailInput = {
+  userId: string;
   to: string;
   name: string | null | undefined;
   reason: string;
@@ -39,5 +41,6 @@ export async function sendWinbackEmail(input: WinbackEmailInput) {
     subject: "Social0 is fixed, and a code for you",
     text: buildWinbackEmailText(input),
     idempotencyKey: input.idempotencyKey,
+    headers: unsubscribeHeaders(input.userId),
   });
 }

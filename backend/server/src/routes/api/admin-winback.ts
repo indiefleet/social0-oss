@@ -54,6 +54,7 @@ export async function registerAdminWinbackRoutes(app: FastifyInstance) {
     const { code, expiresAt, reused } = await createWinbackCode(target.id);
     const checkoutUrl = `${appBaseUrl()}/dashboard/billing?winback=${encodeURIComponent(code)}`;
     await sendWinbackEmail({
+      userId: target.id,
       to: target.email,
       name: target.name,
       reason,

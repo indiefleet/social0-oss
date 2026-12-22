@@ -13,6 +13,8 @@ type SendEmailInput = {
    * timeout (the first request may have gone through) does not mail twice.
    */
   idempotencyKey?: string;
+  /** Extra headers, e.g. List-Unsubscribe from `unsubscribeHeaders()`. */
+  headers?: Record<string, string>;
 };
 
 /**
@@ -66,9 +68,10 @@ export async function sendEmail({
   text,
   replyTo,
   idempotencyKey,
+  headers,
 }: SendEmailInput): Promise<SendEmailResult> {
   if (env.CF_EMAIL_API_TOKEN && env.CF_EMAIL_ACCOUNT_ID) {
-    return sendViaCloudflare({ to, subject, html, text, replyTo });
+    return sendViaCloudflare({ to, subject, html, text, replyTo, headers });
   }
   // Lazy client so CF Workers bootstrap can inject RESEND_* before first send.
   const resend = new Resend(env.RESEND_API_KEY);
@@ -80,6 +83,7 @@ export async function sendEmail({
       ...(html !== undefined ? { html } : {}),
       ...(text !== undefined ? { text } : {}),
       ...(replyTo ? { replyTo } : {}),
+      ...(headers ? { headers } : {}),
     } as Parameters<typeof resend.emails.send>[0],
     idempotencyKey ? { idempotencyKey } : undefined,
   );
@@ -128,6 +132,7 @@ async function sendViaCloudflare({
   html,
   text,
   replyTo,
+  headers,
 }: Omit<SendEmailInput, "idempotencyKey">): Promise<SendEmailResult> {
   const res = await fetch(
     `https://api.cloudflare.com/client/v4/accounts/${env.CF_EMAIL_ACCOUNT_ID}/email/sending/send`,
@@ -144,6 +149,7 @@ async function sendViaCloudflare({
         ...(html !== undefined ? { html } : {}),
         ...(text !== undefined ? { text } : {}),
         ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(headers ? { headers } : {}),
       }),
     },
   );

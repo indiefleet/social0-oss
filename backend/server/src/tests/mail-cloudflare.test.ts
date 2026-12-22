@@ -36,6 +36,14 @@ describe("sendEmail via Cloudflare", () => {
     expect(JSON.parse(init.body as string)).toMatchObject({ from: { address: "abhishek@social0.app", name: "abhishek from social0" }, to: "u@x.com", reply_to: "abhishek@social0.app" });
   });
 
+  it("passes extra headers through (List-Unsubscribe)", async () => {
+    const f = mockFetch(200, { success: true, result: { message_id: "m3" } });
+    const headers = { "List-Unsubscribe": "<https://api.x/u>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+    await sendEmail({ to: "u@x.com", subject: "Hi", text: "x", headers });
+    const [, init] = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init.body as string).headers).toEqual(headers);
+  });
+
   it("maps 429 to the throttle code callers already handle", async () => {
     mockFetch(429, { success: false, errors: [{ code: 10004, message: "email.sending.error.throttled" }] });
     await expect(sendEmail({ to: "u@x.com", subject: "Hi", text: "x" })).rejects.toMatchObject({ statusCode: 429, code: "rate_limit_exceeded" });

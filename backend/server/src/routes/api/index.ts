@@ -18,6 +18,7 @@ import { registerTeamRoutes } from "./team.js";
 import { registerAgencyPublicRoutes } from "./agency-public.js";
 import { registerReferralRoutes } from "./referrals.js";
 import { registerXAppRoutes } from "./x-app.js";
+import { registerEmailUnsubscribeRoutes } from "./email-unsubscribe.js";
 import { FRONTEND_API_ROUTES } from "@social0/shared";
 
 export async function registerApiRoutes(app: FastifyInstance) {
@@ -51,5 +52,6 @@ export async function registerApiRoutes(app: FastifyInstance) {
   await app.register(registerReferralRoutes);
   await app.register(registerXAppRoutes);
   await app.register(registerAdminWinbackRoutes);
+  await app.register(registerEmailUnsubscribeRoutes);
   await app.register(registerRpcRoutes);
 }

@@ -3,6 +3,7 @@ import { and, eq, gte, inArray, isNotNull, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { connectedAccounts, posts, queuedPosts, user, userSettings } from "@/db/schema";
 import { sendEmail } from "@/lib/mail";
+import { unsubscribeHeaders } from "@/lib/unsubscribe";
 
 /**
  * "Your queue is empty" reminder. A scheduler user whose last scheduled post
@@ -134,7 +135,7 @@ export async function runQueueEmptyReminders(now = new Date()): Promise<{
     try {
       // Day-bucketed key: Resend dedupes overlapping runs for 24 h.
       const day = now.toISOString().slice(0, 10);
-      await sendEmail({ to: r.email, subject, html, idempotencyKey: `queue-empty-${r.id}-${day}` });
+      await sendEmail({ to: r.email, subject, html, idempotencyKey: `queue-empty-${r.id}-${day}`, headers: unsubscribeHeaders(r.id) });
       const mark = JSON.stringify({ [QUEUE_EMPTY_KEY]: now.toISOString() });
       await db
         .insert(userSettings)

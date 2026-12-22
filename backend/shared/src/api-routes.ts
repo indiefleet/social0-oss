@@ -25,6 +25,10 @@ export const FRONTEND_API_ROUTES: ApiRouteDef[] = [
   { method: "GET", path: "/api/legal/status", note: "sync" },
   { method: "POST", path: "/api/legal/accept", note: "sync" },
 
+  // List-Unsubscribe (signed link, no session)
+  { method: "GET", path: "/api/email/unsubscribe", note: "sync - shows a button" },
+  { method: "POST", path: "/api/email/unsubscribe", note: "sync - RFC 8058 one-click" },
+
   // Agency: no-login client links (token is the credential)
   { method: "GET", path: "/api/approvals/public/:token", note: "sync - rate limited" },
   { method: "POST", path: "/api/approvals/public/:token", note: "sync - rate limited" },
