@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:43:54.662Z",
+  "generatedAt": "2026-12-22T13:12:21.973Z",
   "static": {
     "/": {
       "title": "Social0: Social Media Scheduler and API for AI Agents",
@@ -182,8 +182,8 @@
       "description": "Count your Pin description against the 500-character limit and preview it. Pin titles allow 100 characters. Free, no signup needed."
     },
     "/free-tools/linkedin-text-formatter": {
-      "title": "LinkedIn Font Generator: Bold, Italic & Underline Text (Free)",
-      "description": "Free LinkedIn font generator: turn text into bold, italic, underlined or strikethrough fonts and bullet lists that paste into LinkedIn posts. Live preview, no signup."
+      "title": "LinkedIn Text Formatter: Bold Words and Bullet Lists in Posts",
+      "description": "Bold, italicize or underline just the words you pick in a LinkedIn post and add bullet lists, then copy the whole post. Live preview, free, no signup."
     },
     "/free-tools/instagram-grid-maker": {
       "title": "Instagram Grid Maker: Split a Photo into 3, 6, 9 or 12 Posts (Free) | Social0",
