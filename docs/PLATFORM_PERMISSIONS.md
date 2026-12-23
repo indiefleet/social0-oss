@@ -345,4 +345,3 @@ See also [`docs/ANALYTICS_SCOPES.md`](./ANALYTICS_SCOPES.md).
 
 - [`docs/ANALYTICS_SCOPES.md`](./ANALYTICS_SCOPES.md): analytics rollout + App Review copy
 - [`FEATURES.md`](../FEATURES.md): product feature gates
-- [`CLAUDE.md`](../CLAUDE.md): inbox architecture (live-fetch, no DB)

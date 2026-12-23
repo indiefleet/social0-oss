@@ -211,7 +211,6 @@ upload and 64-bit permalinks are handled.
 | -------- | ------ |
 | [`FEATURES.md`](FEATURES.md) | The complete product surface, plan by plan |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setup and where to make each kind of change |
-| [`CLAUDE.md`](CLAUDE.md) | Architecture guide, also written for AI coding agents |
 | [`backend/README.md`](backend/README.md) | API and worker internals |
 | [`frontend/README.md`](frontend/README.md) | SPA structure, routing and theming |
 | [`cloudflare/publish-worker/README.md`](cloudflare/publish-worker/README.md) | Edge publishing and its bindings |
