@@ -259,7 +259,7 @@ chats.** Server code stays a ciphertext proxy.
 
 ## 5. Phased plan
 
-Rules from root `CLAUDE.md` §8 apply throughout: reads are live, one read is
+These rules apply throughout: reads are live, one read is
 roughly one platform call, every read goes through
 `withPlatformReadCache`, fetchers throw on 429, `LIVE_PLATFORMS` stays
 backend-only, and service functions come in session/`*ForScope` pairs.

@@ -41,7 +41,16 @@ coverage
 !.env.example
 .grok/config.toml
 
-.claude/
 
 # git worktrees
 .worktrees/
+
+# local tooling
+CLAUDE.md
+claude.md
+/AGENTS.md
+.agents/
+.claude/
+.codegraph/
+.cursor/
+skills-lock.json
